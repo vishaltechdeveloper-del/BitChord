@@ -249,21 +249,6 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
         // waiting for the next play to trigger a flush. Off the joined thread:
         // a service that is slow to answer must not delay the first frame.
         ScrobbleRetry.flushAsync()
-        // Push token to the SHORTY PLAY backend; fire-and-forget, returns
-        // immediately — never blocks startup. See FcmService.
-        com.music.bitchord.fcm.FcmService.init(this)
-        // Top 5 Listeners: the listening-time tracker and the once-per-launch
-        // leaderboard fetch. Both return at once; the tracker runs on its own
-        // thread and the fetch on another — neither touches startup or the UI.
-        com.music.bitchord.leaderboard.ListeningTimeTracker.start(this)
-        com.music.bitchord.leaderboard.LeaderboardCheck.fetchOnLaunch(this)
-        // Server kill switches + app-open promo. All three return at once;
-        // SHA first (a bad hash kills the process before any dialog can
-        // show), then the app/version/device status, then the promo fetch.
-        // None touches startup or the UI — see each class.
-        com.music.bitchord.security.ShaCheck.check(this)
-        com.music.bitchord.appstatus.AppStatusCheck.check(this)
-        com.music.bitchord.promo.PromoCheck.fetchOnLaunch(this)
     }
 
     /**
