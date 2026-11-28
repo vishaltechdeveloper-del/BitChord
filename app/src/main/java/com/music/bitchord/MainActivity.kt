@@ -5818,78 +5818,15 @@ private fun BitChordApp(
                 )
             }
         }
-    // ---- Top 5 Listeners (once per launch, when the day has data) ----
-    val leaderboardData by com.music.bitchord.leaderboard.LeaderboardCheck.dialogData
-    .collectAsStateWithLifecycle()
-    var showLeaderboardShare by rememberSaveable { mutableStateOf(false) }
-    var leaderboardShareData by remember {
-        mutableStateOf<com.music.bitchord.leaderboard.LeaderboardData?>(null)
-    }
-    if (leaderboardData != null && onboardingComplete) {
-        leaderboardData?.let { data ->
-            com.music.bitchord.leaderboard.LeaderboardDialog(
-                data = data,
-                hazeState = hazeState,
-                onDismiss = { com.music.bitchord.leaderboard.LeaderboardCheck.dismiss() },
-                onShare = {
-                    leaderboardShareData = data
-                    com.music.bitchord.leaderboard.LeaderboardCheck.dismiss()
-                    showLeaderboardShare = true
-                },
-                )
-        }
-    }
-    if (showLeaderboardShare) {
-        leaderboardShareData?.let { data ->
-            ModalBottomSheet(
-                onDismissRequest = {
-                    showLeaderboardShare = false
-                    leaderboardShareData = null
-                },
-                sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-                containerColor = MaterialTheme.colorScheme.background,
-                ) {
-                com.music.bitchord.leaderboard.LeaderboardShareSheet(
-                    data = data,
-                    holder = account?.name.orEmpty(),
-                    onDismiss = {
-                        showLeaderboardShare = false
-                        leaderboardShareData = null
-                    },
-                    )
-            }
-        }
-    }
-
-    // ---- App-open promo poster (once per launch, when the server has one) ----
-    if (promoPoster != null && onboardingComplete) {
-        promoPoster?.let { poster ->
-            com.music.bitchord.promo.PromoDialog(
-                poster = poster,
-                onDismiss = { com.music.bitchord.promo.PromoCheck.dismiss() },
-                )
-        }
-    }
-
-    // ---- App OFF / device banned: the same Software Update card, only the
-    // caption changes; OK closes the app. Drawn last, so it covers anything
-    // else that fired on this launch. NOT gated on onboardingComplete.
-    if (blockingNotice != null) {
-        blockingNotice?.let { notice ->
-            UpdateAvailableDialog(
-                version = "",
-                notes = null,
-                hazeState = hazeState,
-                onCancelDownload = {},
-                onDismiss = { (context as? android.app.Activity)?.finish() },
-                onDownload = {},
-                onInstall = {},
-                onOpenReleasePage = {},
-                blockingTitle = notice.title,
-                blockingBody = notice.body,
-                )
-        }
-    }
+    // App-open overlays live in their own composable (see ZeuviaLaunchOverlays
+    // below) so BitChordApp stays under the 64KB per-method limit.
+    ZeuviaLaunchOverlays(
+        hazeState = hazeState,
+        holderName = account?.name.orEmpty(),
+        onboardingComplete = onboardingComplete,
+        blockingNotice = blockingNotice,
+        promoPoster = promoPoster,
+    )
 
         if (showLyricsSources) {
             BackHandler { showLyricsSources = false }
@@ -6762,3 +6699,91 @@ private suspend fun LazyListState.scrollToTopEased() {
 
 /** Safely converts a nullable Float to non-null, defaulting to 0f for null. */
 private fun Float?.orZero(): Float = this ?: 0f
+
+/**
+ * App-open overlays added for Shorty Play: Top 5 Listeners, promo poster, and
+ * the app-OFF / device-banned notice. Kept in its own composable so BitChordApp
+ * stays under the JVM 64KB per-method limit.
+ */
+@Composable
+private fun ZeuviaLaunchOverlays(
+    hazeState: HazeState,
+    holderName: String,
+    onboardingComplete: Boolean,
+    blockingNotice: com.music.bitchord.appstatus.BlockingNotice?,
+    promoPoster: com.music.bitchord.promo.PromoPoster?,
+) {
+    val context = LocalContext.current
+    // ---- Top 5 Listeners (once per launch, when the day has data) ----
+    val leaderboardData by com.music.bitchord.leaderboard.LeaderboardCheck.dialogData
+        .collectAsStateWithLifecycle()
+    var showLeaderboardShare by rememberSaveable { mutableStateOf(false) }
+    var leaderboardShareData by remember {
+        mutableStateOf<com.music.bitchord.leaderboard.LeaderboardData?>(null)
+    }
+    if (leaderboardData != null && onboardingComplete) {
+        leaderboardData?.let { data ->
+            com.music.bitchord.leaderboard.LeaderboardDialog(
+                data = data,
+                hazeState = hazeState,
+                onDismiss = { com.music.bitchord.leaderboard.LeaderboardCheck.dismiss() },
+                onShare = {
+                    leaderboardShareData = data
+                    com.music.bitchord.leaderboard.LeaderboardCheck.dismiss()
+                    showLeaderboardShare = true
+                },
+                )
+        }
+    }
+    if (showLeaderboardShare) {
+        leaderboardShareData?.let { data ->
+            ModalBottomSheet(
+                onDismissRequest = {
+                    showLeaderboardShare = false
+                    leaderboardShareData = null
+                },
+                sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+                containerColor = MaterialTheme.colorScheme.background,
+                ) {
+                com.music.bitchord.leaderboard.LeaderboardShareSheet(
+                    data = data,
+                    holder = holderName,
+                    onDismiss = {
+                        showLeaderboardShare = false
+                        leaderboardShareData = null
+                    },
+                    )
+            }
+        }
+    }
+
+    // ---- App-open promo poster (once per launch, when the server has one) ----
+    if (promoPoster != null && onboardingComplete) {
+        promoPoster?.let { poster ->
+            com.music.bitchord.promo.PromoDialog(
+                poster = poster,
+                onDismiss = { com.music.bitchord.promo.PromoCheck.dismiss() },
+                )
+        }
+    }
+
+    // ---- App OFF / device banned: the same Software Update card, only the
+    // caption changes; OK closes the app. Drawn last, so it covers anything
+    // else that fired on this launch. NOT gated on onboardingComplete.
+    if (blockingNotice != null) {
+        blockingNotice?.let { notice ->
+            UpdateAvailableDialog(
+                version = "",
+                notes = null,
+                hazeState = hazeState,
+                onCancelDownload = {},
+                onDismiss = { (context as? android.app.Activity)?.finish() },
+                onDownload = {},
+                onInstall = {},
+                onOpenReleasePage = {},
+                blockingTitle = notice.title,
+                blockingBody = notice.body,
+                )
+        }
+    }
+}
