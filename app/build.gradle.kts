@@ -295,6 +295,7 @@ val newPipeExtractorStripped = tasks.register<org.gradle.api.tasks.bundling.Jar>
 
 dependencies {
     implementation(project(":shared"))
+    implementation("com.google.firebase:firebase-messaging:24.0.0")
     implementation(project(":sharedUi"))
 
     // ---- Compose (Material 3) ----
