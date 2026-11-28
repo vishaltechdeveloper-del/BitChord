@@ -6705,6 +6705,7 @@ private fun Float?.orZero(): Float = this ?: 0f
  * the app-OFF / device-banned notice. Kept in its own composable so BitChordApp
  * stays under the JVM 64KB per-method limit.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ZeuviaLaunchOverlays(
     hazeState: HazeState,
