@@ -65,8 +65,9 @@ import java.util.Locale
 @UnstableApi
 class TrackAnalyzer(private val context: Context, private val cache: AudioCache) {
 
-    // The weights are downloaded rather than shipped; see [AutomixModels]. Until
-    // they arrive, these throw, and the trackers answer with no evidence.
+    // The weights ship in the APK (assets/) and are unpacked on first use;
+    // see [AutomixModels]. Until they arrive, these throw, and the trackers
+    // answer with no evidence.
     private val tracker = BeatTracker(
         modelPath = {
             java.io.File(context.filesDir, BeatTracker.RETIRED_MODEL_ASSET).delete()

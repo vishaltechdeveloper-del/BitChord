@@ -20,18 +20,14 @@ import java.io.IOException
 import java.security.MessageDigest
 
 /**
- * Automix's two ONNX models, fetched once from a GitHub release instead of
- * riding in every APK.
+ * Automix's two ONNX models, shipped in the APK (assets/) like 1.9.44 and
+ * unpacked into filesDir on first use — no download needed. The GitHub
+ * release fetch below stays only as a fallback, for a build whose assets
+ * do not carry the models.
  *
- * They are 31 MB between them, and most installs never turn Automix on, so
- * shipping them made every download and every update a third larger for a
- * feature few use. They are fetched the first time Automix is switched on (or
- * at launch, if it already is) into the same `filesDir` paths the APK used to
- * unpack them to — so anyone who had Automix running before keeps their copies
- * and downloads nothing.
- *
- * Until both are on disk the trackers simply find no model, and Automix falls
- * back to plain crossfades, exactly as it does for any other analysis failure.
+ * They are 31 MB between them. Until both are on disk the trackers simply
+ * find no model, and Automix falls back to plain crossfades, exactly as it
+ * does for any other analysis failure.
  */
 object AutomixModels {
 
@@ -97,10 +93,38 @@ object AutomixModels {
         }
         if (ALL.all(::isPresent)) _state.value = State.Ready
         scope.launch {
+            // 1.9.44 parity: the models ride in the APK (assets/); copy any
+            // missing one into filesDir so the trackers find it with no
+            // download. Runs here on IO, never on the launch thread.
+            unpackFromAssets(context.applicationContext)
+            if (ALL.all(::isPresent)) _state.value = State.Ready
             AppSettings.smartFadeEnabled.collect { on ->
                 // Switching Automix on is the user asking for it now, so a
                 // recent failure does not hold this attempt back.
                 if (on) request(force = true)
+            }
+        }
+    }
+
+    /**
+     * Copy any model that is missing on disk out of the APK's assets/ (the
+     * APK ships both models, like 1.9.44). A file of exactly the published
+     * size is taken as the model, the same rule as [isPresent]; the asset
+     * rides in the signed APK, so size is the check the codebase already
+     * uses. Any failure here just leaves the download fallback to fetch it.
+     */
+    private fun unpackFromAssets(context: Context) {
+        for (model in ALL) {
+            if (isPresent(model)) continue
+            try {
+                val target = fileFor(model) ?: continue
+                val part = File(target.parentFile, "${model.fileName}.part")
+                context.assets.open(model.fileName).use { input ->
+                    part.outputStream().use { output -> input.copyTo(output) }
+                }
+                if (part.length() != model.bytes || !part.renameTo(target)) part.delete()
+            } catch (_: Exception) {
+                // No asset, or unreadable: the GitHub download fetches it.
             }
         }
     }

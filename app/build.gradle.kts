@@ -4,9 +4,9 @@ import java.io.FileInputStream
 
 plugins {
     id("com.android.application")
+id("com.google.gms.google-services")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
-    id("com.google.gms.google-services")
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
@@ -79,7 +79,7 @@ android {
     // app downloads them on first use, see AutomixModels. The rest is AGP's
     // default pattern, which setting this replaces.
     androidResources {
-        ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~:!*.onnx"
+        ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~"
     }
 
     defaultConfig {
@@ -295,8 +295,8 @@ val newPipeExtractorStripped = tasks.register<org.gradle.api.tasks.bundling.Jar>
 
 dependencies {
     implementation(project(":shared"))
-    implementation("com.google.firebase:firebase-messaging:24.0.0")
     implementation(project(":sharedUi"))
+implementation("com.google.firebase:firebase-messaging:24.0.0")
 
     // ---- Compose (Material 3) ----
     val composeBom = platform("androidx.compose:compose-bom:2024.12.01")
