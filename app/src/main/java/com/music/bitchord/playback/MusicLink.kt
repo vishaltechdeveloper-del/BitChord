@@ -119,6 +119,16 @@ object MusicLink {
     fun parse(uri: Uri): LinkRequest? {
         val host = uri.host?.lowercase()?.removePrefix("www.") ?: return null
         val segments = uri.pathSegments.orEmpty()
+        // A shared SHORTY PLAY link, like 1.9.44: the path carries the id, no
+        // query needed. /song/{videoId} plays the song, /playlist/{id} opens
+        // the playlist. Without this the link opens the app but plays nothing.
+        if (host == "zeuvia.vishaltech.site") {
+            return when (segments.firstOrNull()) {
+                "song" -> segments.getOrNull(1)?.let(::track)
+                "playlist" -> segments.getOrNull(1)?.let(::playlist)
+                else -> null
+            }
+        }
         if (host == "youtu.be") {
             return segments.firstOrNull()?.let(::track)
         }

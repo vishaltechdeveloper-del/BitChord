@@ -237,6 +237,31 @@
                     android:pathPattern="/invite/......" />
             </intent-filter>
 
+            <!-- Shared song links (zeuvia.vishaltech.site/song/{id}). autoVerify
+                 makes a tap open the app directly and play the song, like 1.9.44.
+                 Without this the link falls through to the browser download page. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="zeuvia.vishaltech.site"
+                    android:pathPrefix="/song" />
+            </intent-filter>
+
+            <!-- Shared playlist links (zeuvia.vishaltech.site/playlist/{id}).
+                 Same as /song above: tap opens the app and plays the playlist. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="zeuvia.vishaltech.site"
+                    android:pathPrefix="/playlist" />
+            </intent-filter>
+
             <!-- Custom scheme for Listen Together invites on custom server deployments. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
