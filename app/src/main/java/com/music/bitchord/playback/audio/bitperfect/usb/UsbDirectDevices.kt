@@ -78,7 +78,7 @@ internal object UsbDirectDevices {
         if (appContext != null) return
         val app = context.applicationContext
         appContext = app
-        volumePrefs = app.getSharedPreferences("bitchord_usb_volume", Context.MODE_PRIVATE)
+        volumePrefs = app.getSharedPreferences("zeuvia_play_usb_volume", Context.MODE_PRIVATE)
         permissionAction = "${app.packageName}.USB_AUDIO_PERMISSION"
         val filter = IntentFilter(permissionAction).apply {
             addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED)

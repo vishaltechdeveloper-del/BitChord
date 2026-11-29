@@ -74,7 +74,7 @@ private val REDACTIONS = listOf(
         """(?i)([?&](?:access_token|token|sig|lsig|signature|api_?key|key|auth|proof|cookie|pot|session|secret|code|password)=)[^&\s]+""",
     ),
     Regex("""(?i)(authorization:\s*(?:bearer|token|basic)\s+)[^\s,]+"""),
-    Regex("""(?i)(x-bitchord-(?:token|proof):\s*)[^\s,]+"""),
+    Regex("""(?i)(x-SHORTY PLAY-(?:token|proof):\s*)[^\s,]+"""),
     Regex("""(?i)((?:set-)?cookie:\s*)[^\r\n]+"""),
 )
 
@@ -266,7 +266,7 @@ object TrackLog {
         count: Int,
         elsewhere: Int,
     ) = buildString {
-        appendLine("BitChord log — ${song.title} — ${song.artist}")
+        appendLine("SHORTY PLAY log — ${song.title} — ${song.artist}")
         appendLine("id=${song.videoId} duration=${song.durationText ?: "?"} album=${song.albumName ?: "?"}")
         appendLine("playing: ${stats.describe()}")
         sourcesLine()?.let(::appendLine)

@@ -38,7 +38,7 @@ import java.util.concurrent.TimeUnit
  */
 object ScrobbleRetry {
     private const val TAG = "ScrobbleRetry"
-    private const val PREFS_NAME = "bitchord_scrobble_outbox"
+    private const val PREFS_NAME = "zeuvia_play_scrobble_outbox"
     private const val PREF_KEY = "pending"
     private const val WORK_NAME = "scrobble-outbox"
     private const val RETRY_BACKOFF_SECONDS = 30L

@@ -140,7 +140,7 @@ class AddonSourceTest {
      */
     @Test
     fun `an addon that cannot be searched is rejected, not merely unreachable`() = runBlocking {
-        route("/manifest.json", json("""{"id":"x","name":"X","bitchordAuth":true,"resources":["stream"]}"""))
+        route("/manifest.json", json("""{"id":"x","name":"X","SHORTY PLAYAuth":true,"resources":["stream"]}"""))
         // No search endpoint either, so the behavioural fallback cannot save it.
         val health = source().health()
         assertTrue("expected Rejected, got $health", health is SourceHealth.Rejected)
@@ -154,7 +154,7 @@ class AddonSourceTest {
      */
     @Test
     fun `an addon that declares search but not stream is accepted`() = runBlocking {
-        route("/manifest.json", json("""{"id":"x","name":"X","bitchordAuth":true,"resources":["search"]}"""))
+        route("/manifest.json", json("""{"id":"x","name":"X","SHORTY PLAYAuth":true,"resources":["search"]}"""))
         assertTrue(source().health() is SourceHealth.Ok)
     }
 
@@ -198,7 +198,7 @@ class AddonSourceTest {
         route("/manifest.json", outdatedManifest())
         route("/search", json("""{"tracks":[{"id":"t1","title":"S","artist":"A"}]}"""))
         route("/stream/t1", json("""{"url":"https://cdn/a.flac"}"""))
-        AddonAuth.refuseForTest("BitChord couldn't verify this device: The bootloader is unlocked")
+        AddonAuth.refuseForTest("SHORTY PLAY couldn't verify this device: The bootloader is unlocked")
         val source = source()
 
         assertEquals(1, source.search("S", 10, false, null).size)
@@ -212,7 +212,7 @@ class AddonSourceTest {
     fun `bitchordAuth false is out of date but still searched`() = runBlocking {
         route(
             "/manifest.json",
-            json("""{"id":"x","name":"X","bitchordAuth":false,"resources":["search","stream"]}"""),
+            json("""{"id":"x","name":"X","SHORTY PLAYAuth":false,"resources":["search","stream"]}"""),
         )
         route("/search", json("""{"tracks":[{"id":"t1","title":"S","artist":"A"}]}"""))
 
@@ -224,14 +224,14 @@ class AddonSourceTest {
     fun `a device the auth service refuses is reported in its words`() = runBlocking {
         route("/manifest.json", manifest())
         AddonAuth.testHeaders = { _, _ ->
-            throw AddonException("BitChord couldn't verify this device: The bootloader is unlocked")
+            throw AddonException("SHORTY PLAY couldn't verify this device: The bootloader is unlocked")
         }
 
         val health = source().health()
 
         assertTrue("expected Rejected, got $health", health is SourceHealth.Rejected)
         assertEquals(
-            "BitChord couldn't verify this device: The bootloader is unlocked",
+            "SHORTY PLAY couldn't verify this device: The bootloader is unlocked",
             (health as SourceHealth.Rejected).reason,
         )
     }
@@ -239,7 +239,7 @@ class AddonSourceTest {
     @Test
     fun `an auth service that can't be reached reads as unreachable`() = runBlocking {
         route("/manifest.json", manifest())
-        AddonAuth.testHeaders = { _, _ -> throw AddonUnavailable("Couldn't reach BitChord's addon verification service") }
+        AddonAuth.testHeaders = { _, _ -> throw AddonUnavailable("Couldn't reach SHORTY PLAY's addon verification service") }
 
         assertTrue(source().health() is SourceHealth.Unreachable)
     }
@@ -250,7 +250,7 @@ class AddonSourceTest {
         route("/manifest.json", manifest())
         route("/search", json("""{"tracks":[{"id":"t1","title":"S","artist":"A"}]}"""))
         route("/stream/t1", json("""{"url":"https://cdn/a.flac"}"""))
-        AddonAuth.refuseForTest("BitChord couldn't verify this device: revoked")
+        AddonAuth.refuseForTest("SHORTY PLAY couldn't verify this device: revoked")
         val source = source()
 
         assertTrue(source.search("S", 10, false, null).isEmpty())
@@ -429,7 +429,7 @@ class AddonSourceTest {
             "/manifest.json",
             json(
                 """
-                {"id":"a","name":"A","bitchordAuth":true,"resources":["search","stream","settings"],
+                {"id":"a","name":"A","SHORTY PLAYAuth":true,"resources":["search","stream","settings"],
                  "settings":[
                    {"key":"quality","type":"select","default":"normal",
                     "options":[{"value":"lossless"},{"value":"high"},{"value":"normal"}]},
@@ -497,7 +497,7 @@ class AddonSourceTest {
     /** "lossless" on this list is CD quality, so asking for that word would never reach "max". */
     private fun qualityManifest() = json(
         """
-        {"id":"a","name":"A","bitchordAuth":true,"resources":["search","stream"],
+        {"id":"a","name":"A","SHORTY PLAYAuth":true,"resources":["search","stream"],
          "settings":[{"key":"quality","type":"select","default":"max","perNetwork":true,
            "options":[{"value":"max","label":"MAX"},{"value":"hires","label":"HiRes"},
                       {"value":"lossless","label":"CD"},{"value":"low","label":"Low"}]}]}
@@ -700,7 +700,7 @@ class AddonSourceTest {
             "/manifest.json",
             json(
                 """
-                {"id":"a","name":"A","bitchordAuth":true,"resources":["search","stream","settings"],
+                {"id":"a","name":"A","SHORTY PLAYAuth":true,"resources":["search","stream","settings"],
                  "settings":[{"key":"atmos","type":"select","default":"only",
                               "options":[{"value":"only"},{"value":"auto"},{"value":"off"}]}]}
                 """.trimIndent(),
@@ -896,7 +896,7 @@ class AddonSourceTest {
             "/manifest.json",
             json(
                 """
-                {"id":"a","name":"A","bitchordAuth":true,"resources":["search","stream","settings"],
+                {"id":"a","name":"A","SHORTY PLAYAuth":true,"resources":["search","stream","settings"],
                  "settings":[{"key":"atmos","type":"select","default":"auto",
                               "options":[{"value":"only"},{"value":"auto"},{"value":"off"}]}]}
                 """.trimIndent(),
@@ -1326,7 +1326,7 @@ class AddonSourceTest {
         .setBody(body)
 
     private fun manifest() = json(
-        """{"id":"com.test.addon","name":"Test Addon","version":"2.1.0","bitchordAuth":true,"resources":["search","stream"]}""",
+        """{"id":"com.test.addon","name":"Test Addon","version":"2.1.0","SHORTY PLAYAuth":true,"resources":["search","stream"]}""",
     )
 
     private fun config() = SourceConfig(

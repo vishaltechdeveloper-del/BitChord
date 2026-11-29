@@ -56,7 +56,7 @@ import java.util.Locale
  */
 internal object QuickJsExecutor {
 
-    private const val TAG = "BitChord"
+    private const val TAG = "SHORTY PLAY"
 
     /**
      * How many modules stay resident.

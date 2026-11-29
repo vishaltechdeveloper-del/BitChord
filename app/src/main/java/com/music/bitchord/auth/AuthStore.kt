@@ -21,7 +21,7 @@ import android.content.SharedPreferences
 class AuthStore(context: Context) {
 
     private val prefs: SharedPreferences =
-        EncryptedPrefs.open(context, "bitchord_auth", "bitchord_auth_plain")
+        EncryptedPrefs.open(context, "zeuvia_play_auth", "zeuvia_play_auth_plain")
 
     private val transitionJournal = AccountTransitionJournal(
         fromKey = KEY_PENDING_TRANSITION_FROM,

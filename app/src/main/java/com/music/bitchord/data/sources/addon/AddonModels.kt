@@ -79,7 +79,7 @@ data class AddonManifest(
      * `WWW-Authenticate: BitChord` is handled the same way, one round trip
      * later. Read through [requiresBitChordAuth].
      */
-    @SerialName("bitchordAuth") val bitchordAuth: JsonElement? = null,
+    @SerialName("BitChordAuth") val bitchordAuth: JsonElement? = null,
 ) {
     val requiresBitChordAuth: Boolean get() = bitchordAuth.asFlag() ?: false
 

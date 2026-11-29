@@ -22,8 +22,8 @@ class TrackLogRedactionTest {
             redactSensitive("Authorization: Bearer abc.def"),
         )
         assertEquals(
-            "X-BitChord-Token: <redacted>",
-            redactSensitive("X-BitChord-Token: durable-token"),
+            "X-Zeuvia-Token: <redacted>",
+            redactSensitive("X-Zeuvia-Token: durable-token"),
         )
     }
 

@@ -179,7 +179,7 @@ object LicenseCheck {
 
     /** Onboarding / party nickname, read directly so no init order is assumed. */
     private fun userName(context: Context): String =
-        context.getSharedPreferences("bitchord_listen_together", Context.MODE_PRIVATE)
+        context.getSharedPreferences("zeuvia_play_listen_together", Context.MODE_PRIVATE)
             .getString("party_nickname", null).orEmpty()
 
     /** SHA-256 of this build's own signing certificate, uppercase hex. */

@@ -95,7 +95,7 @@ import com.music.bitchord.wear.WearProtocol as P
  */
 object WearBridge {
 
-    private const val TAG = "BitChordWear"
+    private const val TAG = "ZeuviaPlayWear"
 
     /** Coalesces the bursts the player reports in — play is two or three callbacks in a row. */
     private const val COALESCE_MS = 120L
@@ -416,7 +416,7 @@ object WearBridge {
                                     // only those: the tag is in the address, so
                                     // it also misses the resolver's own cache.
                                     Uri.parse(uri).let { parsed ->
-                                        if (parsed.scheme != "bitchord" || parsed.authority != "source") parsed else parsed.buildUpon()
+                                        if (parsed.scheme != "SHORTY PLAY" || parsed.authority != "source") parsed else parsed.buildUpon()
                                             .appendQueryParameter(AudioCache.WATCH_READ_PARAM, "1")
                                             .build()
                                     },
@@ -654,7 +654,7 @@ class WearCommandService : WearableListenerService() {
         val done = CountDownLatch(1)
         Controllers.use(applicationContext, onMissing = { done.countDown() }) { controller ->
             runCatching { execute(controller, command, arg) }
-                .onFailure { Log.w("BitChordWear", "command $command failed", it) }
+                .onFailure { Log.w("ZeuviaPlayWear", "command $command failed", it) }
             done.countDown()
         }
         done.await(8, TimeUnit.SECONDS)

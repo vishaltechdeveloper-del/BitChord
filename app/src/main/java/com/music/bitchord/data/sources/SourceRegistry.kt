@@ -122,7 +122,7 @@ data class SourceConfig(
  */
 object SourceRegistry {
 
-    private const val TAG = "BitChord"
+    private const val TAG = "SHORTY PLAY"
 
     private lateinit var prefs: SharedPreferences
 
@@ -142,7 +142,7 @@ object SourceRegistry {
 
     fun init(context: Context) {
         // Same repair and degradation as AuthStore; see EncryptedPrefs.
-        prefs = EncryptedPrefs.open(context, "bitchord_sources", "bitchord_sources_plain")
+        prefs = EncryptedPrefs.open(context, "zeuvia_play_sources", "zeuvia_play_sources_plain")
 
         val stored = prefs.getString(KEY_SOURCES, null)?.let(::decodeStored) ?: emptyList()
         val jioOptInMigrationDone = prefs.getBoolean(KEY_JIOSAAVN_OPT_IN_V1, false)
@@ -323,7 +323,7 @@ object SourceRegistry {
     fun markAddonOutdated(configId: String) {
         val current = config(configId) ?: return
         if (current.bitchordAuth == false) return
-        TrackLog.d(TAG, "${current.displayName}: no usable manifest, so it can't declare bitchordAuth")
+        TrackLog.d(TAG, "${current.displayName}: no usable manifest, so it can't declare SHORTY PLAYAuth")
         publish(configs.value.map { if (it.id == configId) it.copy(bitchordAuth = false) else it })
     }
 
@@ -624,7 +624,7 @@ object SourceRegistry {
     /** The playback URI for a source-backed track; [PlaybackService] resolves it at open time. */
     fun trackUri(configId: String, trackId: String): String =
         Uri.Builder()
-            .scheme("bitchord")
+            .scheme("SHORTY PLAY")
             .authority("source")
             .appendQueryParameter("s", configId)
             .appendQueryParameter("t", trackId)

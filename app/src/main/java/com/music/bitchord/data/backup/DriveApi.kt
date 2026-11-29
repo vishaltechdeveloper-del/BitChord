@@ -39,7 +39,7 @@ import java.util.concurrent.TimeUnit
 object DriveApi {
 
     /** The single shared file earlier builds wrote; still read, never written. */
-    const val LEGACY_FILE_NAME = "bitchord-backup.json.gz"
+    const val LEGACY_FILE_NAME = "SHORTY PLAY-backup.json.gz"
 
     private const val MIME = "application/gzip"
     private const val API = "https://www.googleapis.com/drive/v3"

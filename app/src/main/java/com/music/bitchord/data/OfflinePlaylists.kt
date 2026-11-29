@@ -52,7 +52,7 @@ object OfflinePlaylists {
     const val PREFIX = "local:offline:"
     const val LIKED_ID = "liked"
 
-    private const val PREF_NAME = "bitchord_offline_playlists"
+    private const val PREF_NAME = "zeuvia_play_offline_playlists"
     private const val KEY_PLAYLISTS = "playlists_json"
 
     private lateinit var prefs: SharedPreferences
@@ -215,7 +215,7 @@ object OfflinePlaylists {
                 )
             }
         }.getOrElse {
-            DebugLog.w("BitChord", "Offline playlists unreadable: ${it.message}")
+            DebugLog.w("SHORTY PLAY", "Offline playlists unreadable: ${it.message}")
             emptyList()
         }
     }
@@ -234,7 +234,7 @@ object OfflinePlaylists {
                 )
             }
             prefs.edit().putString(KEY_PLAYLISTS, array.toString()).apply()
-        }.onFailure { DebugLog.w("BitChord", "Offline playlists not saved: ${it.message}") }
+        }.onFailure { DebugLog.w("SHORTY PLAY", "Offline playlists not saved: ${it.message}") }
     }
 
     private fun Song.toJson(): JSONObject = JSONObject().apply {

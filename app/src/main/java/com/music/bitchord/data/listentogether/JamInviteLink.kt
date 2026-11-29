@@ -18,7 +18,7 @@ object JamInviteLink {
 
     const val ORIGIN = "https://zeuvia.vishaltech.site"
 
-    private const val EXTRA_CONSUMED = "bitchord.jamInviteConsumed"
+    private const val EXTRA_CONSUMED = "SHORTY PLAY.jamInviteConsumed"
     private const val HOST = "zeuvia.vishaltech.site"
     private const val CUSTOM_SCHEME = "zeuvia"
     private const val CUSTOM_HOST = "party"

@@ -1997,7 +1997,7 @@ class SourcesTest {
     fun `rejects a stream URL the player's own parser would refuse`() {
         assertTrue(ModuleSource.malformed("/mediatracks/blob/0.mp4"))
         assertTrue(ModuleSource.malformed("sp-ad-fa.audio.tidal.com/mediatracks/blob/0.mp4"))
-        assertTrue(ModuleSource.malformed("bitchord://watch?v=rpemDBaFK0c"))
+        assertTrue(ModuleSource.malformed("SHORTY PLAY://watch?v=rpemDBaFK0c"))
         assertTrue(ModuleSource.malformed(""))
         // A module returning its error text, or nothing, in the URL field.
         assertTrue(ModuleSource.malformed("undefined"))
@@ -2011,7 +2011,7 @@ class SourcesTest {
      */
     @Test
     fun `refuses to let a module point the player at anything but http`() {
-        assertTrue(ModuleSource.malformed("file:///data/data/com.music.bitchord/files/x.flac"))
+        assertTrue(ModuleSource.malformed("file:///data/data/com.music.SHORTY PLAY/files/x.flac"))
         assertTrue(ModuleSource.malformed("content://media/external/audio/media/42"))
         assertTrue(ModuleSource.malformed("ftp://cdn.example.com/f.mp3"))
     }

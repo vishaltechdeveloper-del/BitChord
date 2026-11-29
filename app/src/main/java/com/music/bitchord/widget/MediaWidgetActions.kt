@@ -119,11 +119,11 @@ class MediaWidgetActions : BroadcastReceiver() {
 
     companion object {
 
-        const val ACTION_TOGGLE = "com.music.bitchord.widget.TOGGLE"
-        const val ACTION_NEXT = "com.music.bitchord.widget.NEXT"
-        const val ACTION_PREVIOUS = "com.music.bitchord.widget.PREVIOUS"
-        const val ACTION_LIKE = "com.music.bitchord.widget.LIKE"
-        const val ACTION_SHUFFLE = "com.music.bitchord.widget.SHUFFLE"
+        const val ACTION_TOGGLE = "com.music.SHORTY PLAY.widget.TOGGLE"
+        const val ACTION_NEXT = "com.music.SHORTY PLAY.widget.NEXT"
+        const val ACTION_PREVIOUS = "com.music.SHORTY PLAY.widget.PREVIOUS"
+        const val ACTION_LIKE = "com.music.SHORTY PLAY.widget.LIKE"
+        const val ACTION_SHUFFLE = "com.music.SHORTY PLAY.widget.SHUFFLE"
 
         fun pendingIntent(context: Context, action: String): PendingIntent =
             PendingIntent.getBroadcast(

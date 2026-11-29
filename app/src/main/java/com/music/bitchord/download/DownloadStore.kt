@@ -54,10 +54,10 @@ import java.util.Locale
  */
 object DownloadStore {
 
-    private const val TAG = "BitChord"
+    private const val TAG = "SHORTY PLAY"
 
     /** The subfolder of Music that everything lands in. */
-    const val FOLDER = "BitChord"
+    const val FOLDER = "SHORTY PLAY"
 
     private val relativePath = "${Environment.DIRECTORY_MUSIC}/$FOLDER"
 

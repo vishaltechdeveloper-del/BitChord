@@ -204,13 +204,13 @@ class DownloadTestReceiver : BroadcastReceiver() {
     private fun testSong() = Song(
         videoId = VIDEO_ID,
         title = "Process Death Fixture",
-        artist = "BitChord Test",
+        artist = "SHORTY PLAY Test",
         thumbnailUrl = null,
         durationText = "0:01",
     )
 
     private fun clearJournal(context: Context) {
-        val prefs = context.getSharedPreferences("bitchord_settings", Context.MODE_PRIVATE)
+        val prefs = context.getSharedPreferences("zeuvia_play_settings", Context.MODE_PRIVATE)
         val current = DownloadJobCodec.decode(prefs.getString(KEY_PENDING, null))
         prefs.edit()
             .putString(KEY_PENDING, DownloadJobCodec.encode(current.filterNot { it.videoId == VIDEO_ID }))
@@ -218,7 +218,7 @@ class DownloadTestReceiver : BroadcastReceiver() {
     }
 
     private fun pendingJournal(context: Context) = DownloadJobCodec.decode(
-        context.getSharedPreferences("bitchord_settings", Context.MODE_PRIVATE)
+        context.getSharedPreferences("zeuvia_play_settings", Context.MODE_PRIVATE)
             .getString(KEY_PENDING, null),
     )
 
@@ -299,9 +299,9 @@ class DownloadTestReceiver : BroadcastReceiver() {
     }
 
     companion object {
-        const val ACTION_SEED = "com.music.bitchord.debug.SEED_DOWNLOAD_DEATH_TEST"
-        const val ACTION_VERIFY = "com.music.bitchord.debug.VERIFY_DOWNLOAD_DEATH_TEST"
-        const val ACTION_CLEAN = "com.music.bitchord.debug.CLEAN_DOWNLOAD_DEATH_TEST"
+        const val ACTION_SEED = "com.music.SHORTY PLAY.debug.SEED_DOWNLOAD_DEATH_TEST"
+        const val ACTION_VERIFY = "com.music.SHORTY PLAY.debug.VERIFY_DOWNLOAD_DEATH_TEST"
+        const val ACTION_CLEAN = "com.music.SHORTY PLAY.debug.CLEAN_DOWNLOAD_DEATH_TEST"
 
         private const val VIDEO_ID = "bc-process-death-fixture"
         private const val EXTENSION = "wav"
