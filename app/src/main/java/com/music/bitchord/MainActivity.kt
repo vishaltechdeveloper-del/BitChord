@@ -4522,7 +4522,7 @@ private fun BitChordApp(
             val share: () -> Unit = {
                 val sendIntent = Intent(Intent.ACTION_SEND).apply {
                     type = "text/plain"
-                    putExtra(Intent.EXTRA_TEXT, "https://music.youtube.com/watch?v=${song.videoId}")
+                    putExtra(Intent.EXTRA_TEXT, "https://zeuvia.vishaltech.site/song/${song.videoId}")
                 }
                 context.startActivity(Intent.createChooser(sendIntent, song.title))
                 songActions = null
@@ -5483,7 +5483,7 @@ private fun BitChordApp(
                     ?.let { id ->
                         {
                             val url = if (target.type == BrowseType.PLAYLIST) {
-                                "https://music.youtube.com/playlist?list=${id.removePrefix("VL")}"
+                                "https://zeuvia.vishaltech.site/playlist/${id.removePrefix("VL")}"
                             } else {
                                 "https://music.youtube.com/browse/$id"
                             }

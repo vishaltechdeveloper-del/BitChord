@@ -187,7 +187,7 @@ fun HomeScreen(
             },
         ) {
             if (title != null) {
-                item { HomeTitle(title, replayYear) }
+                item { HomeTitle(replayYear) }
             }
             if (!signedIn && onSignIn != null) {
                 item {
@@ -460,7 +460,6 @@ fun CompactTrackRow(
  */
 @Composable
 private fun HomeTitle(
-    title: String,
     replayYear: ReplayYearBadge? = null,
     modifier: Modifier = Modifier,
 ) {
@@ -486,12 +485,12 @@ private fun HomeTitle(
                 ReplayYearButton(replayYear, height = logoHeight * 0.68f)
             }
         }
-        // "Listen now" is hidden for now; the wordmark above stays.
-        // Text(
-        //     text = title,
-        //     style = style,
-        //     color = MaterialTheme.colorScheme.onBackground,
-        // )
+        // 1.9.43 shows the app name under the logo, not "Listen now".
+        Text(
+            text = "SHORTY PLAY",
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
     }
 }
 

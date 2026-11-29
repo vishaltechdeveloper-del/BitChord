@@ -237,9 +237,9 @@ fun GlassNavBar(
         contentKey = remember(selectedIndex, tabs, contentColor) {
             listOf(selectedIndex, tabs, contentColor)
         },
-        // Expanded, Search shares the tab pill; collapsed, it is the circle at
-        // the end of the row.
-        mergeStandaloneWhenExpanded = true,
+        // 1.9.43 keeps Search as its own circle even expanded; it never
+        // folds back into the pill.
+        mergeStandaloneWhenExpanded = false,
     ) {
         tabs.forEachIndexed { index, tab ->
             val isSelected = index == selectedIndex
