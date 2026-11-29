@@ -6735,6 +6735,28 @@ private fun ZeuviaLaunchOverlays(
         }
     }
 
+    // ---- App-open rating prompt (1.9.44): from the 3rd launch, up to 3 times,
+    // ---- until the user rates. Never again once rated. Dismissing counts as
+    // ---- a shown prompt. Evaluated once per launch via remember.
+    var showRatePrompt by remember { mutableStateOf(com.music.bitchord.appstatus.RateApp.shouldPrompt(context)) }
+    if (showRatePrompt && onboardingComplete) {
+        com.music.bitchord.ui.components.RateDialog(
+            onSubmit = { stars ->
+                showRatePrompt = false
+                com.music.bitchord.appstatus.RateApp.submit(context, stars) { ok ->
+                    context.mainExecutor.execute {
+                        Toast.makeText(
+                            context,
+                            if (ok) "Thanks for rating!" else "Couldn't send rating, try again later",
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                    }
+                }
+            },
+            onDismiss = { showRatePrompt = false },
+        )
+    }
+
     // ---- App OFF / device banned: the same Software Update card, only the
     // caption changes; OK closes the app. Drawn last, so it covers anything
     // else that fired on this launch. NOT gated on onboardingComplete.
