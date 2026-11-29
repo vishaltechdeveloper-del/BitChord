@@ -91,7 +91,7 @@
     <string name="testing">Probando…</string>
     <string name="connected">Conectado</string>
     <string name="account_integrations">Cuenta e integraciones</string>
-    <string name="youtube_premium_audio">Audio de YouTube Premium</string>
+    <string name="youtube_premium_audio">Audio de SHORTY PLAY Premium</string>
     <string name="youtube_premium_audio_subtitle">Tengo Premium: reproducir el Opus de mayor calidad a ~256 kbps en lugar de los 160 kbps habituales</string>
     <string name="account_scrobbling">Cuenta y registro de reproducciones</string>
     <string name="rich_presence">Presencia enriquecida</string>
@@ -476,7 +476,7 @@
     <string name="sleep_timer_custom">Personalizado</string>
     <string name="start_sleep_timer">Iniciar temporizador</string>
     <string name="sources_no_lossless">Ninguna fuente activa ofrece audio sin pérdida. Agrega un módulo personalizado para reproducir archivos sin pérdida disponibles sin transcodificarlos.</string>
-    <string name="sources_order_footer">Si una fuente no tiene una canción o no responde, SHORTY PLAY prueba la siguiente. Las fuentes situadas antes de YouTube pueden reemplazar su grabación si devuelven una versión mejor.</string>
+    <string name="sources_order_footer">Si una fuente no tiene una canción o no responde, SHORTY PLAY prueba la siguiente. Las fuentes situadas antes de SHORTY PLAY pueden reemplazar su grabación si devuelven una versión mejor.</string>
     <string name="sources_order_header">Fuentes, en orden de prioridad</string>
     <string name="sources_quality_capped">Esta conexión está configurada por debajo de calidad Alta, así que el audio se transcodifica para respetar ese límite. Las descargas no cambian.</string>
     <string name="jiosaavn_mismatch_warning">Puede elegir la versión equivocada de una canción. Actívalo bajo tu propio riesgo.</string>
@@ -966,7 +966,7 @@
 
     <string name="shelf_workout">Entrenamiento</string>
 
-    <string name="shelf_youtube_charts">Listas de YouTube</string>
+    <string name="shelf_youtube_charts">Listas de SHORTY PLAY</string>
 
     <string name="subscriptions">Suscripciones</string>
 
@@ -1035,7 +1035,7 @@
 
     <string name="auto_liked">Liked songs</string>
 
-    <string name="auto_login_title">Sign in to YouTube on your phone</string>
+    <string name="auto_login_title">Sign in to SHORTY PLAY on your phone</string>
 
     <string name="auto_login_subtitle">Open SHORTY PLAY on your phone to sign in</string>
 
@@ -1267,14 +1267,14 @@
     <string name="lossless_output_permission">Comprobar códec Bluetooth</string>
     <string name="lossless_output_permission_detail">Permite Dispositivos cercanos para que los auriculares LDAC o LHDC desbloqueen los complementos sin pérdida</string>
     <string name="cached_songs">Canciones en caché</string>
-    <string name="cached_songs_subtitle">Canciones de YouTube y JioSaavn en la caché de canciones</string>
-    <string name="cached_songs_empty">Aún no hay canciones en caché. Las canciones que reproduzcas desde YouTube o JioSaavn aparecerán aquí.</string>
+    <string name="cached_songs_subtitle">Canciones de SHORTY PLAY y JioSaavn en la caché de canciones</string>
+    <string name="cached_songs_empty">Aún no hay canciones en caché. Las canciones que reproduzcas desde SHORTY PLAY o JioSaavn aparecerán aquí.</string>
     <string name="cached_song_partial">Parcial</string>
     <string name="remove_from_cache">Quitar de la caché</string>
     <string name="cached_song_remove">Quitar</string>
     <string name="removed_from_cache">Quitada de la caché de canciones</string>
     <string name="show_cache_folder">Mostrar carpeta de canciones en caché</string>
-    <string name="show_cache_folder_subtitle">Añade a la Biblioteca una carpeta con las canciones de YouTube y JioSaavn guardadas en la caché</string>
+    <string name="show_cache_folder_subtitle">Añade a la Biblioteca una carpeta con las canciones de SHORTY PLAY y JioSaavn guardadas en la caché</string>
     <string name="song_cache_unlimited">Ilimitado</string>
     <string name="song_cache_unlimited_subtitle">Sin límite. El audio en caché puede crecer hasta llenar tu almacenamiento.</string>
     <string name="clear_song_cache_title">¿Borrar caché de canciones?</string>
@@ -1336,7 +1336,7 @@
     <string name="onboarding_name_hint">Tu nombre</string>
     <string name="onboarding_name_footer">Tus amigos lo ven cuando usas Escuchar juntos. Puedes cambiarlo más tarde en Ajustes.</string>
     <string name="onboarding_next">Siguiente</string>
-    <string name="onboarding_connect_title">Conecta tu cuenta de YouTube</string>
+    <string name="onboarding_connect_title">Conecta tu cuenta de SHORTY PLAY</string>
     <string name="onboarding_connect_body">Trae contigo tu biblioteca, listas y mixes, y empieza una sesión de Escuchar juntos con tus amigos.</string>
     <string name="onboarding_sign_in_google">Iniciar sesión con Google</string>
     <string name="onboarding_skip_sign_in">Omitir inicio de sesión</string>

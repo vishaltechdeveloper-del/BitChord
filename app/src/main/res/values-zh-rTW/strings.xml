@@ -85,7 +85,7 @@
     <string name="testing">測試中…</string>
     <string name="connected">已連線</string>
     <string name="account_integrations">賬號與整合</string>
-    <string name="youtube_premium_audio">YouTube Premium 音訊</string>
+    <string name="youtube_premium_audio">SHORTY PLAY Premium 音訊</string>
     <string name="youtube_premium_audio_subtitle">我有 Premium：串流更高音質的約 256 kbps Opus，而非標準的 160 kbps</string>
     <string name="account_scrobbling">賬號與Scrobbling</string>
     <string name="rich_presence">Rich Presence</string>
@@ -449,7 +449,7 @@
     <string name="sleep_timer_custom">自訂</string>
     <string name="start_sleep_timer">開始計時</string>
     <string name="sources_no_lossless">已啟用的來源均無法提供無損音訊。新增自定義模組即可播放可用的無損檔案，而無需轉碼。</string>
-    <string name="sources_order_footer">如果某個來源沒有該曲目或無法訪問，SHORTY PLAY 會嘗試下一個來源。排在 YouTube 之前的來源如果返回更好的版本，可以替換其錄音。</string>
+    <string name="sources_order_footer">如果某個來源沒有該曲目或無法訪問，SHORTY PLAY 會嘗試下一個來源。排在 SHORTY PLAY 之前的來源如果返回更好的版本，可以替換其錄音。</string>
     <string name="sources_order_header">來源，按此順序嘗試</string>
     <string name="sources_quality_capped">此連線的設定低於高品質，因此串流會被轉碼以符合該限制，下載不受影響。</string>
     <string name="jiosaavn_mismatch_warning">可能匹配到歌曲的錯誤版本。啟用風險自負。</string>
@@ -992,7 +992,7 @@
 
     <string name="shelf_workout">健身運動</string>
 
-    <string name="shelf_youtube_charts">YouTube 排行榜</string>
+    <string name="shelf_youtube_charts">SHORTY PLAY 排行榜</string>
 
     <string name="sort_date_added_oldest">新增日期（最舊優先）</string>
 
@@ -1042,7 +1042,7 @@
 
     <string name="auto_liked">Liked songs</string>
 
-    <string name="auto_login_title">Sign in to YouTube on your phone</string>
+    <string name="auto_login_title">Sign in to SHORTY PLAY on your phone</string>
 
     <string name="auto_login_subtitle">Open SHORTY PLAY on your phone to sign in</string>
 
@@ -1272,14 +1272,14 @@
     <string name="lossless_output_permission">檢查藍芽編解碼器</string>
     <string name="lossless_output_permission_detail">允許“附近的裝置”許可權，LDAC 或 LHDC 耳機即可解鎖僅限無損的外掛</string>
     <string name="cached_songs">已快取的歌曲</string>
-    <string name="cached_songs_subtitle">歌曲快取中的 YouTube 和 JioSaavn 歌曲</string>
-    <string name="cached_songs_empty">還沒有已快取的歌曲。你從 YouTube 或 JioSaavn 播放的歌曲會顯示在這裡。</string>
+    <string name="cached_songs_subtitle">歌曲快取中的 SHORTY PLAY 和 JioSaavn 歌曲</string>
+    <string name="cached_songs_empty">還沒有已快取的歌曲。你從 SHORTY PLAY 或 JioSaavn 播放的歌曲會顯示在這裡。</string>
     <string name="cached_song_partial">部分</string>
     <string name="remove_from_cache">從快取中移除</string>
     <string name="cached_song_remove">移除</string>
     <string name="removed_from_cache">已從歌曲快取中移除</string>
     <string name="show_cache_folder">顯示已快取歌曲資料夾</string>
-    <string name="show_cache_folder_subtitle">在資料庫中新增一個資料夾，列出歌曲快取中儲存的 YouTube 和 JioSaavn 歌曲</string>
+    <string name="show_cache_folder_subtitle">在資料庫中新增一個資料夾，列出歌曲快取中儲存的 SHORTY PLAY 和 JioSaavn 歌曲</string>
     <string name="song_cache_unlimited">無限制</string>
     <string name="song_cache_unlimited_subtitle">無上限。快取的音訊會一直增長，直到儲存空間用完。</string>
     <string name="clear_song_cache_title">清除歌曲快取？</string>
@@ -1334,7 +1334,7 @@
     <string name="onboarding_name_hint">你的名字</string>
     <string name="onboarding_name_footer">使用「一起聽」時，好友會看到這個名字。你可以稍後在「設定」中修改。</string>
     <string name="onboarding_next">下一步</string>
-    <string name="onboarding_connect_title">連結你的 YouTube 帳號</string>
+    <string name="onboarding_connect_title">連結你的 SHORTY PLAY 帳號</string>
     <string name="onboarding_connect_body">帶上你的音樂庫、播放清單和合輯，與好友開啟「一起聽」派對。</string>
     <string name="onboarding_sign_in_google">使用 Google 登入</string>
     <string name="onboarding_skip_sign_in">略過登入</string>

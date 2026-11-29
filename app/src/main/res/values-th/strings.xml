@@ -88,7 +88,7 @@
     <string name="testing">กำลังทดสอบ…</string>
     <string name="connected">เชื่อมต่อแล้ว</string>
     <string name="account_integrations">บัญชีและการเชื่อมต่อ</string>
-    <string name="youtube_premium_audio">เสียง YouTube Premium</string>
+    <string name="youtube_premium_audio">เสียง SHORTY PLAY Premium</string>
     <string name="youtube_premium_audio_subtitle">ฉันมี Premium: สตรีม Opus คุณภาพสูงกว่า ~256 kbps แทน 160 kbps มาตรฐาน</string>
     <string name="account_scrobbling">บัญชีและการสโครบเบิล</string>
     <string name="rich_presence">Rich Presence</string>
@@ -477,7 +477,7 @@
     <string name="sleep_timer_custom">กำหนดเอง</string>
     <string name="start_sleep_timer">เริ่มตั้งเวลา</string>
     <string name="sources_no_lossless">ไม่มีแหล่งข้อมูลที่เปิดใช้งานสามารถให้เสียงแบบไม่สูญเสียคุณภาพได้ เพิ่มแอดออนเพื่อเล่นไฟล์ไม่สูญเสียคุณภาพโดยไม่ต้องแปลงไฟล์</string>
-    <string name="sources_order_footer">หากแหล่งข้อมูลหนึ่งไม่มีแทร็กหรือเชื่อมต่อไม่ได้ SHORTY PLAY จะลองแหล่งถัดไป แหล่งข้อมูลที่อยู่เหนือ YouTube สามารถแทนที่การบันทึกของ YouTube ได้เมื่อให้เวอร์ชันที่ดีกว่า</string>
+    <string name="sources_order_footer">หากแหล่งข้อมูลหนึ่งไม่มีแทร็กหรือเชื่อมต่อไม่ได้ SHORTY PLAY จะลองแหล่งถัดไป แหล่งข้อมูลที่อยู่เหนือ SHORTY PLAY สามารถแทนที่การบันทึกของ SHORTY PLAY ได้เมื่อให้เวอร์ชันที่ดีกว่า</string>
     <string name="sources_order_header">แหล่งข้อมูล เรียงตามลำดับที่ลอง</string>
     <string name="sources_quality_capped">การเชื่อมต่อนี้ตั้งไว้ต่ำกว่าคุณภาพสูง สตรีมจึงถูกแปลงให้พอดีกับขีดจำกัดนั้น การดาวน์โหลดไม่ได้รับผลกระทบ</string>
     <string name="jiosaavn_mismatch_warning">อาจจับคู่กับเพลงผิดเวอร์ชัน เปิดใช้โดยยอมรับความเสี่ยงเอง</string>
@@ -829,7 +829,7 @@
 
     <string name="auto_liked">Liked songs</string>
 
-    <string name="auto_login_title">Sign in to YouTube on your phone</string>
+    <string name="auto_login_title">Sign in to SHORTY PLAY on your phone</string>
 
     <string name="auto_login_subtitle">Open SHORTY PLAY on your phone to sign in</string>
 
@@ -1248,7 +1248,7 @@
     <string name="shelf_from_the_community">From the community</string>
 
 
-    <string name="shelf_youtube_charts">YouTube Charts</string>
+    <string name="shelf_youtube_charts">SHORTY PLAY Charts</string>
 
 
     <string name="shelf_trending">Trending</string>
@@ -1278,14 +1278,14 @@
     <string name="lossless_output_permission">ตรวจสอบตัวแปลงสัญญาณ Bluetooth</string>
     <string name="lossless_output_permission_detail">อนุญาตอุปกรณ์ใกล้เคียงเพื่อให้หูฟัง LDAC หรือ LHDC ปลดล็อกส่วนเสริมแบบ lossless</string>
     <string name="cached_songs">เพลงในแคช</string>
-    <string name="cached_songs_subtitle">เพลงจาก YouTube และ JioSaavn ในแคชเพลง</string>
-    <string name="cached_songs_empty">ยังไม่มีเพลงในแคช เพลงที่คุณเล่นจาก YouTube หรือ JioSaavn จะแสดงที่นี่</string>
+    <string name="cached_songs_subtitle">เพลงจาก SHORTY PLAY และ JioSaavn ในแคชเพลง</string>
+    <string name="cached_songs_empty">ยังไม่มีเพลงในแคช เพลงที่คุณเล่นจาก SHORTY PLAY หรือ JioSaavn จะแสดงที่นี่</string>
     <string name="cached_song_partial">บางส่วน</string>
     <string name="remove_from_cache">นำออกจากแคช</string>
     <string name="cached_song_remove">นำออก</string>
     <string name="removed_from_cache">นำออกจากแคชเพลงแล้ว</string>
     <string name="show_cache_folder">แสดงโฟลเดอร์เพลงในแคช</string>
-    <string name="show_cache_folder_subtitle">เพิ่มโฟลเดอร์ในคลังเพลงที่มีเพลงจาก YouTube และ JioSaavn ที่เก็บไว้ในแคช</string>
+    <string name="show_cache_folder_subtitle">เพิ่มโฟลเดอร์ในคลังเพลงที่มีเพลงจาก SHORTY PLAY และ JioSaavn ที่เก็บไว้ในแคช</string>
     <string name="song_cache_unlimited">ไม่จำกัด</string>
     <string name="song_cache_unlimited_subtitle">ไม่มีขีดจำกัด เสียงในแคชอาจเพิ่มขึ้นจนพื้นที่จัดเก็บเต็ม</string>
     <string name="clear_song_cache_title">ล้างแคชเพลงใช่ไหม</string>
@@ -1347,7 +1347,7 @@
     <string name="onboarding_name_hint">ชื่อของคุณ</string>
     <string name="onboarding_name_footer">เพื่อน ๆ จะเห็นชื่อนี้เมื่อคุณฟังด้วยกัน คุณเปลี่ยนได้ภายหลังในการตั้งค่า</string>
     <string name="onboarding_next">ถัดไป</string>
-    <string name="onboarding_connect_title">เชื่อมต่อบัญชี YouTube ของคุณ</string>
+    <string name="onboarding_connect_title">เชื่อมต่อบัญชี SHORTY PLAY ของคุณ</string>
     <string name="onboarding_connect_body">นำคลัง เพลย์ลิสต์ และมิกซ์ของคุณมาด้วย แล้วเริ่มปาร์ตี้ฟังด้วยกันกับเพื่อน ๆ</string>
     <string name="onboarding_sign_in_google">ลงชื่อเข้าใช้ด้วย Google</string>
     <string name="onboarding_skip_sign_in">ข้ามการลงชื่อเข้าใช้</string>

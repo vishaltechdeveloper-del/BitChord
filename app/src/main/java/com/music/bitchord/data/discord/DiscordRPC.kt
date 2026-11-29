@@ -155,7 +155,7 @@ class DiscordRPC(
     companion object {
         const val PROJECT_URL = "https://github.com/kushagrasinghx/BitChord"
 
-        const val DEFAULT_BUTTON_1 = "Listen on YouTube Music"
+        const val DEFAULT_BUTTON_1 = "Listen on SHORTY PLAY"
         const val DEFAULT_BUTTON_2 = "Visit SHORTY PLAY"
 
         /** Discord draws the sleeve at roughly 96dp; 480px covers it on any density. */

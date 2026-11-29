@@ -92,7 +92,7 @@
     <string name="testing">Testando…</string>
     <string name="connected">Conectado</string>
     <string name="account_integrations">Conta e integrações</string>
-    <string name="youtube_premium_audio">Áudio do YouTube Premium</string>
+    <string name="youtube_premium_audio">Áudio do SHORTY PLAY Premium</string>
     <string name="youtube_premium_audio_subtitle">Tenho Premium: transmitir o Opus de maior qualidade a ~256 kbps em vez dos 160 kbps padrão</string>
     <string name="account_scrobbling">Conta e scrobbling</string>
     <string name="rich_presence">Presença avançada</string>
@@ -429,7 +429,7 @@
     <string name="sleep_timer_custom">Personalizado</string>
     <string name="start_sleep_timer">Iniciar temporizador</string>
     <string name="sources_no_lossless">Nenhuma fonte habilitada pode fornecer áudio lossless. Adicione um módulo personalizado para tocar arquivos lossless sem transcodificação.</string>
-    <string name="sources_order_footer">Se uma fonte não tiver a faixa, o SHORTY PLAY tenta a próxima. Fontes acima do YouTube podem substituí-lo quando encontram uma versão melhor.</string>
+    <string name="sources_order_footer">Se uma fonte não tiver a faixa, o SHORTY PLAY tenta a próxima. Fontes acima do SHORTY PLAY podem substituí-lo quando encontram uma versão melhor.</string>
     <string name="sources_order_header">Fontes, tentadas nesta ordem</string>
     <string name="sources_quality_capped">Esta conexão está definida abaixo de Alta qualidade, então os fluxos são transcodificados. Downloads não são afetados.</string>
     <string name="jiosaavn_mismatch_warning">Pode encontrar a versão errada de uma música. Ative por sua conta e risco.</string>
@@ -1018,7 +1018,7 @@
 
     <string name="shelf_workout">Treino</string>
 
-    <string name="shelf_youtube_charts">Paradas do YouTube</string>
+    <string name="shelf_youtube_charts">Paradas do SHORTY PLAY</string>
 
     <string name="sort_date_added_oldest">Data de adição (mais antigas)</string>
 
@@ -1068,7 +1068,7 @@
 
     <string name="auto_liked">Liked songs</string>
 
-    <string name="auto_login_title">Sign in to YouTube on your phone</string>
+    <string name="auto_login_title">Sign in to SHORTY PLAY on your phone</string>
 
     <string name="auto_login_subtitle">Open SHORTY PLAY on your phone to sign in</string>
 
@@ -1300,14 +1300,14 @@
     <string name="lossless_output_permission">Verificar codec Bluetooth</string>
     <string name="lossless_output_permission_detail">Permita Dispositivos por perto para que fones LDAC ou LHDC liberem os complementos sem perdas</string>
     <string name="cached_songs">Músicas em cache</string>
-    <string name="cached_songs_subtitle">Músicas do YouTube e JioSaavn no cache de músicas</string>
-    <string name="cached_songs_empty">Ainda não há músicas em cache. As músicas que você tocar do YouTube ou JioSaavn aparecerão aqui.</string>
+    <string name="cached_songs_subtitle">Músicas do SHORTY PLAY e JioSaavn no cache de músicas</string>
+    <string name="cached_songs_empty">Ainda não há músicas em cache. As músicas que você tocar do SHORTY PLAY ou JioSaavn aparecerão aqui.</string>
     <string name="cached_song_partial">Parcial</string>
     <string name="remove_from_cache">Remover do cache</string>
     <string name="cached_song_remove">Remover</string>
     <string name="removed_from_cache">Removida do cache de músicas</string>
     <string name="show_cache_folder">Mostrar pasta de músicas em cache</string>
-    <string name="show_cache_folder_subtitle">Adiciona à Biblioteca uma pasta com as músicas do YouTube e JioSaavn guardadas no cache</string>
+    <string name="show_cache_folder_subtitle">Adiciona à Biblioteca uma pasta com as músicas do SHORTY PLAY e JioSaavn guardadas no cache</string>
     <string name="song_cache_unlimited">Ilimitado</string>
     <string name="song_cache_unlimited_subtitle">Sem limite. O áudio em cache pode crescer até encher o armazenamento.</string>
     <string name="clear_song_cache_title">Limpar cache de músicas?</string>
@@ -1369,7 +1369,7 @@
     <string name="onboarding_name_hint">Seu nome</string>
     <string name="onboarding_name_footer">Seus amigos veem isso no Ouvir juntos. Você pode mudar depois em Configurações.</string>
     <string name="onboarding_next">Avançar</string>
-    <string name="onboarding_connect_title">Conecte sua conta do YouTube</string>
+    <string name="onboarding_connect_title">Conecte sua conta do SHORTY PLAY</string>
     <string name="onboarding_connect_body">Leve sua biblioteca, playlists e mixes com você e comece uma sessão de Ouvir juntos com seus amigos.</string>
     <string name="onboarding_sign_in_google">Entrar com o Google</string>
     <string name="onboarding_skip_sign_in">Pular login</string>

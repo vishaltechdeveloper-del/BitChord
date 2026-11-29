@@ -85,7 +85,7 @@
     <string name="testing">テスト中…</string>
     <string name="connected">接続済み</string>
     <string name="account_integrations">アカウントと連携</string>
-    <string name="youtube_premium_audio">YouTube Premium オーディオ</string>
+    <string name="youtube_premium_audio">SHORTY PLAY Premium オーディオ</string>
     <string name="youtube_premium_audio_subtitle">Premium に加入済み：標準の 160 kbps ではなく、高音質の約 256 kbps Opus で再生します</string>
     <string name="account_scrobbling">アカウントとスクロブリング</string>
     <string name="rich_presence">リッチプレゼンス</string>
@@ -449,7 +449,7 @@
     <string name="sleep_timer_custom">カスタム</string>
     <string name="start_sleep_timer">タイマーを開始</string>
     <string name="sources_no_lossless">有効なソースの中にロスレスオーディオを提供できるものがありません。トランスコードなしでロスレスファイルを再生するにはカスタムモジュールを追加してください。</string>
-    <string name="sources_order_footer">ソースにトラックがない、またはアクセスできない場合、SHORTY PLAYは次のソースを試します。YouTubeより上のソースは、より良いバージョンが見つかった場合にその録音を置き換えられます。</string>
+    <string name="sources_order_footer">ソースにトラックがない、またはアクセスできない場合、SHORTY PLAYは次のソースを試します。SHORTY PLAYより上のソースは、より良いバージョンが見つかった場合にその録音を置き換えられます。</string>
     <string name="sources_order_header">ソース（この順番で試行）</string>
     <string name="sources_quality_capped">この接続は「高音質」より低く設定されているため、ストリームはその上限に合わせてトランスコードされます。ダウンロードには影響しません。</string>
     <string name="jiosaavn_mismatch_warning">曲の別バージョンに一致してしまうことがあります。自己責任で有効にしてください。</string>
@@ -914,7 +914,7 @@
 
     <string name="shelf_from_the_community">コミュニティより</string>
 
-    <string name="shelf_youtube_charts">YouTube チャート</string>
+    <string name="shelf_youtube_charts">SHORTY PLAY チャート</string>
 
     <string name="shelf_trending">急上昇</string>
 
@@ -1043,7 +1043,7 @@
 
     <string name="auto_liked">Liked songs</string>
 
-    <string name="auto_login_title">Sign in to YouTube on your phone</string>
+    <string name="auto_login_title">Sign in to SHORTY PLAY on your phone</string>
 
     <string name="auto_login_subtitle">Open SHORTY PLAY on your phone to sign in</string>
 
@@ -1273,14 +1273,14 @@
     <string name="lossless_output_permission">Bluetoothコーデックを確認</string>
     <string name="lossless_output_permission_detail">付近のデバイスを許可すると、LDACまたはLHDCのヘッドホンでロスレス専用アドオンを使えます</string>
     <string name="cached_songs">キャッシュ済みの曲</string>
-    <string name="cached_songs_subtitle">曲キャッシュ内のYouTubeとJioSaavnの曲</string>
-    <string name="cached_songs_empty">キャッシュ済みの曲はまだありません。YouTubeやJioSaavnで再生した曲がここに表示されます。</string>
+    <string name="cached_songs_subtitle">曲キャッシュ内のSHORTY PLAYとJioSaavnの曲</string>
+    <string name="cached_songs_empty">キャッシュ済みの曲はまだありません。SHORTY PLAYやJioSaavnで再生した曲がここに表示されます。</string>
     <string name="cached_song_partial">一部のみ</string>
     <string name="remove_from_cache">キャッシュから削除</string>
     <string name="cached_song_remove">削除</string>
     <string name="removed_from_cache">曲のキャッシュから削除しました</string>
     <string name="show_cache_folder">キャッシュ済みの曲フォルダを表示</string>
-    <string name="show_cache_folder_subtitle">曲キャッシュに保存されたYouTubeとJioSaavnの曲のフォルダをライブラリに追加します</string>
+    <string name="show_cache_folder_subtitle">曲キャッシュに保存されたSHORTY PLAYとJioSaavnの曲のフォルダをライブラリに追加します</string>
     <string name="song_cache_unlimited">無制限</string>
     <string name="song_cache_unlimited_subtitle">上限なし。キャッシュされた音声はストレージがいっぱいになるまで増え続けます。</string>
     <string name="clear_song_cache_title">曲キャッシュを消去しますか？</string>
@@ -1342,7 +1342,7 @@
     <string name="onboarding_name_hint">あなたの名前</string>
     <string name="onboarding_name_footer">いっしょに聴くを使うと、友だちにこの名前が表示されます。あとから設定で変更できます。</string>
     <string name="onboarding_next">次へ</string>
-    <string name="onboarding_connect_title">YouTubeアカウントを接続</string>
+    <string name="onboarding_connect_title">SHORTY PLAYアカウントを接続</string>
     <string name="onboarding_connect_body">ライブラリ、プレイリスト、ミックスを引き継いで、友だちといっしょに聴くパーティーを始めましょう。</string>
     <string name="onboarding_sign_in_google">Googleでログイン</string>
     <string name="onboarding_skip_sign_in">ログインをスキップ</string>

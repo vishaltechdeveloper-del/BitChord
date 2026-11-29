@@ -94,7 +94,7 @@
     <string name="testing">Test ediliyor…</string>
     <string name="connected">Bağlandı</string>
     <string name="account_integrations">Hesap ve entegrasyonlar</string>
-    <string name="youtube_premium_audio">YouTube Premium sesi</string>
+    <string name="youtube_premium_audio">SHORTY PLAY Premium sesi</string>
     <string name="youtube_premium_audio_subtitle">Premium\'um var: standart 160 kbps yerine daha yüksek kaliteli ~256 kbps Opus akışı</string>
     <string name="account_scrobbling">Hesap ve scrobbling</string>
     <string name="rich_presence">Zengin varlık</string>
@@ -492,7 +492,7 @@
     <string name="sleep_timer_custom">Özel</string>
     <string name="start_sleep_timer">Zamanlayıcıyı başlat</string>
     <string name="sources_no_lossless">Etkin hiçbir kaynak kayıpsız ses sağlayamıyor. Yeniden kodlama yapmadan mevcut kayıpsız dosyaları çalmak için özel bir modül ekleyin.</string>
-    <string name="sources_order_footer">Bir kaynakta parça yoksa veya ulaşılamıyorsa SHORTY PLAY bir sonrakini dener. YouTube üzerindeki kaynaklar daha iyi bir sürüm döndürdüklerinde onun kaydının yerini alabilir.</string>
+    <string name="sources_order_footer">Bir kaynakta parça yoksa veya ulaşılamıyorsa SHORTY PLAY bir sonrakini dener. SHORTY PLAY üzerindeki kaynaklar daha iyi bir sürüm döndürdüklerinde onun kaydının yerini alabilir.</string>
     <string name="sources_order_header">Kaynaklar, bu sırayla denenir</string>
     <string name="sources_quality_capped">Bu bağlantı Yüksek kalitenin altına ayarlandığından, akışlar bu sınıra uyacak şekilde yeniden kodlanır. İndirmeler etkilenmez.</string>
     <string name="jiosaavn_mismatch_warning">Bir şarkının yanlış sürümünü eşleştirebilir. Riski sana ait olmak üzere etkinleştir.</string>
@@ -978,7 +978,7 @@
 
     <string name="shelf_workout">Antrenman</string>
 
-    <string name="shelf_youtube_charts">YouTube Listeleri</string>
+    <string name="shelf_youtube_charts">SHORTY PLAY Listeleri</string>
 
     <string name="subscriptions">Abonelikler</string>
 
@@ -1018,7 +1018,7 @@
 
     <string name="auto_liked">Beğenilen şarkılar</string>
 
-    <string name="auto_login_title">Telefonunuzda YouTube\'a giriş yapın</string>
+    <string name="auto_login_title">Telefonunuzda SHORTY PLAY\'a giriş yapın</string>
 
     <string name="auto_login_subtitle">Giriş yapmak için telefonunuzda SHORTY PLAY\'u açın</string>
 
@@ -1252,14 +1252,14 @@
     <string name="lossless_output_permission">Bluetooth kodeğini kontrol et</string>
     <string name="lossless_output_permission_detail">LDAC veya LHDC kulaklıkların kayıpsız eklentileri açabilmesi için Yakındaki cihazlar iznini verin</string>
     <string name="cached_songs">Önbellekteki şarkılar</string>
-    <string name="cached_songs_subtitle">Şarkı önbelleğindeki YouTube ve JioSaavn şarkıları</string>
-    <string name="cached_songs_empty">Henüz önbellekte şarkı yok. YouTube veya JioSaavn üzerinden çaldığın şarkılar burada görünecek.</string>
+    <string name="cached_songs_subtitle">Şarkı önbelleğindeki SHORTY PLAY ve JioSaavn şarkıları</string>
+    <string name="cached_songs_empty">Henüz önbellekte şarkı yok. SHORTY PLAY veya JioSaavn üzerinden çaldığın şarkılar burada görünecek.</string>
     <string name="cached_song_partial">Kısmi</string>
     <string name="remove_from_cache">Önbellekten kaldır</string>
     <string name="cached_song_remove">Kaldır</string>
     <string name="removed_from_cache">Şarkı önbelleğinden kaldırıldı</string>
     <string name="show_cache_folder">Önbellekteki şarkılar klasörünü göster</string>
-    <string name="show_cache_folder_subtitle">Kitaplığa, önbellekte tutulan YouTube ve JioSaavn şarkılarını içeren bir klasör ekler</string>
+    <string name="show_cache_folder_subtitle">Kitaplığa, önbellekte tutulan SHORTY PLAY ve JioSaavn şarkılarını içeren bir klasör ekler</string>
     <string name="song_cache_unlimited">Sınırsız</string>
     <string name="song_cache_unlimited_subtitle">Sınır yok. Önbellekteki ses, depolama alanı dolana kadar büyüyebilir.</string>
     <string name="clear_song_cache_title">Şarkı önbelleği temizlensin mi?</string>
@@ -1330,7 +1330,7 @@
     <string name="onboarding_name_hint">Adınız</string>
     <string name="onboarding_name_footer">Birlikte Dinle’yi kullandığınızda arkadaşlarınız bunu görür. Daha sonra Ayarlar’dan değiştirebilirsiniz.</string>
     <string name="onboarding_next">İleri</string>
-    <string name="onboarding_connect_title">YouTube hesabınızı bağlayın</string>
+    <string name="onboarding_connect_title">SHORTY PLAY hesabınızı bağlayın</string>
     <string name="onboarding_connect_body">Kitaplığınızı, çalma listelerinizi ve miksleri yanınızda taşıyın, arkadaşlarınızla Birlikte Dinle oturumu başlatın.</string>
     <string name="onboarding_sign_in_google">Google ile giriş yap</string>
     <string name="onboarding_skip_sign_in">Girişi atla</string>

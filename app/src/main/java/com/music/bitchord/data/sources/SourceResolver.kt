@@ -299,7 +299,7 @@ object SourceResolver {
         // track that played on YouTube look like a track that hadn't.
         TrackLog.d(
             TAG,
-            "substituted: '${target.title}' served by ${source.displayName} over YouTube" +
+            "substituted: '${target.title}' served by ${source.displayName} over SHORTY PLAY" +
                 " at ${stream.format.summary}" + if (stream.belowRequest) " (below request)" else "",
         )
         return stream
@@ -699,7 +699,7 @@ object SourceResolver {
         //
         // On the High rung nobody is: there is no lossless answer to look for,
         // so every ranked source goes into the race and competes on rendition
-        // alone. That is what puts JioSaavn's 320 in front of YouTube's AAC for
+        // alone. That is what puts JioSaavn's 320 in front of SHORTY PLAY's AAC for
         // a setting whose own description is "best AAC on offer".
         val bitExact = if (wantsLossless) ranked.filter { it.kind.canServeLossless } else emptyList()
         val elsewhere = ranked - bitExact.toSet()
@@ -713,7 +713,7 @@ object SourceResolver {
         // catches by sending the download to YouTube.
         // On the High rung a bit-exact answer is held back rather than thrown
         // away: someone who picked High picked the ~8MB file, so any lossy copy
-        // that beats YouTube's AAC still wins, but a FLAC from their own addon
+        // that beats SHORTY PLAY's AAC still wins, but a FLAC from their own addon
         // is a better answer than YouTube's Opus when nothing lossy is on offer.
         var losslessOverBudget: Pair<MusicSource, SourceStream>? = null
         val elsewhereBest = async {
@@ -814,7 +814,7 @@ object SourceResolver {
             losslessOverBudget?.let { (source, stream) ->
                 TrackLog.d(
                     TAG,
-                    "download: nothing lossy for '${target.title}' beats YouTube's AAC; " +
+                    "download: nothing lossy for '${target.title}' beats SHORTY PLAY's AAC; " +
                         "keeping ${source.displayName}'s ${stream.format.summary} instead",
                 )
                 return@coroutineScope stream
@@ -825,7 +825,7 @@ object SourceResolver {
                 TrackLog.d(
                     TAG,
                     "best offered for '${target.title}' is ${source.displayName}'s " +
-                        "${stream.format.summary}; taking YouTube's AAC over that",
+                        "${stream.format.summary}; taking SHORTY PLAY's AAC over that",
                 )
             }
             return@coroutineScope null
@@ -833,7 +833,7 @@ object SourceResolver {
         TrackLog.d(
             TAG,
             "download: '${target.title}' from ${winner.displayName} at ${chosen.format.summary}, " +
-                "over YouTube's AAC",
+                "over SHORTY PLAY's AAC",
         )
         chosen
     }
