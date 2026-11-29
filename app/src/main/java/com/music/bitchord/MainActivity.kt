@@ -6739,7 +6739,10 @@ private fun ZeuviaLaunchOverlays(
     // ---- until the user rates. Never again once rated. Dismissing counts as
     // ---- a shown prompt. Evaluated once per launch via remember.
     var showRatePrompt by remember { mutableStateOf(com.music.bitchord.appstatus.RateApp.shouldPrompt(context)) }
-    if (showRatePrompt && onboardingComplete) {
+    // One overlay at a time: the rating prompt waits until the Top 5
+    // Listeners dialog and the promo poster are both dismissed, instead of
+    // stacking on top of them like it did before.
+    if (showRatePrompt && onboardingComplete && leaderboardData == null && promoPoster == null) {
         com.music.bitchord.ui.components.RateDialog(
             onSubmit = { stars ->
                 showRatePrompt = false

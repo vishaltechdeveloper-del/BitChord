@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -16,10 +15,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.R
 import com.music.bitchord.ui.icons.SfIcons
+
+/** Gold for a chosen star, dim grey for one not yet chosen. */
+private val GoldStar = Color(0xFFFFB300)
+private val UnratedStar = Color(0xFF8A8A8A)
 
 /**
  * Star rating dialog, like 1.9.44's "Rate SHORTY PLAY".
@@ -46,7 +50,10 @@ fun RateDialog(
                     Icon(
                         imageVector = if (star <= selectedStars) SfIcons.StarFill else SfIcons.Star,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
+                        // Gold for chosen stars, dim grey for the rest. The
+                        // theme primary is white in dark mode, which made the
+                        // stars look plain white — 1.9.44's are gold.
+                        tint = if (star <= selectedStars) GoldStar else UnratedStar,
                         modifier = Modifier
                             .size(36.dp)
                             .clickable { selectedStars = star },
