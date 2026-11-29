@@ -263,6 +263,9 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
         // None touches startup or the UI — see each class.
         com.music.bitchord.security.ShaCheck.check(this)
         com.music.bitchord.appstatus.AppStatusCheck.check(this)
+        // Play heartbeat: records this device under its version, which is
+        // what Stats → "Users by version" counts (1.9.44 behaviour).
+        com.music.bitchord.appstatus.PlayPing.check(this)
         com.music.bitchord.promo.PromoCheck.fetchOnLaunch(this)
     }
 
