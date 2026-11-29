@@ -233,7 +233,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
                     android:scheme="https"
-                    android:host="bitchord.kushagrasingh.in"
+                    android:host="zeuvia.vishaltech.site"
                     android:pathPattern="/invite/......" />
             </intent-filter>
 
@@ -243,7 +243,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
-                    android:scheme="bitchord"
+                    android:scheme="zeuvia"
                     android:host="party" />
             </intent-filter>
 
