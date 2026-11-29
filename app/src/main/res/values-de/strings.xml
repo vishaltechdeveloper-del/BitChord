@@ -34,7 +34,7 @@
     <string name="on_device">Auf dem Gerät</string>
     <string name="playlists">Playlists</string>
     <string name="new_playlist">Neue Playlist</string>
-    <string name="saved_to_youtube_music">In YouTube Music gespeichert</string>
+    <string name="saved_to_youtube_music">In SHORTY PLAY gespeichert</string>
     <string name="sign_in">Anmelden</string>
     <string name="sign_out">Abmelden</string>
     <string name="signed_in">Angemeldet</string>
@@ -65,7 +65,7 @@
     <string name="artists">Künstler</string>
     <string name="albums">Alben</string>
     <string name="no_album_metadata">Keiner dieser Titel gibt an, zu welchem Album er gehört.</string>
-    <string name="search_empty">Durchsuche Millionen Songs auf YouTube Music.</string>
+    <string name="search_empty">Durchsuche Millionen Songs auf SHORTY PLAY.</string>
     <string name="recent_searches">Letzte Suchanfragen</string>
     <string name="clear">Löschen</string>
     <string name="search_hint">Künstler, Songs, Songtexte und mehr</string>
@@ -119,7 +119,7 @@
     <string name="open_releases_page">Release-Seite öffnen</string>
     <string name="whats_new">Neuerungen</string>
     <string name="log_copied">Protokoll kopiert · %1$d Zeilen</string>
-    <string name="sign_in_youtube_music">Bei YouTube Music anmelden</string>
+    <string name="sign_in_youtube_music">Bei SHORTY PLAY anmelden</string>
     <string name="sign_in_discord">Bei Discord anmelden</string>
     <string name="personalized_recommendations">Erhalte personalisierte Empfehlungen</string>
     <string name="play_next">Als Nächstes wiedergeben</string>
@@ -296,7 +296,7 @@
     <string name="discord">Discord</string>
     <string name="discord_account">Discord-Konto</string>
     <string name="discord_button_variables">{song_name}, {artist_name} und {album_name} werden durch den aktuellen Titel ersetzt.</string>
-    <string name="discord_buttons_footer">{song_name}, {artist_name} und {album_name} werden durch den Titel ersetzt. Die erste Schaltfläche öffnet den Song in YouTube Music, die zweite öffnet dieses Projekt.</string>
+    <string name="discord_buttons_footer">{song_name}, {artist_name} und {album_name} werden durch den Titel ersetzt. Die erste Schaltfläche öffnet den Song in SHORTY PLAY, die zweite öffnet dieses Projekt.</string>
     <string name="discord_presence_footer">Die Karte wird aktualisiert, wenn sich Titel, Position oder Wiedergabestatus ändern. Sie wird geleert, sobald die Wiedergabe stoppt.</string>
     <string name="discord_show_audio_quality">Audioqualität anzeigen</string>
     <string name="discord_show_audio_quality_subtitle">Hi-Res-, Lossless- und Dolby-Angaben auf der Statuskarte</string>
@@ -338,7 +338,7 @@
     <string name="saved_to_bitchord_folder">In Music/SHORTY PLAY gespeichert</string>
     <string name="nothing_downloading">Nichts wird heruntergeladen</string>
     <string name="nothing_to_explore">Gerade nichts zu entdecken</string>
-    <string name="no_youtube_music_results">Keine Ergebnisse von YouTube Music</string>
+    <string name="no_youtube_music_results">Keine Ergebnisse von SHORTY PLAY</string>
     <string name="library_empty">Noch nichts in deiner Bibliothek</string>
     <string name="history_sign_in_required">Melde dich an, um zu sehen, was du gehört hast</string>
     <string name="history_empty">Noch nichts gespielt</string>
@@ -346,7 +346,7 @@
     <string name="downloaded_playlist_empty">Von dieser Playlist ist nichts mehr auf diesem Gerät vorhanden</string>
     <string name="no_local_audio_found">Keine Audiodateien auf diesem Gerät gefunden</string>
     <string name="no_internet_connection">Keine Internetverbindung</string>
-    <string name="youtube_request_rejected">YouTube Music hat die Anfrage abgelehnt. Versuche, dich erneut anzumelden.</string>
+    <string name="youtube_request_rejected">SHORTY PLAY hat die Anfrage abgelehnt. Versuche, dich erneut anzumelden.</string>
     <string name="something_went_wrong">Etwas ist schiefgelaufen</string>
     <string name="unknown_artist">Unbekannter Künstler</string>
     <plurals name="downloads_failed_count">
@@ -845,7 +845,7 @@
 
     <string name="card_views_format">%1$s Aufrufe</string>
 
-    <string name="channel_session_unavailable">Noch keine Sitzung — bitte zuerst YouTube Music öffnen</string>
+    <string name="channel_session_unavailable">Noch keine Sitzung — bitte zuerst SHORTY PLAY öffnen</string>
 
     <string name="channel_switch_instructions">Mit Avatar wechseln, dann \'Diesen Kanal nutzen\' tippen</string>
 
@@ -862,7 +862,7 @@
 
     <string name="current_profile">Aktuelles Profil</string>
 
-    <string name="default_youtube_profile">Standard-YouTube Music-Profil</string>
+    <string name="default_youtube_profile">Standard-SHORTY PLAY-Profil</string>
 
     <string name="dolby_atmos">Dolby Atmos</string>
 
@@ -1316,28 +1316,28 @@
     <string name="recent_ep">Neue EP</string>
     <string name="recent_single">Neue Single</string>
     <string name="spotify">Spotify</string>
-    <string name="spotify_connect_subtitle">Melde dich an, um deine Playlists zu laden. Die Wiedergabe nutzt YouTube Music.</string>
+    <string name="spotify_connect_subtitle">Melde dich an, um deine Playlists zu laden. Die Wiedergabe nutzt SHORTY PLAY.</string>
     <string name="spotify_disconnect">Trennen</string>
     <string name="spotify_empty_playlists">Keine Playlists auf diesem Konto</string>
     <string name="spotify_empty_tracks">Diese Playlist enthält keine Titel</string>
     <string name="spotify_import_button">Importieren</string>
-    <string name="spotify_import_description">Füge einen öffentlichen Playlist-Link ein. Titel werden auf YouTube Music abgeglichen.</string>
-    <string name="spotify_import_description_local">Füge einen öffentlichen Playlist-Link ein. Titel werden auf YouTube Music abgeglichen und auf diesem Gerät gespeichert.</string>
+    <string name="spotify_import_description">Füge einen öffentlichen Playlist-Link ein. Titel werden auf SHORTY PLAY abgeglichen.</string>
+    <string name="spotify_import_description_local">Füge einen öffentlichen Playlist-Link ein. Titel werden auf SHORTY PLAY abgeglichen und auf diesem Gerät gespeichert.</string>
     <string name="spotify_import_done">„%1$s“ importiert</string>
     <string name="spotify_import_empty_playlist">Keine Titel in dieser Playlist</string>
     <string name="spotify_import_failed">Playlist konnte nicht importiert werden: %1$s</string>
     <string name="spotify_import_fetching">Spotify-Playlist wird gelesen…</string>
     <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">Das ist kein Spotify-Playlist-Link.</string>
-    <string name="spotify_import_local_fallback">Konnte sie nicht auf YouTube Music anlegen, darum wurde „%1$s“ auf diesem Gerät gespeichert.</string>
+    <string name="spotify_import_local_fallback">Konnte sie nicht auf SHORTY PLAY anlegen, darum wurde „%1$s“ auf diesem Gerät gespeichert.</string>
     <string name="spotify_import_matching">Titel werden abgeglichen %1$d von %2$d</string>
-    <string name="spotify_import_none">Keiner dieser Titel wurde auf YouTube Music gefunden.</string>
+    <string name="spotify_import_none">Keiner dieser Titel wurde auf SHORTY PLAY gefunden.</string>
     <string name="spotify_import_title">Spotify-Playlist importieren</string>
-    <string name="spotify_import_unmatched">%1$d Titel wurden auf YouTube Music nicht gefunden</string>
+    <string name="spotify_import_unmatched">%1$d Titel wurden auf SHORTY PLAY nicht gefunden</string>
     <string name="spotify_library_subtitle">Deine Spotify-Playlists</string>
     <string name="spotify_sign_in">Bei Spotify anmelden</string>
     <string name="spotify_use_spdc_token">sp_dc-Token verwenden</string>
-    <string name="spotify_track_unavailable">Diesen Titel gab es nicht auf YouTube Music</string>
+    <string name="spotify_track_unavailable">Diesen Titel gab es nicht auf SHORTY PLAY</string>
     <string name="artist_signatures">Künstlersignaturen</string>
     <string name="artist_signatures_subtitle">Zeigt eine handschriftliche Signatur, wenn Apple Music kein Titellogo hat</string>
     <string name="artist_signatures_url">Signatur-API-URL</string>

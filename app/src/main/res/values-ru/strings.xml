@@ -36,7 +36,7 @@
     <string name="on_device">На устройстве</string>
     <string name="playlists">Плейлисты</string>
     <string name="new_playlist">Новый плейлист</string>
-    <string name="saved_to_youtube_music">Сохранено в YouTube Music</string>
+    <string name="saved_to_youtube_music">Сохранено в SHORTY PLAY</string>
     <string name="sign_in">Войти</string>
     <string name="sign_out">Выйти</string>
     <string name="signed_in">Вход выполнен</string>
@@ -73,7 +73,7 @@
     <string name="artists">Исполнители</string>
     <string name="albums">Альбомы</string>
     <string name="no_album_metadata">Ни один из этих треков не указывает свой альбом.</string>
-    <string name="search_empty">Ищите миллионы песен на YouTube Music.</string>
+    <string name="search_empty">Ищите миллионы песен на SHORTY PLAY.</string>
     <string name="recent_searches">Недавние запросы</string>
     <string name="clear">Очистить</string>
     <string name="search_hint">Исполнители, песни, тексты и многое другое</string>
@@ -129,7 +129,7 @@
     <string name="open_releases_page">Открыть страницу релизов</string>
     <string name="whats_new">Что нового</string>
     <string name="log_copied">Журнал скопирован · %1$d строк</string>
-    <string name="sign_in_youtube_music">Войти в YouTube Music</string>
+    <string name="sign_in_youtube_music">Войти в SHORTY PLAY</string>
     <string name="sign_in_discord">Войти в Discord</string>
     <string name="personalized_recommendations">Получайте персональные рекомендации</string>
     <string name="play_next">Следующим</string>
@@ -306,7 +306,7 @@
     <string name="discord">Discord</string>
     <string name="discord_account">Аккаунт Discord</string>
     <string name="discord_button_variables">{song_name}, {artist_name} и {album_name} заменяются данными текущего трека.</string>
-    <string name="discord_buttons_footer">{song_name}, {artist_name} и {album_name} заменяются данными трека. Первая кнопка открывает песню в YouTube Music, а вторая — этот проект.</string>
+    <string name="discord_buttons_footer">{song_name}, {artist_name} и {album_name} заменяются данными трека. Первая кнопка открывает песню в SHORTY PLAY, а вторая — этот проект.</string>
     <string name="discord_presence_footer">Карточка обновляется при изменении трека, позиции воспроизведения или его состояния. Она исчезает, когда воспроизведение останавливается.</string>
     <string name="discord_show_audio_quality">Показывать качество звука</string>
     <string name="discord_show_audio_quality_subtitle">Характеристики Hi-Res, lossless и Dolby в карточке статуса</string>
@@ -340,7 +340,7 @@
     <string name="wifi_only_download_refusal">Загрузки ограничены сетью Wi-Fi. Отключите это в настройках, чтобы использовать мобильные данные.</string>
     <string name="pinned_playlist_limit">Можно закрепить не более %1$d плейлистов</string>
     <string name="downloaded_playlist">Загруженный плейлист</string>
-    <string name="library_sign_in_description">Войдите в свой аккаунт Google, чтобы видеть понравившиеся песни, плейлисты и историю YouTube Music.</string>
+    <string name="library_sign_in_description">Войдите в свой аккаунт Google, чтобы видеть понравившиеся песни, плейлисты и историю SHORTY PLAY.</string>
     <string name="downloads_progress">Загрузки · %1$d%%</string>
     <string name="downloads_finished">Загрузки · завершено</string>
     <string name="downloading_progress">Загрузка · %1$d%%</string>
@@ -348,7 +348,7 @@
     <string name="saved_to_bitchord_folder">Сохранено в Музыка/SHORTY PLAY</string>
     <string name="nothing_downloading">Ничего не загружается</string>
     <string name="nothing_to_explore">Сейчас нечего смотреть в обзоре</string>
-    <string name="no_youtube_music_results">Нет результатов из YouTube Music</string>
+    <string name="no_youtube_music_results">Нет результатов из SHORTY PLAY</string>
     <string name="library_empty">В библиотеке пока ничего нет</string>
     <string name="history_sign_in_required">Войдите, чтобы увидеть, что вы слушали</string>
     <string name="history_empty">Пока ничего не воспроизводилось</string>
@@ -356,7 +356,7 @@
     <string name="downloaded_playlist_empty">На этом устройстве не осталось ничего из этого плейлиста</string>
     <string name="no_local_audio_found">На этом устройстве не найдено аудиофайлов</string>
     <string name="no_internet_connection">Нет подключения к интернету</string>
-    <string name="youtube_request_rejected">YouTube Music отклонил запрос. Попробуйте войти снова.</string>
+    <string name="youtube_request_rejected">SHORTY PLAY отклонил запрос. Попробуйте войти снова.</string>
     <string name="something_went_wrong">Что-то пошло не так</string>
     <string name="unknown_artist">Неизвестный исполнитель</string>
     <plurals name="downloads_failed_count">
@@ -461,7 +461,7 @@
     <string name="rich_presence_footer">Показывать, что вы слушаете, в вашем профиле Discord.</string>
     <string name="save_name">Сохранить название</string>
     <string name="saved_to_downloads">Сохранено в Загрузки</string>
-    <string name="saved_to_youtube_music_account">Сохранено в вашем аккаунте YouTube Music</string>
+    <string name="saved_to_youtube_music_account">Сохранено в вашем аккаунте SHORTY PLAY</string>
     <string name="scrobble_delay">Задержка скробблинга</string>
     <string name="scrobble_delay_subtitle">Насколько далеко в песню скробблить</string>
     <string name="scrobble_timing">Время скробблинга</string>
@@ -695,7 +695,7 @@
     <string name="swipe_plays_next">Свайп песни ставит её следующей</string>
     <string name="swipe_adds_to_queue">Если отключено, свайп добавляет песню в конец очереди</string>
     <string name="import_backup_warning">Это заменит настройки и историю прослушивания на этом устройстве содержимым файла. Сначала экспортируйте текущие данные, если хотите их сохранить.</string>
-    <string name="youtube_music_account">Аккаунт YouTube Music</string>
+    <string name="youtube_music_account">Аккаунт SHORTY PLAY</string>
     <string name="tap_to_sign_in_google">Нажмите, чтобы войти через Google</string>
     <string name="export_succeeded">Экспортированы настройки и %1$s</string>
     <string name="export_failed">Ошибка экспорта: %1$s</string>
@@ -873,7 +873,7 @@
 
     <string name="card_views_format">%1$s просмотров</string>
 
-    <string name="channel_session_unavailable">Сессия еще не найдена — сначала откройте YouTube Music</string>
+    <string name="channel_session_unavailable">Сессия еще не найдена — сначала откройте SHORTY PLAY</string>
 
     <string name="channel_switch_instructions">Смените через аватар, затем нажмите \'Использовать этот канал\'</string>
 
@@ -890,7 +890,7 @@
 
     <string name="current_profile">Текущий профиль</string>
 
-    <string name="default_youtube_profile">Стандартный профиль YouTube Music</string>
+    <string name="default_youtube_profile">Стандартный профиль SHORTY PLAY</string>
 
     <string name="dolby_atmos">Dolby Atmos</string>
 
@@ -1348,28 +1348,28 @@
     <string name="recent_ep">Недавний EP</string>
     <string name="recent_single">Недавний сингл</string>
     <string name="spotify">Spotify</string>
-    <string name="spotify_connect_subtitle">Войдите, чтобы загрузить свои плейлисты. Воспроизведение идёт через YouTube Music.</string>
+    <string name="spotify_connect_subtitle">Войдите, чтобы загрузить свои плейлисты. Воспроизведение идёт через SHORTY PLAY.</string>
     <string name="spotify_disconnect">Отключить</string>
     <string name="spotify_empty_playlists">В этом аккаунте нет плейлистов</string>
     <string name="spotify_empty_tracks">В этом плейлисте нет треков</string>
     <string name="spotify_import_button">Импорт</string>
-    <string name="spotify_import_description">Вставьте ссылку на публичный плейлист. Треки сопоставляются на YouTube Music.</string>
-    <string name="spotify_import_description_local">Вставьте ссылку на публичный плейлист. Треки сопоставляются на YouTube Music и сохраняются на этом устройстве.</string>
+    <string name="spotify_import_description">Вставьте ссылку на публичный плейлист. Треки сопоставляются на SHORTY PLAY.</string>
+    <string name="spotify_import_description_local">Вставьте ссылку на публичный плейлист. Треки сопоставляются на SHORTY PLAY и сохраняются на этом устройстве.</string>
     <string name="spotify_import_done">Импортирован «%1$s»</string>
     <string name="spotify_import_empty_playlist">В этом плейлисте нет треков</string>
     <string name="spotify_import_failed">Не удалось импортировать плейлист: %1$s</string>
     <string name="spotify_import_fetching">Читаем плейлист Spotify…</string>
     <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">Это не ссылка на плейлист Spotify.</string>
-    <string name="spotify_import_local_fallback">Не удалось создать её на YouTube Music, поэтому «%1$s» сохранена на этом устройстве.</string>
+    <string name="spotify_import_local_fallback">Не удалось создать её на SHORTY PLAY, поэтому «%1$s» сохранена на этом устройстве.</string>
     <string name="spotify_import_matching">Сопоставление треков %1$d из %2$d</string>
-    <string name="spotify_import_none">Ни один из этих треков не найден на YouTube Music.</string>
+    <string name="spotify_import_none">Ни один из этих треков не найден на SHORTY PLAY.</string>
     <string name="spotify_import_title">Импорт плейлиста из Spotify</string>
-    <string name="spotify_import_unmatched">%1$d треков не найдено на YouTube Music</string>
+    <string name="spotify_import_unmatched">%1$d треков не найдено на SHORTY PLAY</string>
     <string name="spotify_library_subtitle">Ваши плейлисты Spotify</string>
     <string name="spotify_sign_in">Войти через Spotify</string>
     <string name="spotify_use_spdc_token">Использовать токен sp_dc</string>
-    <string name="spotify_track_unavailable">Не удалось найти этот трек на YouTube Music</string>
+    <string name="spotify_track_unavailable">Не удалось найти этот трек на SHORTY PLAY</string>
     <string name="artist_signatures">Подписи исполнителей</string>
     <string name="artist_signatures_subtitle">Показывает подпись от руки, если в Apple Music нет заголовочного логотипа</string>
     <string name="artist_signatures_url">URL API подписей</string>

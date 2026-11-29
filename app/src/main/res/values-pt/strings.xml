@@ -36,7 +36,7 @@
     <string name="on_device">No dispositivo</string>
     <string name="playlists">Playlists</string>
     <string name="new_playlist">Nova playlist</string>
-    <string name="saved_to_youtube_music">Salva no YouTube Music</string>
+    <string name="saved_to_youtube_music">Salva no SHORTY PLAY</string>
     <string name="sign_in">Entrar</string>
     <string name="sign_out">Sair</string>
     <string name="signed_in">Conectado</string>
@@ -67,7 +67,7 @@
     <string name="artists">Artistas</string>
     <string name="albums">Álbuns</string>
     <string name="no_album_metadata">Nenhuma dessas faixas indica a qual álbum pertence.</string>
-    <string name="search_empty">Pesquise milhões de músicas no YouTube Music.</string>
+    <string name="search_empty">Pesquise milhões de músicas no SHORTY PLAY.</string>
     <string name="recent_searches">Pesquisas recentes</string>
     <string name="clear">Limpar</string>
     <string name="search_hint">Artistas, músicas, letras e mais</string>
@@ -121,7 +121,7 @@
     <string name="open_releases_page">Abrir página de lançamentos</string>
     <string name="whats_new">Novidades</string>
     <string name="log_copied">Log copiado · %1$d linhas</string>
-    <string name="sign_in_youtube_music">Entrar no YouTube Music</string>
+    <string name="sign_in_youtube_music">Entrar no SHORTY PLAY</string>
     <string name="sign_in_discord">Entrar no Discord</string>
     <string name="personalized_recommendations">Receba recomendações personalizadas</string>
     <string name="play_next">Tocar a seguir</string>
@@ -298,7 +298,7 @@
     <string name="discord">Discord</string>
     <string name="discord_account">Conta do Discord</string>
     <string name="discord_button_variables">{song_name}, {artist_name} e {album_name} são substituídos pela faixa atual.</string>
-    <string name="discord_buttons_footer">{song_name}, {artist_name} e {album_name} são substituídos pela faixa. O primeiro botão abre a música no YouTube Music e o segundo abre este projeto.</string>
+    <string name="discord_buttons_footer">{song_name}, {artist_name} e {album_name} são substituídos pela faixa. O primeiro botão abre a música no SHORTY PLAY e o segundo abre este projeto.</string>
     <string name="discord_presence_footer">O cartão é atualizado quando a faixa, a posição ou o estado de reprodução mudam. Ele é limpo quando a reprodução para.</string>
     <string name="discord_show_audio_quality">Mostrar qualidade de áudio</string>
     <string name="discord_show_audio_quality_subtitle">Especificações Hi-Res, lossless e Dolby no cartão de status</string>
@@ -332,7 +332,7 @@
     <string name="wifi_only_download_refusal">Os downloads são limitados ao Wi-Fi. Desligue isso nas Configurações para usar dados móveis.</string>
     <string name="pinned_playlist_limit">Apenas %1$d playlists podem ser fixadas</string>
     <string name="downloaded_playlist">Playlist baixada</string>
-    <string name="library_sign_in_description">Faça login em sua conta do Google para ver suas músicas curtidas, playlists e histórico do YouTube Music.</string>
+    <string name="library_sign_in_description">Faça login em sua conta do Google para ver suas músicas curtidas, playlists e histórico do SHORTY PLAY.</string>
     <string name="downloads_progress">Downloads · %1$d%%</string>
     <string name="downloads_finished">Downloads · concluídos</string>
     <string name="downloading_progress">Baixando · %1$d%%</string>
@@ -340,7 +340,7 @@
     <string name="saved_to_bitchord_folder">Salvo em Música/SHORTY PLAY</string>
     <string name="nothing_downloading">Nenhum download em andamento</string>
     <string name="nothing_to_explore">Nada para explorar agora</string>
-    <string name="no_youtube_music_results">Sem resultados do YouTube Music</string>
+    <string name="no_youtube_music_results">Sem resultados do SHORTY PLAY</string>
     <string name="library_empty">Nada em sua biblioteca ainda</string>
     <string name="history_sign_in_required">Faça login para ver o que você tem ouvido</string>
     <string name="history_empty">Nada reproduzido ainda</string>
@@ -348,7 +348,7 @@
     <string name="downloaded_playlist_empty">Nada desta playlist permanece neste dispositivo</string>
     <string name="no_local_audio_found">Nenhum arquivo de áudio encontrado neste dispositivo</string>
     <string name="no_internet_connection">Sem conexão com a internet</string>
-    <string name="youtube_request_rejected">O YouTube Music rejeitou a solicitação. Tente fazer login novamente.</string>
+    <string name="youtube_request_rejected">O SHORTY PLAY rejeitou a solicitação. Tente fazer login novamente.</string>
     <string name="something_went_wrong">Algo deu errado</string>
     <string name="unknown_artist">Artista desconhecido</string>
     <string name="your_playlists">Suas playlists</string>
@@ -408,7 +408,7 @@
     <string name="rich_presence_footer">Mostre o que você está jogando em seu perfil do Discord.</string>
     <string name="save_name">Salvar nome</string>
     <string name="saved_to_downloads">Salvo em Downloads</string>
-    <string name="saved_to_youtube_music_account">Salvo na sua conta do YouTube Music</string>
+    <string name="saved_to_youtube_music_account">Salvo na sua conta do SHORTY PLAY</string>
     <string name="scrobble_delay">Atraso do scrobble</string>
     <string name="scrobble_delay_subtitle">Até que ponto em uma música fazer scrobble</string>
     <string name="scrobble_timing">Tempo de scrobble</string>
@@ -623,7 +623,7 @@
     <string name="swipe_plays_next">Deslizar uma música toca em seguida</string>
     <string name="swipe_adds_to_queue">Quando desativado, deslizar adiciona ao fim da fila</string>
     <string name="import_backup_warning">Isso substituirá os dados deste dispositivo. Exporte seus dados atuais se quiser mantê-los.</string>
-    <string name="youtube_music_account">Conta do YouTube Music</string>
+    <string name="youtube_music_account">Conta do SHORTY PLAY</string>
     <string name="tap_to_sign_in_google">Toque para fazer login com o Google</string>
     <string name="export_succeeded">Exportado configurações e %1$s</string>
     <string name="export_failed">Exportação falhou: %1$s</string>
@@ -850,7 +850,7 @@
 
     <string name="card_views_format">%1$s visualizações</string>
 
-    <string name="channel_session_unavailable">Nenhuma sessão nesta página ainda — abra o YouTube Music primeiro</string>
+    <string name="channel_session_unavailable">Nenhuma sessão nesta página ainda — abra o SHORTY PLAY primeiro</string>
 
     <string name="channel_switch_instructions">Alterne pelo avatar e toque em Usar este canal</string>
 
@@ -867,7 +867,7 @@
 
     <string name="current_profile">Perfil atual</string>
 
-    <string name="default_youtube_profile">Perfil padrão do YouTube Music</string>
+    <string name="default_youtube_profile">Perfil padrão do SHORTY PLAY</string>
 
     <string name="dolby_atmos">Dolby Atmos</string>
 
@@ -1321,28 +1321,28 @@
     <string name="recent_ep">EP recente</string>
     <string name="recent_single">Single recente</string>
     <string name="spotify">Spotify</string>
-    <string name="spotify_connect_subtitle">Entre para carregar suas playlists. A reprodução usa o YouTube Music.</string>
+    <string name="spotify_connect_subtitle">Entre para carregar suas playlists. A reprodução usa o SHORTY PLAY.</string>
     <string name="spotify_disconnect">Desconectar</string>
     <string name="spotify_empty_playlists">Nenhuma playlist nesta conta</string>
     <string name="spotify_empty_tracks">Esta playlist não tem músicas</string>
     <string name="spotify_import_button">Importar</string>
-    <string name="spotify_import_description">Cole um link público de playlist. As músicas são encontradas no YouTube Music.</string>
-    <string name="spotify_import_description_local">Cole um link público de playlist. As músicas são encontradas no YouTube Music e salvas neste dispositivo.</string>
+    <string name="spotify_import_description">Cole um link público de playlist. As músicas são encontradas no SHORTY PLAY.</string>
+    <string name="spotify_import_description_local">Cole um link público de playlist. As músicas são encontradas no SHORTY PLAY e salvas neste dispositivo.</string>
     <string name="spotify_import_done">‘%1$s’ importada</string>
     <string name="spotify_import_empty_playlist">Nenhuma música nesta playlist</string>
     <string name="spotify_import_failed">Não foi possível importar a playlist: %1$s</string>
     <string name="spotify_import_fetching">Lendo a playlist do Spotify…</string>
     <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">Isso não é um link de playlist do Spotify.</string>
-    <string name="spotify_import_local_fallback">Não foi possível criá-la no YouTube Music, então ‘%1$s’ foi salva neste dispositivo.</string>
+    <string name="spotify_import_local_fallback">Não foi possível criá-la no SHORTY PLAY, então ‘%1$s’ foi salva neste dispositivo.</string>
     <string name="spotify_import_matching">Localizando músicas %1$d de %2$d</string>
-    <string name="spotify_import_none">Nenhuma dessas músicas foi encontrada no YouTube Music.</string>
+    <string name="spotify_import_none">Nenhuma dessas músicas foi encontrada no SHORTY PLAY.</string>
     <string name="spotify_import_title">Importar playlist do Spotify</string>
-    <string name="spotify_import_unmatched">%1$d músicas não foram encontradas no YouTube Music</string>
+    <string name="spotify_import_unmatched">%1$d músicas não foram encontradas no SHORTY PLAY</string>
     <string name="spotify_library_subtitle">Suas playlists do Spotify</string>
     <string name="spotify_sign_in">Entrar com Spotify</string>
     <string name="spotify_use_spdc_token">Usar token sp_dc</string>
-    <string name="spotify_track_unavailable">Não foi possível encontrar essa música no YouTube Music</string>
+    <string name="spotify_track_unavailable">Não foi possível encontrar essa música no SHORTY PLAY</string>
     <string name="artist_signatures">Assinaturas de artistas</string>
     <string name="artist_signatures_subtitle">Mostra uma assinatura manuscrita quando o Apple Music não tem logotipo de título</string>
     <string name="artist_signatures_url">URL da API de assinaturas</string>

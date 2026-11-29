@@ -36,7 +36,7 @@
     <string name="on_device">במכשיר</string>
     <string name="playlists">פלייליסטים</string>
     <string name="new_playlist">פלייליסט חדש</string>
-    <string name="saved_to_youtube_music">נשמר ל-YouTube Music</string>
+    <string name="saved_to_youtube_music">נשמר ל-SHORTY PLAY</string>
     <string name="sign_in">התחברות</string>
     <string name="sign_out">התנתקות</string>
     <string name="signed_in">מחובר</string>
@@ -67,7 +67,7 @@
     <string name="artists">אמנים</string>
     <string name="albums">אלבומים</string>
     <string name="no_album_metadata">אף אחת מהרצועות האלה לא מציינת מאיזה אלבום היא.</string>
-    <string name="search_empty">חפשו מיליוני שירים ב-YouTube Music.</string>
+    <string name="search_empty">חפשו מיליוני שירים ב-SHORTY PLAY.</string>
     <string name="recent_searches">חיפושים אחרונים</string>
     <string name="clear">ניקוי</string>
     <string name="search_hint">אמנים, שירים, מילות שיר ועוד</string>
@@ -121,7 +121,7 @@
     <string name="open_releases_page">פתיחת דף הגרסאות</string>
     <string name="whats_new">מה חדש</string>
     <string name="log_copied">היומן הועתק · %1$d שורות</string>
-    <string name="sign_in_youtube_music">התחברות ל-YouTube Music</string>
+    <string name="sign_in_youtube_music">התחברות ל-SHORTY PLAY</string>
     <string name="sign_in_discord">התחברות ל-Discord</string>
     <string name="personalized_recommendations">קבל המלצות מותאמות אישית עבורך</string>
     <string name="play_next">נגן הבא</string>
@@ -297,7 +297,7 @@
     <string name="discord">דיסקורד</string>
     <string name="discord_account">חשבון דיסקורד</string>
     <string name="discord_button_variables">{song_name}, {artist_name} ו-{album_name} מוחלפים בשיר הנוכחי.</string>
-    <string name="discord_buttons_footer">{song_name}, {artist_name} ו-{album_name} מוחלפים בשיר. הכפתור הראשון פותח את השיר ב-YouTube Music והשני פותח פרויקט זה.</string>
+    <string name="discord_buttons_footer">{song_name}, {artist_name} ו-{album_name} מוחלפים בשיר. הכפתור הראשון פותח את השיר ב-SHORTY PLAY והשני פותח פרויקט זה.</string>
     <string name="discord_presence_footer">הכרטיס מתעדכן כאשר הרצועה, המיקום או מצב ההפעלה משתנים. הוא נמחק כאשר ההפעלה נפסקת.</string>
     <string name="discord_show_audio_quality">הצגת איכות השמע</string>
     <string name="discord_show_audio_quality_subtitle">מפרטי Hi-Res, Lossless ו-Dolby בכרטיס הנוכחות</string>
@@ -331,7 +331,7 @@
     <string name="wifi_only_download_refusal">הורדות מוגבלות ל-Wi-Fi. כבה זאת בהגדרות כדי להשתמש בנתונים סלולריים.</string>
     <string name="pinned_playlist_limit">ניתן לנעוץ רק %1$d רשימות השמעה</string>
     <string name="downloaded_playlist">רשימת השמעה שהורדה</string>
-    <string name="library_sign_in_description">היכנס לחשבון הגוגל שלך כדי לראות את השירים שאהבת, רשימות ההשמעה והיסטוריית ה-YouTube Music.</string>
+    <string name="library_sign_in_description">היכנס לחשבון הגוגל שלך כדי לראות את השירים שאהבת, רשימות ההשמעה והיסטוריית ה-SHORTY PLAY.</string>
     <string name="downloads_progress">הורדות · %1$d%%</string>
     <string name="downloads_finished">הורדות · הסתיימו</string>
     <string name="downloading_progress">מוריד · %1$d%%</string>
@@ -339,7 +339,7 @@
     <string name="saved_to_bitchord_folder">נשמר ב-Music/SHORTY PLAY</string>
     <string name="nothing_downloading">שום דבר לא יורד</string>
     <string name="nothing_to_explore">אין מה לחקור כרגע</string>
-    <string name="no_youtube_music_results">אין תוצאות מ-YouTube Music</string>
+    <string name="no_youtube_music_results">אין תוצאות מ-SHORTY PLAY</string>
     <string name="library_empty">שום דבר בספרייה שלך עדיין</string>
     <string name="history_sign_in_required">היכנס כדי לראות למה האזנת</string>
     <string name="history_empty">שום דבר לא הושמע עדיין</string>
@@ -347,7 +347,7 @@
     <string name="downloaded_playlist_empty">שום דבר מרשימת ההשמעה הזו לא נשאר במכשיר הזה</string>
     <string name="no_local_audio_found">לא נמצאו קבצי שמע במכשיר זה</string>
     <string name="no_internet_connection">אין חיבור אינטרנט</string>
-    <string name="youtube_request_rejected">YouTube Music דחתה את הבקשה. נסה להתחבר שוב.</string>
+    <string name="youtube_request_rejected">SHORTY PLAY דחתה את הבקשה. נסה להתחבר שוב.</string>
     <string name="something_went_wrong">משהו השתבש</string>
     <string name="unknown_artist">אמן לא ידוע</string>
     <string name="your_playlists">רשימות ההשמעה שלך</string>
@@ -407,7 +407,7 @@
     <string name="rich_presence_footer">הראה במה אתה משחק בפרופיל דיסקורד שלך.</string>
     <string name="save_name">שמור שם</string>
     <string name="saved_to_downloads">נשמר בהורדות</string>
-    <string name="saved_to_youtube_music_account">נשמר בחשבון ה-YouTube Music שלך</string>
+    <string name="saved_to_youtube_music_account">נשמר בחשבון ה-SHORTY PLAY שלך</string>
     <string name="scrobble_delay">השהיית scrobble</string>
     <string name="scrobble_delay_subtitle">כמה רחוק בתוך השיר כדי לתעד</string>
     <string name="scrobble_timing">תזמון scrobble</string>
@@ -622,7 +622,7 @@
     <string name="swipe_plays_next">החלקה של שיר מנגנת אותו בהמשך</string>
     <string name="swipe_adds_to_queue">כאשר מושבת, החלקה מוסיפה את השיר לסוף התור</string>
     <string name="import_backup_warning">זה מחליף את ההגדרות והיסטוריית ההאזנה של מכשיר זה בתוכן הקובץ. ייצא את הנתונים הנוכחיים תחילה אם תרצה לשמור אותם.</string>
-    <string name="youtube_music_account">חשבון YouTube Music</string>
+    <string name="youtube_music_account">חשבון SHORTY PLAY</string>
     <string name="tap_to_sign_in_google">הקש כדי להתחבר עם גוגל</string>
     <string name="export_succeeded">הגדרות ו-%1$s יוצאו בהצלחה</string>
     <string name="export_failed">הייצוא נכשל: %1$s</string>
@@ -854,7 +854,7 @@
 
     <string name="card_views_format">%1$s צפיות</string>
 
-    <string name="channel_session_unavailable">אין עדיין סשן כאן — פתח תחילה את YouTube Music</string>
+    <string name="channel_session_unavailable">אין עדיין סשן כאן — פתח תחילה את SHORTY PLAY</string>
 
     <string name="channel_switch_instructions">החלף באמצעות האווטאר, ואז לחץ על \'השתמש בערוץ זה\'</string>
 
@@ -871,7 +871,7 @@
 
     <string name="current_profile">פרופיל נוכחי</string>
 
-    <string name="default_youtube_profile">פרופיל ברירת מחדל של YouTube Music</string>
+    <string name="default_youtube_profile">פרופיל ברירת מחדל של SHORTY PLAY</string>
 
     <string name="dolby_atmos">Dolby Atmos</string>
 
@@ -1325,28 +1325,28 @@
     <string name="recent_ep">EP אחרון</string>
     <string name="recent_single">סינגל אחרון</string>
     <string name="spotify">Spotify</string>
-    <string name="spotify_connect_subtitle">התחברו כדי לטעון את הפלייליסטים שלכם. ההשמעה משתמשת ב-YouTube Music.</string>
+    <string name="spotify_connect_subtitle">התחברו כדי לטעון את הפלייליסטים שלכם. ההשמעה משתמשת ב-SHORTY PLAY.</string>
     <string name="spotify_disconnect">התנתקות</string>
     <string name="spotify_empty_playlists">אין פלייליסטים בחשבון זה</string>
     <string name="spotify_empty_tracks">לפלייליסט זה אין שירים</string>
     <string name="spotify_import_button">ייבוא</string>
-    <string name="spotify_import_description">הדביקו קישור לפלייליסט ציבורי. השירים יותאמו ב-YouTube Music.</string>
-    <string name="spotify_import_description_local">הדביקו קישור לפלייליסט ציבורי. השירים יותאמו ב-YouTube Music ויישמרו במכשיר זה.</string>
+    <string name="spotify_import_description">הדביקו קישור לפלייליסט ציבורי. השירים יותאמו ב-SHORTY PLAY.</string>
+    <string name="spotify_import_description_local">הדביקו קישור לפלייליסט ציבורי. השירים יותאמו ב-SHORTY PLAY ויישמרו במכשיר זה.</string>
     <string name="spotify_import_done">„%1$s” יובאה</string>
     <string name="spotify_import_empty_playlist">אין שירים בפלייליסט זה</string>
     <string name="spotify_import_failed">ייבוא הפלייליסט נכשל: %1$s</string>
     <string name="spotify_import_fetching">קורא את הפלייליסט של Spotify…</string>
     <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">זהו לא קישור לפלייליסט של Spotify.</string>
-    <string name="spotify_import_local_fallback">לא ניתן היה ליצור אותה ב-YouTube Music, ולכן „%1$s” נשמרה במכשיר זה.</string>
+    <string name="spotify_import_local_fallback">לא ניתן היה ליצור אותה ב-SHORTY PLAY, ולכן „%1$s” נשמרה במכשיר זה.</string>
     <string name="spotify_import_matching">מתאים שירים %1$d מתוך %2$d</string>
-    <string name="spotify_import_none">אף אחד מהשירים הללו לא נמצא ב-YouTube Music.</string>
+    <string name="spotify_import_none">אף אחד מהשירים הללו לא נמצא ב-SHORTY PLAY.</string>
     <string name="spotify_import_title">ייבוא פלייליסט מ-Spotify</string>
-    <string name="spotify_import_unmatched">%1$d שירים לא נמצאו ב-YouTube Music</string>
+    <string name="spotify_import_unmatched">%1$d שירים לא נמצאו ב-SHORTY PLAY</string>
     <string name="spotify_library_subtitle">הפלייליסטים שלכם ב-Spotify</string>
     <string name="spotify_sign_in">התחברות עם Spotify</string>
     <string name="spotify_use_spdc_token">שימוש באסימון sp_dc</string>
-    <string name="spotify_track_unavailable">לא נמצא שיר כזה ב-YouTube Music</string>
+    <string name="spotify_track_unavailable">לא נמצא שיר כזה ב-SHORTY PLAY</string>
     <string name="artist_signatures">חתימות של אמנים</string>
     <string name="artist_signatures_subtitle">מציג חתימה בכתב יד כאשר ל-Apple Music אין לוגו כותרת</string>
     <string name="artist_signatures_url">כתובת API של חתימות</string>

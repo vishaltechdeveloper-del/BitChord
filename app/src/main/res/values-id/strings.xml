@@ -33,7 +33,7 @@
     <string name="on_device">Di Perangkat</string>
     <string name="playlists">Playlist</string>
     <string name="new_playlist">Playlist baru</string>
-    <string name="saved_to_youtube_music">Disimpan ke YouTube Music</string>
+    <string name="saved_to_youtube_music">Disimpan ke SHORTY PLAY</string>
     <string name="sign_in">Masuk</string>
     <string name="sign_out">Keluar</string>
     <string name="signed_in">Sudah masuk</string>
@@ -61,7 +61,7 @@
     <string name="artists">Artis</string>
     <string name="albums">Album</string>
     <string name="no_album_metadata">Tidak ada trek ini yang menunjukkan asal albumnya.</string>
-    <string name="search_empty">Cari jutaan lagu di YouTube Music.</string>
+    <string name="search_empty">Cari jutaan lagu di SHORTY PLAY.</string>
     <string name="recent_searches">Pencarian terbaru</string>
     <string name="clear">Hapus</string>
     <string name="search_hint">Artis, Lagu, Lirik, dan Lainnya</string>
@@ -114,7 +114,7 @@
     <string name="open_releases_page">Buka Halaman Rilis</string>
     <string name="whats_new">Yang baru</string>
     <string name="log_copied">Log disalin · %1$d baris</string>
-    <string name="sign_in_youtube_music">Masuk ke YouTube Music</string>
+    <string name="sign_in_youtube_music">Masuk ke SHORTY PLAY</string>
     <string name="sign_in_discord">Masuk ke Discord</string>
     <string name="personalized_recommendations">Dapatkan rekomendasi yang dipersonalisasi</string>
     <string name="play_next">Putar berikutnya</string>
@@ -291,7 +291,7 @@
     <string name="discord">Discord</string>
     <string name="discord_account">Akun Discord</string>
     <string name="discord_button_variables">{song_name}, {artist_name}, dan {album_name} akan digantikan dengan trek yang sedang diputar.</string>
-    <string name="discord_buttons_footer">{song_name}, {artist_name}, dan {album_name} akan digantikan dengan trek tersebut. Tombol pertama membuka lagu di YouTube Music dan tombol kedua membuka proyek ini.</string>
+    <string name="discord_buttons_footer">{song_name}, {artist_name}, dan {album_name} akan digantikan dengan trek tersebut. Tombol pertama membuka lagu di SHORTY PLAY dan tombol kedua membuka proyek ini.</string>
     <string name="discord_presence_footer">Kartu diperbarui saat trek, posisi, atau status pemutaran berubah. Kartu akan hilang saat pemutaran berhenti.</string>
     <string name="discord_show_audio_quality">Tampilkan kualitas audio</string>
     <string name="discord_show_audio_quality_subtitle">Spesifikasi Hi-Res, lossless, dan Dolby di kartu status</string>
@@ -325,7 +325,7 @@
     <string name="wifi_only_download_refusal">Unduhan dibatasi hanya lewat Wi-Fi. Nonaktifkan itu di Pengaturan untuk menggunakan data seluler.</string>
     <string name="pinned_playlist_limit">Hanya %1$d playlist yang dapat disematkan</string>
     <string name="downloaded_playlist">Playlist yang diunduh</string>
-    <string name="library_sign_in_description">Masuk ke akun Google Anda untuk melihat lagu yang disukai, playlist, dan riwayat YouTube Music Anda.</string>
+    <string name="library_sign_in_description">Masuk ke akun Google Anda untuk melihat lagu yang disukai, playlist, dan riwayat SHORTY PLAY Anda.</string>
     <string name="downloads_progress">Unduhan · %1$d%%</string>
     <string name="downloads_finished">Unduhan · selesai</string>
     <string name="downloading_progress">Mengunduh · %1$d%%</string>
@@ -333,7 +333,7 @@
     <string name="saved_to_bitchord_folder">Disimpan ke Music/SHORTY PLAY</string>
     <string name="nothing_downloading">Tidak ada yang sedang diunduh</string>
     <string name="nothing_to_explore">Belum ada yang bisa dijelajahi saat ini</string>
-    <string name="no_youtube_music_results">Tidak ada hasil dari YouTube Music</string>
+    <string name="no_youtube_music_results">Tidak ada hasil dari SHORTY PLAY</string>
     <string name="library_empty">Belum ada apa pun di perpustakaan Anda</string>
     <string name="history_sign_in_required">Masuk untuk melihat apa yang telah Anda dengarkan</string>
     <string name="history_empty">Belum ada yang diputar</string>
@@ -341,7 +341,7 @@
     <string name="downloaded_playlist_empty">Tidak ada lagi dari playlist ini yang tersimpan di perangkat ini</string>
     <string name="no_local_audio_found">Tidak ada file audio yang ditemukan di perangkat ini</string>
     <string name="no_internet_connection">Tidak ada koneksi internet</string>
-    <string name="youtube_request_rejected">YouTube Music menolak permintaan ini. Coba masuk lagi.</string>
+    <string name="youtube_request_rejected">SHORTY PLAY menolak permintaan ini. Coba masuk lagi.</string>
     <string name="something_went_wrong">Terjadi kesalahan</string>
     <string name="unknown_artist">Artis tidak dikenal</string>
     <plurals name="downloads_failed_count">
@@ -428,7 +428,7 @@
     <string name="rich_presence_footer">Tampilkan apa yang sedang Anda putar di profil Discord Anda.</string>
     <string name="save_name">Simpan nama</string>
     <string name="saved_to_downloads">Disimpan ke Unduhan</string>
-    <string name="saved_to_youtube_music_account">Disimpan ke akun YouTube Music Anda</string>
+    <string name="saved_to_youtube_music_account">Disimpan ke akun SHORTY PLAY Anda</string>
     <string name="scrobble_delay">Penundaan scrobble</string>
     <string name="scrobble_delay_subtitle">Seberapa jauh ke dalam lagu untuk melakukan scrobble</string>
     <string name="scrobble_timing">Waktu scrobble</string>
@@ -651,7 +651,7 @@
     <string name="swipe_plays_next">Menggeser lagu memutarnya berikutnya</string>
     <string name="swipe_adds_to_queue">Saat dinonaktifkan, menggeser menambahkan lagu ke akhir antrean</string>
     <string name="import_backup_warning">Ini akan mengganti pengaturan dan riwayat mendengarkan perangkat ini dengan isi file tersebut. Ekspor data saat ini terlebih dahulu jika ingin menyimpannya.</string>
-    <string name="youtube_music_account">Akun YouTube Music</string>
+    <string name="youtube_music_account">Akun SHORTY PLAY</string>
     <string name="tap_to_sign_in_google">Ketuk untuk masuk dengan Google</string>
     <string name="export_succeeded">Berhasil mengekspor pengaturan dan %1$s</string>
     <string name="export_failed">Ekspor gagal: %1$s</string>
@@ -824,7 +824,7 @@
 
     <string name="card_views_format">%1$s tayangan</string>
 
-    <string name="channel_session_unavailable">Belum ada sesi di sini — buka YouTube Music terlebih dahulu</string>
+    <string name="channel_session_unavailable">Belum ada sesi di sini — buka SHORTY PLAY terlebih dahulu</string>
 
     <string name="channel_switch_instructions">Beralih dengan avatar, lalu ketuk Gunakan channel ini</string>
 
@@ -841,7 +841,7 @@
 
     <string name="current_profile">Profil saat ini</string>
 
-    <string name="default_youtube_profile">Profil default YouTube Music</string>
+    <string name="default_youtube_profile">Profil default SHORTY PLAY</string>
 
     <string name="dolby_atmos">Dolby Atmos</string>
 
@@ -1293,28 +1293,28 @@
     <string name="recent_ep">EP Terbaru</string>
     <string name="recent_single">Single Terbaru</string>
     <string name="spotify">Spotify</string>
-    <string name="spotify_connect_subtitle">Masuk untuk memuat playlist Anda. Pemutaran memakai YouTube Music.</string>
+    <string name="spotify_connect_subtitle">Masuk untuk memuat playlist Anda. Pemutaran memakai SHORTY PLAY.</string>
     <string name="spotify_disconnect">Putuskan</string>
     <string name="spotify_empty_playlists">Tidak ada playlist di akun ini</string>
     <string name="spotify_empty_tracks">Playlist ini tidak punya lagu</string>
     <string name="spotify_import_button">Impor</string>
-    <string name="spotify_import_description">Tempelkan tautan playlist publik. Lagu dicocokkan di YouTube Music.</string>
-    <string name="spotify_import_description_local">Tempelkan tautan playlist publik. Lagu dicocokkan di YouTube Music dan disimpan di perangkat ini.</string>
+    <string name="spotify_import_description">Tempelkan tautan playlist publik. Lagu dicocokkan di SHORTY PLAY.</string>
+    <string name="spotify_import_description_local">Tempelkan tautan playlist publik. Lagu dicocokkan di SHORTY PLAY dan disimpan di perangkat ini.</string>
     <string name="spotify_import_done">‘%1$s’ diimpor</string>
     <string name="spotify_import_empty_playlist">Tidak ada lagu di playlist ini</string>
     <string name="spotify_import_failed">Gagal mengimpor playlist: %1$s</string>
     <string name="spotify_import_fetching">Membaca playlist Spotify…</string>
     <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">Itu bukan tautan playlist Spotify.</string>
-    <string name="spotify_import_local_fallback">Tidak bisa dibuat di YouTube Music, jadi ‘%1$s’ disimpan di perangkat ini.</string>
+    <string name="spotify_import_local_fallback">Tidak bisa dibuat di SHORTY PLAY, jadi ‘%1$s’ disimpan di perangkat ini.</string>
     <string name="spotify_import_matching">Mencocokkan lagu %1$d dari %2$d</string>
-    <string name="spotify_import_none">Tidak ada lagu itu yang ditemukan di YouTube Music.</string>
+    <string name="spotify_import_none">Tidak ada lagu itu yang ditemukan di SHORTY PLAY.</string>
     <string name="spotify_import_title">Impor playlist Spotify</string>
-    <string name="spotify_import_unmatched">%1$d lagu tidak ditemukan di YouTube Music</string>
+    <string name="spotify_import_unmatched">%1$d lagu tidak ditemukan di SHORTY PLAY</string>
     <string name="spotify_library_subtitle">Playlist Spotify Anda</string>
     <string name="spotify_sign_in">Masuk dengan Spotify</string>
     <string name="spotify_use_spdc_token">Gunakan token sp_dc</string>
-    <string name="spotify_track_unavailable">Lagu itu tidak ditemukan di YouTube Music</string>
+    <string name="spotify_track_unavailable">Lagu itu tidak ditemukan di SHORTY PLAY</string>
     <string name="artist_signatures">Tanda tangan artis</string>
     <string name="artist_signatures_subtitle">Menampilkan tanda tangan tulisan tangan saat Apple Music tidak memiliki logo judul</string>
     <string name="artist_signatures_url">URL API tanda tangan</string>

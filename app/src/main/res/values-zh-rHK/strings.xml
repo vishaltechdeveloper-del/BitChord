@@ -33,7 +33,7 @@
     <string name="on_device">裝置內</string>
     <string name="playlists">播放列表</string>
     <string name="new_playlist">新建播放列表</string>
-    <string name="saved_to_youtube_music">已儲存到 YouTube Music</string>
+    <string name="saved_to_youtube_music">已儲存到 SHORTY PLAY</string>
     <string name="sign_in">登入</string>
     <string name="sign_out">退出登入</string>
     <string name="signed_in">已登入</string>
@@ -61,7 +61,7 @@
     <string name="artists">藝人</string>
     <string name="albums">專輯</string>
     <string name="no_album_metadata">這些曲目均未標明所屬專輯。</string>
-    <string name="search_empty">在 YouTube Music 上搜尋數百萬首歌曲。</string>
+    <string name="search_empty">在 SHORTY PLAY 上搜尋數百萬首歌曲。</string>
     <string name="recent_searches">最近搜尋</string>
     <string name="clear">清除</string>
     <string name="search_hint">藝人、歌曲、歌詞等</string>
@@ -114,7 +114,7 @@
     <string name="open_releases_page">開啟發布頁面</string>
     <string name="whats_new">新版本說明</string>
     <string name="log_copied">日誌已複製 · %1$d 行</string>
-    <string name="sign_in_youtube_music">登入 YouTube Music</string>
+    <string name="sign_in_youtube_music">登入 SHORTY PLAY</string>
     <string name="sign_in_discord">登入 Discord</string>
     <string name="personalized_recommendations">獲取個性化推薦</string>
     <string name="play_next">下一首播放</string>
@@ -291,7 +291,7 @@
     <string name="discord">Discord</string>
     <string name="discord_account">Discord 賬號</string>
     <string name="discord_button_variables">{song_name}、{artist_name} 和 {album_name} 會被替換為當前曲目的資訊。</string>
-    <string name="discord_buttons_footer">{song_name}、{artist_name} 和 {album_name} 會被替換為該曲目的資訊。第一個按鈕會在 YouTube Music 中開啟這首歌，第二個按鈕會開啟本專案。</string>
+    <string name="discord_buttons_footer">{song_name}、{artist_name} 和 {album_name} 會被替換為該曲目的資訊。第一個按鈕會在 SHORTY PLAY 中開啟這首歌，第二個按鈕會開啟本專案。</string>
     <string name="discord_presence_footer">當曲目、播放進度或播放狀態發生變化時，卡片會隨之更新；播放停止時會清除。</string>
     <string name="discord_show_audio_quality">顯示音質</string>
     <string name="discord_show_audio_quality_subtitle">在狀態卡片上顯示 Hi-Res、無損和 Dolby 規格</string>
@@ -325,7 +325,7 @@
     <string name="wifi_only_download_refusal">下載已限制為僅使用 Wi-Fi。請在設定中關閉此項以使用移動資料。</string>
     <string name="pinned_playlist_limit">最多隻能固定 %1$d 個播放列表</string>
     <string name="downloaded_playlist">已下載的播放列表</string>
-    <string name="library_sign_in_description">登入 Google 賬號即可檢視你喜歡的歌曲、播放列表和 YouTube Music 歷史記錄。</string>
+    <string name="library_sign_in_description">登入 Google 賬號即可檢視你喜歡的歌曲、播放列表和 SHORTY PLAY 歷史記錄。</string>
     <string name="downloads_progress">下載 · %1$d%%</string>
     <string name="downloads_finished">下載 · 已完成</string>
     <string name="downloading_progress">正在下載 · %1$d%%</string>
@@ -333,7 +333,7 @@
     <string name="saved_to_bitchord_folder">已儲存到 Music/SHORTY PLAY</string>
     <string name="nothing_downloading">當前沒有下載任務</string>
     <string name="nothing_to_explore">目前沒有可探索的內容</string>
-    <string name="no_youtube_music_results">YouTube Music 沒有搜尋結果</string>
+    <string name="no_youtube_music_results">SHORTY PLAY 沒有搜尋結果</string>
     <string name="library_empty">你的資料庫還是空的</string>
     <string name="history_sign_in_required">登入後即可檢視你的收聽記錄</string>
     <string name="history_empty">尚未播放過任何內容</string>
@@ -341,7 +341,7 @@
     <string name="downloaded_playlist_empty">此裝置上已沒有該播放列表中的任何內容</string>
     <string name="no_local_audio_found">此裝置上未找到音訊檔案</string>
     <string name="no_internet_connection">無網路連線</string>
-    <string name="youtube_request_rejected">YouTube Music 拒絕了此請求，請嘗試重新登入。</string>
+    <string name="youtube_request_rejected">SHORTY PLAY 拒絕了此請求，請嘗試重新登入。</string>
     <string name="something_went_wrong">出了點問題</string>
     <string name="unknown_artist">未知藝人</string>
     <plurals name="downloads_failed_count">
@@ -428,7 +428,7 @@
     <string name="rich_presence_footer">在你的 Discord 個人資料中顯示正在播放的內容。</string>
     <string name="save_name">儲存名稱</string>
     <string name="saved_to_downloads">已儲存到 Downloads</string>
-    <string name="saved_to_youtube_music_account">已儲存到你的 YouTube Music 賬號</string>
+    <string name="saved_to_youtube_music_account">已儲存到你的 SHORTY PLAY 賬號</string>
     <string name="scrobble_delay">Scrobble 延遲</string>
     <string name="scrobble_delay_subtitle">歌曲播放到什麼進度時進行 Scrobble</string>
     <string name="scrobble_timing">Scrobble 時機</string>
@@ -651,7 +651,7 @@
     <string name="swipe_plays_next">滑動歌曲後將其設為下一首播放</string>
     <string name="swipe_adds_to_queue">關閉後，滑動會將歌曲新增到播放佇列末尾</string>
     <string name="import_backup_warning">這將用檔案中的內容替換此裝置上的設定和收聽記錄。如果想保留當前資料，請先將其匯出。</string>
-    <string name="youtube_music_account">YouTube Music 賬號</string>
+    <string name="youtube_music_account">SHORTY PLAY 賬號</string>
     <string name="tap_to_sign_in_google">點按以使用 Google 登入</string>
     <string name="export_succeeded">已匯出設定和%1$s</string>
     <string name="export_failed">匯出失敗：%1$s</string>
@@ -824,7 +824,7 @@
 
     <string name="card_views_format">%1$s 次觀看</string>
 
-    <string name="channel_session_unavailable">該頁面暫無會話 — 請先開啟 YouTube Music</string>
+    <string name="channel_session_unavailable">該頁面暫無會話 — 請先開啟 SHORTY PLAY</string>
 
     <string name="channel_switch_instructions">透過頭像切換，然後點選使用此頻道</string>
 
@@ -841,7 +841,7 @@
 
     <string name="current_profile">當前個人資料</string>
 
-    <string name="default_youtube_profile">YouTube Music 預設個人資料</string>
+    <string name="default_youtube_profile">SHORTY PLAY 預設個人資料</string>
 
     <string name="dolby_atmos">杜比全景聲 （Dolby Atmos）</string>
 
@@ -1292,27 +1292,27 @@
     <string name="recent_ep">最近的 EP</string>
     <string name="recent_single">最近的單曲</string>
     <string name="spotify">Spotify</string>
-    <string name="spotify_connect_subtitle">登入以載入你的播放列表。播放使用 YouTube Music。</string>
+    <string name="spotify_connect_subtitle">登入以載入你的播放列表。播放使用 SHORTY PLAY。</string>
     <string name="spotify_disconnect">斷開連線</string>
     <string name="spotify_empty_playlists">此賬號沒有播放列表</string>
     <string name="spotify_empty_tracks">此播放列表沒有歌曲</string>
     <string name="spotify_import_button">匯入</string>
-    <string name="spotify_import_description">貼上公開播放列表連結。歌曲將在 YouTube Music 上匹配。</string>
-    <string name="spotify_import_description_local">貼上公開播放列表連結。歌曲將在 YouTube Music 上匹配並儲存到本裝置。</string>
+    <string name="spotify_import_description">貼上公開播放列表連結。歌曲將在 SHORTY PLAY 上匹配。</string>
+    <string name="spotify_import_description_local">貼上公開播放列表連結。歌曲將在 SHORTY PLAY 上匹配並儲存到本裝置。</string>
     <string name="spotify_import_done">已匯入“%1$s”</string>
     <string name="spotify_import_empty_playlist">此播放列表中沒有歌曲</string>
     <string name="spotify_import_failed">無法匯入播放列表：%1$s</string>
     <string name="spotify_import_fetching">正在讀取 Spotify 播放列表…</string>
     <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">這不是 Spotify 播放列表連結。</string>
-    <string name="spotify_import_local_fallback">無法在 YouTube Music 上建立，因此“%1$s”已儲存到本裝置。</string>
+    <string name="spotify_import_local_fallback">無法在 SHORTY PLAY 上建立，因此“%1$s”已儲存到本裝置。</string>
     <string name="spotify_import_matching">正在匹配歌曲 %1$d / %2$d</string>
-    <string name="spotify_import_none">這些歌曲都未在 YouTube Music 上找到。</string>
+    <string name="spotify_import_none">這些歌曲都未在 SHORTY PLAY 上找到。</string>
     <string name="spotify_import_title">匯入 Spotify 播放列表</string>
-    <string name="spotify_import_unmatched">%1$d 首歌曲未在 YouTube Music 上找到</string>
+    <string name="spotify_import_unmatched">%1$d 首歌曲未在 SHORTY PLAY 上找到</string>
     <string name="spotify_library_subtitle">你的 Spotify 播放列表</string>
     <string name="spotify_sign_in">使用 Spotify 登入</string>
-    <string name="spotify_track_unavailable">在 YouTube Music 上找不到該歌曲</string>
+    <string name="spotify_track_unavailable">在 SHORTY PLAY 上找不到該歌曲</string>
     <string name="no_audio_version">No audio version found for this video</string>
     <string name="no_video_version">No video version found for this song</string>
     <string name="version_switch_in_party">Everyone in Listen Together hears the same version</string>

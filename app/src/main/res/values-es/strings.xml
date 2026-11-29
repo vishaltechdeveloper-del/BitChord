@@ -35,7 +35,7 @@
     <string name="on_device">En el dispositivo</string>
     <string name="playlists">Listas de reproducción</string>
     <string name="new_playlist">Nueva lista</string>
-    <string name="saved_to_youtube_music">Guardada en YouTube Music</string>
+    <string name="saved_to_youtube_music">Guardada en SHORTY PLAY</string>
     <string name="sign_in">Iniciar sesión</string>
     <string name="sign_out">Cerrar sesión</string>
     <string name="signed_in">Sesión iniciada</string>
@@ -66,7 +66,7 @@
     <string name="artists">Artistas</string>
     <string name="albums">Álbumes</string>
     <string name="no_album_metadata">Ninguna de estas pistas indica a qué álbum pertenece.</string>
-    <string name="search_empty">Busca millones de canciones en YouTube Music.</string>
+    <string name="search_empty">Busca millones de canciones en SHORTY PLAY.</string>
     <string name="recent_searches">Búsquedas recientes</string>
     <string name="clear">Borrar</string>
     <string name="search_hint">Artistas, canciones, letras y más</string>
@@ -120,7 +120,7 @@
     <string name="open_releases_page">Abrir página de lanzamientos</string>
     <string name="whats_new">Novedades</string>
     <string name="log_copied">Registro copiado · %1$d líneas</string>
-    <string name="sign_in_youtube_music">Iniciar sesión en YouTube Music</string>
+    <string name="sign_in_youtube_music">Iniciar sesión en SHORTY PLAY</string>
     <string name="sign_in_discord">Iniciar sesión en Discord</string>
     <string name="personalized_recommendations">Recibe recomendaciones personalizadas</string>
     <string name="play_next">Reproducir después</string>
@@ -309,7 +309,7 @@
     <string name="discord">Discord</string>
     <string name="discord_account">Cuenta de Discord</string>
     <string name="discord_button_variables">{song_name}, {artist_name} y {album_name} se reemplazan por los datos de la canción actual.</string>
-    <string name="discord_buttons_footer">{song_name}, {artist_name} y {album_name} se reemplazan por los datos de la canción. El primer botón abre la canción en YouTube Music y el segundo abre este proyecto.</string>
+    <string name="discord_buttons_footer">{song_name}, {artist_name} y {album_name} se reemplazan por los datos de la canción. El primer botón abre la canción en SHORTY PLAY y el segundo abre este proyecto.</string>
     <string name="discord_presence_footer">La tarjeta se actualiza al cambiar la canción, la posición o el estado de reproducción. Se borra cuando la reproducción se detiene.</string>
     <string name="discord_show_audio_quality">Mostrar calidad de audio</string>
     <string name="discord_show_audio_quality_subtitle">Especificaciones Hi-Res, sin pérdida y Dolby en la tarjeta de estado</string>
@@ -343,7 +343,7 @@
     <string name="wifi_only_download_refusal">Las descargas están limitadas a Wi-Fi. Desactiva esa opción en Ajustes para usar datos móviles.</string>
     <string name="pinned_playlist_limit">Solo se pueden fijar %1$d playlists</string>
     <string name="downloaded_playlist">Playlist descargada</string>
-    <string name="library_sign_in_description">Inicia sesión en tu cuenta de Google para ver tus canciones favoritas, playlists e historial de YouTube Music.</string>
+    <string name="library_sign_in_description">Inicia sesión en tu cuenta de Google para ver tus canciones favoritas, playlists e historial de SHORTY PLAY.</string>
     <string name="downloads_progress">Descargas · %1$d%%</string>
     <string name="downloads_finished">Descargas · finalizadas</string>
     <string name="downloading_progress">Descargando · %1$d%%</string>
@@ -351,7 +351,7 @@
     <string name="saved_to_bitchord_folder">Guardada en Music/SHORTY PLAY</string>
     <string name="nothing_downloading">No hay descargas activas</string>
     <string name="nothing_to_explore">No hay nada para explorar ahora</string>
-    <string name="no_youtube_music_results">No hay resultados de YouTube Music</string>
+    <string name="no_youtube_music_results">No hay resultados de SHORTY PLAY</string>
     <string name="library_empty">Tu biblioteca todavía está vacía</string>
     <string name="history_sign_in_required">Inicia sesión para ver lo que has escuchado</string>
     <string name="history_empty">Todavía no has reproducido nada</string>
@@ -359,7 +359,7 @@
     <string name="downloaded_playlist_empty">Ya no queda ninguna canción de esta playlist en el dispositivo</string>
     <string name="no_local_audio_found">No se encontraron archivos de audio en este dispositivo</string>
     <string name="no_internet_connection">Sin conexión a Internet</string>
-    <string name="youtube_request_rejected">YouTube Music rechazó la solicitud. Intenta iniciar sesión de nuevo.</string>
+    <string name="youtube_request_rejected">SHORTY PLAY rechazó la solicitud. Intenta iniciar sesión de nuevo.</string>
     <string name="something_went_wrong">Algo salió mal</string>
     <string name="unknown_artist">Artista desconocido</string>
     <plurals name="downloads_failed_count">
@@ -455,7 +455,7 @@
     <string name="rich_presence_footer">Muestra lo que estás escuchando en tu perfil de Discord.</string>
     <string name="save_name">Guardar nombre</string>
     <string name="saved_to_downloads">Guardada en Descargas</string>
-    <string name="saved_to_youtube_music_account">Guardada en tu cuenta de YouTube Music</string>
+    <string name="saved_to_youtube_music_account">Guardada en tu cuenta de SHORTY PLAY</string>
     <string name="scrobble_delay">Retraso del scrobbling</string>
     <string name="scrobble_delay_subtitle">Momento de la canción en el que se registra</string>
     <string name="scrobble_timing">Tiempos del scrobbling</string>
@@ -683,7 +683,7 @@
     <string name="swipe_plays_next">Al deslizar una canción, se reproduce a continuación</string>
     <string name="swipe_adds_to_queue">Cuando está desactivado, deslizar añade la canción al final de la cola</string>
     <string name="import_backup_warning">Esto reemplaza los ajustes y el historial de reproducción de este dispositivo con el contenido del archivo. Exporta primero los datos actuales si quieres conservarlos.</string>
-    <string name="youtube_music_account">Cuenta de YouTube Music</string>
+    <string name="youtube_music_account">Cuenta de SHORTY PLAY</string>
     <string name="tap_to_sign_in_google">Toca para iniciar sesión con Google</string>
     <string name="export_succeeded">Se exportaron los ajustes y %1$s</string>
     <string name="export_failed">Error al exportar: %1$s</string>
@@ -712,7 +712,7 @@
     <string name="current_profile">Perfil actual</string>
     <string name="selected_account">Cuenta seleccionada</string>
     <string name="listen_as">Escuchar como</string>
-    <string name="default_youtube_profile">Perfil predeterminado de YouTube Music</string>
+    <string name="default_youtube_profile">Perfil predeterminado de SHORTY PLAY</string>
     <string name="account_profiles_help">Una cuenta de Google puede tener perfiles Personal y de marca. Cada uno tiene su propia biblioteca, Me gusta e historial.</string>
     <string name="choose_profile">Elegir un perfil</string>
     <string name="use_this_profile">Usar este perfil</string>
@@ -971,7 +971,7 @@
     <string name="subscriptions">Suscripciones</string>
 
 
-    <string name="channel_session_unavailable">No hay sesión en esta página aún — abre YouTube Music primero</string>
+    <string name="channel_session_unavailable">No hay sesión en esta página aún — abre SHORTY PLAY primero</string>
 
     <string name="channel_switch_instructions">Cambia con el avatar y pulsa Usar este canal</string>
 
@@ -1288,28 +1288,28 @@
     <string name="recent_ep">EP reciente</string>
     <string name="recent_single">Sencillo reciente</string>
     <string name="spotify">Spotify</string>
-    <string name="spotify_connect_subtitle">Inicia sesión para cargar tus playlists. La reproducción usa YouTube Music.</string>
+    <string name="spotify_connect_subtitle">Inicia sesión para cargar tus playlists. La reproducción usa SHORTY PLAY.</string>
     <string name="spotify_disconnect">Desconectar</string>
     <string name="spotify_empty_playlists">No hay playlists en esta cuenta</string>
     <string name="spotify_empty_tracks">Esta playlist no tiene canciones</string>
     <string name="spotify_import_button">Importar</string>
-    <string name="spotify_import_description">Pega un enlace público de playlist. Las canciones se buscan en YouTube Music.</string>
-    <string name="spotify_import_description_local">Pega un enlace público de playlist. Las canciones se buscan en YouTube Music y se guardan en este dispositivo.</string>
+    <string name="spotify_import_description">Pega un enlace público de playlist. Las canciones se buscan en SHORTY PLAY.</string>
+    <string name="spotify_import_description_local">Pega un enlace público de playlist. Las canciones se buscan en SHORTY PLAY y se guardan en este dispositivo.</string>
     <string name="spotify_import_done">Se importó «%1$s»</string>
     <string name="spotify_import_empty_playlist">No hay canciones en esta playlist</string>
     <string name="spotify_import_failed">No se pudo importar la playlist: %1$s</string>
     <string name="spotify_import_fetching">Leyendo la playlist de Spotify…</string>
     <string name="spotify_import_hint">open.spotify.com/playlist/…</string>
     <string name="spotify_import_invalid">Ese no es un enlace de playlist de Spotify.</string>
-    <string name="spotify_import_local_fallback">No se pudo crear en YouTube Music, así que «%1$s» se guardó en este dispositivo.</string>
+    <string name="spotify_import_local_fallback">No se pudo crear en SHORTY PLAY, así que «%1$s» se guardó en este dispositivo.</string>
     <string name="spotify_import_matching">Buscando canciones %1$d de %2$d</string>
-    <string name="spotify_import_none">No se encontró ninguna de esas canciones en YouTube Music.</string>
+    <string name="spotify_import_none">No se encontró ninguna de esas canciones en SHORTY PLAY.</string>
     <string name="spotify_import_title">Importar playlist de Spotify</string>
-    <string name="spotify_import_unmatched">%1$d canciones no se encontraron en YouTube Music</string>
+    <string name="spotify_import_unmatched">%1$d canciones no se encontraron en SHORTY PLAY</string>
     <string name="spotify_library_subtitle">Tus playlists de Spotify</string>
     <string name="spotify_sign_in">Iniciar sesión con Spotify</string>
     <string name="spotify_use_spdc_token">Usar token sp_dc</string>
-    <string name="spotify_track_unavailable">No se encontró esa canción en YouTube Music</string>
+    <string name="spotify_track_unavailable">No se encontró esa canción en SHORTY PLAY</string>
     <string name="artist_signatures">Firmas de artistas</string>
     <string name="artist_signatures_subtitle">Muestra una firma manuscrita cuando Apple Music no tiene logotipo de título</string>
     <string name="artist_signatures_url">URL de la API de firmas</string>
