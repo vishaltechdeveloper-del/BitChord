@@ -346,6 +346,7 @@ fun SettingsScreen(
     var importStatus by remember { mutableStateOf<String?>(null) }
     var confirmImport by remember { mutableStateOf(false) }
     var confirmClearSongCache by remember { mutableStateOf(false) }
+    var showRateDialog by remember { mutableStateOf(false) }
     var showPerformanceWarning by remember { mutableStateOf(false) }
     var showPerformanceConfirmation by remember { mutableStateOf(false) }
     val backupScope = rememberCoroutineScope()
@@ -1787,6 +1788,15 @@ fun SettingsScreen(
                     }
                 }
             }
+            // Rate SHORTY PLAY, like 1.9.44: sits right after the app icon row.
+            // Tapping opens the star dialog; submitting POSTs to /api/play-rate.
+            row("Rate SHORTY PLAY", "rate", "rating", "feedback", "stars") {
+                SettingsRow(
+                    icon = SfIcons.Star,
+                    title = "Rate SHORTY PLAY",
+                    onClick = { showRateDialog = true },
+                )
+            }
         }
 
         // Read after every group above has had its turn at the query, which is
@@ -1844,6 +1854,55 @@ fun SettingsScreen(
             },
             dismissButton = {
                 TextButton(onClick = { confirmClearSongCache = false }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            },
+        )
+    }
+
+    // Rate SHORTY PLAY, like 1.9.44: five tappable stars, Submit posts them
+    // to /api/play-rate (one per device; re-rating overwrites). Starts at 5.
+    if (showRateDialog) {
+        var selectedStars by remember { mutableStateOf(5) }
+        AlertDialog(
+            onDismissRequest = { showRateDialog = false },
+            title = { Text("Rate SHORTY PLAY") },
+            text = {
+                Row(
+                    horizontalArrangement = Arrangement.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    (1..5).forEach { star ->
+                        Icon(
+                            imageVector = if (star <= selectedStars) SfIcons.StarFill else SfIcons.Star,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier
+                                .size(36.dp)
+                                .clickable { selectedStars = star },
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val stars = selectedStars
+                    showRateDialog = false
+                    com.music.bitchord.appstatus.RateApp.submit(context, stars) { ok ->
+                        context.mainExecutor.execute {
+                            Toast.makeText(
+                                context,
+                                if (ok) "Thanks for rating!" else "Couldn't send rating, try again later",
+                                Toast.LENGTH_SHORT,
+                            ).show()
+                        }
+                    }
+                }) {
+                    Text(stringResource(R.string.submit))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showRateDialog = false }) {
                     Text(stringResource(R.string.cancel))
                 }
             },
