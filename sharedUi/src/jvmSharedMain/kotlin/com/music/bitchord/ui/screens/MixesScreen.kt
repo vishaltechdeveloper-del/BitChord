@@ -259,7 +259,7 @@ private fun StationTile(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    painter = painterResource(Res.drawable.ic_logo),
+                    painter = painterResource(Res.drawable.ic_logo_mark),
                     contentDescription = null,
                     tint = Color.White,
                     modifier = Modifier
