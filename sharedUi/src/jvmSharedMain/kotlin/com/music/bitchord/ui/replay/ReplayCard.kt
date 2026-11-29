@@ -2,6 +2,7 @@ package com.music.bitchord.ui.replay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -36,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import com.music.bitchord.sharedui.resources.*
+import com.music.bitchord.ui.graphics.WhiteLogoSilhouette
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import com.music.bitchord.ui.player.MeshGradientBackground
@@ -145,10 +147,10 @@ fun ReplayCreditCard(
                     modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.width(10.dp))
-                Icon(
-                    painter = painterResource(Res.drawable.ic_logo_mark),
+                Image(
+                    painter = painterResource(Res.drawable.ic_logo),
                     contentDescription = null,
-                    tint = Color.White,
+                    colorFilter = WhiteLogoSilhouette,
                     modifier = Modifier.size(width = 34.dp, height = 22.dp),
                 )
             }

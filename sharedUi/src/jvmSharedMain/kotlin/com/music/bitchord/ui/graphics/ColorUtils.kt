@@ -1,5 +1,7 @@
 package com.music.bitchord.ui.graphics
 
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -119,3 +121,20 @@ object ColorUtils {
     private fun linear(channel: Double): Double =
         if (channel < 0.04045) channel / 12.92 else ((channel + 0.055) / 1.055).pow(2.4)
 }
+
+/**
+ * Turns the colourful logo PNG into a white silhouette: the output is white,
+ * and its alpha follows the pixel luminance, so the dark background becomes
+ * transparent. Used where the logo must render as a white mark (mood cards,
+ * mixes, replay) without a second resource file.
+ */
+val WhiteLogoSilhouette: ColorFilter = ColorFilter.colorMatrix(
+    ColorMatrix(
+        floatArrayOf(
+            0f, 0f, 0f, 0f, 255f,
+            0f, 0f, 0f, 0f, 255f,
+            0f, 0f, 0f, 0f, 255f,
+            0.4518f, 1.5198f, 0.1534f, 0f, -85f,
+        ),
+    ),
+)
