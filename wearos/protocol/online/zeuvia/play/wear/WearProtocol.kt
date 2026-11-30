@@ -1,4 +1,4 @@
-package com.music.shorty.wear
+package online.zeuvia.play.wear
 
 /**
  * The wire between the phone app and the watch app.
