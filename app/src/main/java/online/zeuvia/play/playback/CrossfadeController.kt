@@ -1215,6 +1215,9 @@ class CrossfadeController(
             } else {
                 12.0
             },
+            // DJ beats: 32-beat overlaps for every pair in DJ mode (traits
+            // or not); classic mode keeps today's 16-beat cap.
+            djMode = !AppSettings.automixClassicMode.value,
         )
         // One line per distinct verdict rather than one per 250ms tick, so the
         // log says what the planner decided for this pair without burying it.

@@ -1292,6 +1292,8 @@ private fun adaptiveOverlap(
     // DJ crossfade length (server value): the ceiling for the adaptive
     // overlap. Defaults to today's 12 s so classic behaviour is unchanged.
     maxOverlapSeconds: Double = AUTO_TRANSITION_MAX_SECONDS,
+    // DJ beats: in DJ mode the no-traits path may use 32 beats too.
+    djMode: Boolean = false,
 ): Overlap {
     val currentBpm = analysis.bpm.orZero()
     val nextBpm = nextAnalysis.bpm.orZero()
@@ -1304,7 +1306,8 @@ private fun adaptiveOverlap(
         val distance = keyDistance(trustedKey(analysis), trustedKey(nextAnalysis))
         val vocalConflict = analysis.vocalProbability >= VOCAL_CONFLICT_PROBABILITY &&
             nextAnalysis.vocalProbability >= VOCAL_CONFLICT_PROBABILITY
-        if (!vocalConflict && (abs(1 - ratio) > 0.07 || (distance != null && distance > 4))) 16 else 8
+        val base = if (!vocalConflict && (abs(1 - ratio) > 0.07 || (distance != null && distance > 4))) 16 else 8
+        if (djMode) base * 2 else base
     } else {
         // Tempo alone keeps the long ride: the one-kick bass handover is what
         // stops two unmatched grids flamming. Unmatched fallbacks deliberately
@@ -1439,6 +1442,7 @@ fun planTransition(
     doubleDrop: Boolean = false,
     mixWindow: Boolean = false,
     maxOverlapSeconds: Double = AUTO_TRANSITION_MAX_SECONDS,
+    djMode: Boolean = false,
 ): TransitionPlan {
     val plan = planTransitionInner(
         analysis = analysis,
@@ -1457,6 +1461,7 @@ fun planTransition(
         forceBassSwap = forceBassSwap,
         forceFilterSweep = forceFilterSweep,
         maxOverlapSeconds = maxOverlapSeconds,
+        djMode = djMode,
     )
     val aligned = if (doubleDrop) {
         alignDoubleDrop(plan, analysis, nextAnalysis, currentTrack, currentTime, duration)
@@ -1551,6 +1556,7 @@ private fun planTransitionInner(
     forceBassSwap: Boolean = false,
     forceFilterSweep: Boolean = false,
     maxOverlapSeconds: Double = AUTO_TRANSITION_MAX_SECONDS,
+    djMode: Boolean = false,
 ): TransitionPlan {
     val length = max(duration.orZero(), trackDurationSeconds(currentTrack))
     val playbackTime = max(0.0, currentTime.orZero())
@@ -1717,7 +1723,7 @@ private fun planTransitionInner(
         }
 
     val traits = if (advanced) PairTraits(analysis, nextAnalysis) else null
-    val primary = mixPlan(analysis, nextAnalysis, mixAnchor, mixOutAnchor.type, nextLength, traits, echoOut, forceBassSwap, forceFilterSweep, maxOverlapSeconds)
+    val primary = mixPlan(analysis, nextAnalysis, mixAnchor, mixOutAnchor.type, nextLength, traits, echoOut, forceBassSwap, forceFilterSweep, maxOverlapSeconds, djMode)
     // An exit where the outgoing track is still singing over the incoming one
     // is worth trading for another the analysis ranked, if one halves the
     // collision. Only planned while it could still be taken: once the playhead
@@ -1729,7 +1735,7 @@ private fun planTransitionInner(
         rankedMixOuts.asSequence()
             .filter { abs(it.time - mixAnchor) > 1.0 && it.time <= length }
             .take(MAX_REROUTE_CANDIDATES)
-            .map { mixPlan(analysis, nextAnalysis, it.time, it.type, nextLength, traits, echoOut, forceBassSwap, forceFilterSweep, maxOverlapSeconds) }
+            .map { mixPlan(analysis, nextAnalysis, it.time, it.type, nextLength, traits, echoOut, forceBassSwap, forceFilterSweep, maxOverlapSeconds, djMode) }
             .filter { playbackTime < it.transitionStart }
             .minByOrNull { it.vocalOverlap }
             ?.takeIf { it.vocalOverlap <= primary.vocalOverlap * VOCAL_REROUTE_GAIN }
@@ -1765,6 +1771,7 @@ private fun mixPlan(
     forceBassSwap: Boolean = false,
     forceFilterSweep: Boolean = false,
     maxOverlapSeconds: Double = AUTO_TRANSITION_MAX_SECONDS,
+    djMode: Boolean = false,
 ): TransitionPlan {
     val currentBpm = analysis.bpm.orZero()
     val nextBpm = nextAnalysis.bpm.orZero()
@@ -1780,7 +1787,7 @@ private fun mixPlan(
         1.0
     }
     val (overlap, transitionBeats, incomingPlaybackRate) = adaptiveOverlap(
-        analysis, nextAnalysis, traits, energy, filterVariant, maxOverlapSeconds,
+        analysis, nextAnalysis, traits, energy, filterVariant, maxOverlapSeconds, djMode,
     )
     val handoffBpm = if (currentBpm > 0) currentBpm else nextBpm
     // Advanced also blends any pair a speed-up matches on two trusted grids —
@@ -1805,14 +1812,14 @@ private fun mixPlan(
     } else {
         arrangementEnd
     }
-    val maxBeats = if (traits != null) MAX_ADVANCED_BEATS.toDouble() else AUTO_TRANSITION_MAX_BEATS
+    val maxBeats = if (djMode || traits != null) MAX_ADVANCED_BEATS.toDouble() else AUTO_TRANSITION_MAX_BEATS
     val fallbackMaxSeconds = when (filterVariant) {
         FilterTransitionVariant.SWEEP -> 8.0
         FilterTransitionVariant.BASS_HANDOFF -> 7.0
         FilterTransitionVariant.ECHO_RIDE -> 7.0
     }
     val maxSeconds = when {
-        traits != null && !sameBeatBlend -> fallbackMaxSeconds
+        traits != null && !sameBeatBlend && !djMode -> fallbackMaxSeconds
         traits != null && energy > 1 -> maxOf(CALM_MAX_SECONDS, maxOverlapSeconds)
         else -> maxOverlapSeconds
     }
