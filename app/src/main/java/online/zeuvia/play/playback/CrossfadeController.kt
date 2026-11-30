@@ -3386,11 +3386,11 @@ class CrossfadeController(
      * is the drop — [parkRisers] runs when the transition ends.
      */
     private fun rideRiser(progress: Float) {
-        val p = progress.toDouble().coerceIn(0.0, 1.0)
+        val p = progress.coerceIn(0f, 1f)
         val cutoff = TransitionFilterProcessor.RISER_START_HZ +
             (TransitionFilterProcessor.RISER_END_HZ - TransitionFilterProcessor.RISER_START_HZ) *
-            p * p.toFloat()
-        val peak = TransitionFilterProcessor.RISER_MAX_PEAK * p.toFloat()
+            p * p
+        val peak = TransitionFilterProcessor.RISER_MAX_PEAK * p
         tracks.outgoingRiser(cutoff, peak)
     }
 
