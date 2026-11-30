@@ -22,6 +22,7 @@ object FeatureFlags {
     private const val PREFS = "zeuvia_play_features"
     private const val KEY_FLAGS = "features_json"
     private const val KEY_XFADE = "dj_crossfade_seconds"
+    private const val KEY_BEATS = "dj_max_beats"
 
     const val AUTOMIX = "automix"
     const val MIX_LENGTH = "mix_length"
@@ -37,11 +38,19 @@ object FeatureFlags {
     const val DJ_CROSSFADE_MIN_SECONDS = 4.0
     const val DJ_CROSSFADE_MAX_SECONDS = 32.0
 
+    /** DJ max beats, from the server (Features menu slider). 16 = today's workflow. */
+    const val DJ_MAX_BEATS_DEFAULT = 32
+    const val DJ_MAX_BEATS_MIN = 16
+    const val DJ_MAX_BEATS_MAX = 64
+
     private val _flags = MutableStateFlow<Map<String, Boolean>>(emptyMap())
     val flags: StateFlow<Map<String, Boolean>> = _flags.asStateFlow()
 
     private val _djCrossfadeSeconds = MutableStateFlow(DJ_CROSSFADE_DEFAULT_SECONDS)
     val djCrossfadeSeconds: StateFlow<Double> = _djCrossfadeSeconds.asStateFlow()
+
+    private val _djMaxBeats = MutableStateFlow(DJ_MAX_BEATS_DEFAULT)
+    val djMaxBeats: StateFlow<Int> = _djMaxBeats.asStateFlow()
 
     /** True unless the server explicitly turned this flag off. Missing = ON. */
     fun isEnabled(key: String): Boolean = _flags.value[key] != false
@@ -53,6 +62,8 @@ object FeatureFlags {
             val xfade = prefs.getFloat(KEY_XFADE, DJ_CROSSFADE_DEFAULT_SECONDS.toFloat())
             _djCrossfadeSeconds.value = xfade.toDouble()
                 .coerceIn(DJ_CROSSFADE_MIN_SECONDS, DJ_CROSSFADE_MAX_SECONDS)
+            _djMaxBeats.value = prefs.getInt(KEY_BEATS, DJ_MAX_BEATS_DEFAULT)
+                .coerceIn(DJ_MAX_BEATS_MIN, DJ_MAX_BEATS_MAX)
             val json = prefs.getString(KEY_FLAGS, null) ?: return
             val obj = JSONObject(json)
             val map = mutableMapOf<String, Boolean>()
@@ -95,6 +106,14 @@ object FeatureFlags {
                 _djCrossfadeSeconds.value = seconds
                 context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                     .putFloat(KEY_XFADE, seconds.toFloat()).apply()
+            }
+            // DJ max beats: server value, clamped; missing = keep current.
+            val beats = json.optDouble(KEY_BEATS, Double.NaN)
+            if (beats.isFinite()) {
+                val b = beats.toInt().coerceIn(DJ_MAX_BEATS_MIN, DJ_MAX_BEATS_MAX)
+                _djMaxBeats.value = b
+                context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                    .putInt(KEY_BEATS, b).apply()
             }
         } catch (_: Exception) {
         }
