@@ -309,6 +309,10 @@ object AppSettings {
     /** DJ-mode effect switches; each is off until the user turns it on. */
     val djBassSwap = MutableStateFlow(false)
     val djEchoOut = MutableStateFlow(false)
+    val djRiser = MutableStateFlow(false)
+    val djDoubleDrop = MutableStateFlow(false)
+    val djFilterSweep = MutableStateFlow(false)
+    val djLoopRoll = MutableStateFlow(false)
     val skipSilence = MutableStateFlow(false)
 
     /** Requested PCM representation at the Android AudioTrack boundary. */
@@ -1087,6 +1091,10 @@ object AppSettings {
         automixClassicMode.value = prefs.getBoolean(KEY_AUTOMIX_CLASSIC_MODE, true)
         djBassSwap.value = prefs.getBoolean(KEY_DJ_BASS_SWAP, false)
         djEchoOut.value = prefs.getBoolean(KEY_DJ_ECHO_OUT, false)
+        djRiser.value = prefs.getBoolean(KEY_DJ_RISER, false)
+        djDoubleDrop.value = prefs.getBoolean(KEY_DJ_DOUBLE_DROP, false)
+        djFilterSweep.value = prefs.getBoolean(KEY_DJ_FILTER_SWEEP, false)
+        djLoopRoll.value = prefs.getBoolean(KEY_DJ_LOOP_ROLL, false)
         skipSilence.value = prefs.getBoolean(KEY_SKIP_SILENCE, false)
         outputPcmMode.value = runCatching {
             OutputPcmMode.valueOf(
@@ -1471,6 +1479,26 @@ object AppSettings {
     fun setDjEchoOut(value: Boolean) {
         djEchoOut.value = value
         prefs.edit().putBoolean(KEY_DJ_ECHO_OUT, value).apply()
+    }
+
+    fun setDjRiser(value: Boolean) {
+        djRiser.value = value
+        prefs.edit().putBoolean(KEY_DJ_RISER, value).apply()
+    }
+
+    fun setDjDoubleDrop(value: Boolean) {
+        djDoubleDrop.value = value
+        prefs.edit().putBoolean(KEY_DJ_DOUBLE_DROP, value).apply()
+    }
+
+    fun setDjFilterSweep(value: Boolean) {
+        djFilterSweep.value = value
+        prefs.edit().putBoolean(KEY_DJ_FILTER_SWEEP, value).apply()
+    }
+
+    fun setDjLoopRoll(value: Boolean) {
+        djLoopRoll.value = value
+        prefs.edit().putBoolean(KEY_DJ_LOOP_ROLL, value).apply()
     }
 
     fun setSkipSilence(value: Boolean) {
@@ -2477,6 +2505,10 @@ object AppSettings {
     private const val KEY_AUTOMIX_CLASSIC_MODE = "automix_classic_mode"
     private const val KEY_DJ_BASS_SWAP = "dj_bass_swap"
     private const val KEY_DJ_ECHO_OUT = "dj_echo_out"
+    private const val KEY_DJ_RISER = "dj_riser"
+    private const val KEY_DJ_DOUBLE_DROP = "dj_double_drop"
+    private const val KEY_DJ_FILTER_SWEEP = "dj_filter_sweep"
+    private const val KEY_DJ_LOOP_ROLL = "dj_loop_roll"
     private const val KEY_SKIP_SILENCE = "skip_silence"
     private const val KEY_OUTPUT_PCM_MODE = "output_pcm_mode"
     private const val KEY_PREFER_USB_DAC = "prefer_usb_dac"

@@ -2203,9 +2203,20 @@ class PlaybackService : MediaLibraryService() {
                 override fun outgoingEcho(delaySeconds: Float, send: Float, dry: Float) =
                     spareFilter.setEcho(delaySeconds, send, dry)
 
+                override fun incomingRiser(cutoffHz: Float, peak: Float) =
+                    activeFilter.setRiser(cutoffHz, peak)
+
+                override fun outgoingRiser(cutoffHz: Float, peak: Float) =
+                    spareFilter.setRiser(cutoffHz, peak)
+
                 override fun parkEchoes() {
                     transitionFilterA.parkEcho()
                     transitionFilterB.parkEcho()
+                }
+
+                override fun parkRisers() {
+                    transitionFilterA.parkRiser()
+                    transitionFilterB.parkRiser()
                 }
             },
             analysisRunningFor = { item -> trackAnalyzer.isAnalysing(item.mediaId) },

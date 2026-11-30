@@ -2996,6 +2996,10 @@ fun SettingsChoicePage(
                 val automixMixLength by AppSettings.automixMixLength.collectAsStateWithLifecycle()
                 val djBassSwap by AppSettings.djBassSwap.collectAsStateWithLifecycle()
                 val djEchoOut by AppSettings.djEchoOut.collectAsStateWithLifecycle()
+                val djRiser by AppSettings.djRiser.collectAsStateWithLifecycle()
+                val djDoubleDrop by AppSettings.djDoubleDrop.collectAsStateWithLifecycle()
+                val djFilterSweep by AppSettings.djFilterSweep.collectAsStateWithLifecycle()
+                val djLoopRoll by AppSettings.djLoopRoll.collectAsStateWithLifecycle()
                 val enabled = { key: String -> flags[key] != false }
                 SettingsGroup {
                     SettingsRow(
@@ -3073,7 +3077,12 @@ fun SettingsChoicePage(
                                 title = stringResource(R.string.dj_bass_swap),
                                 subtitle = stringResource(R.string.dj_bass_swap_subtitle),
                                 checked = djBassSwap,
-                                onCheckedChange = AppSettings::setDjBassSwap,
+                                // Bass swap and filter sweep are alternative styles:
+                                // turning one on turns the other off.
+                                onCheckedChange = { on ->
+                                    AppSettings.setDjBassSwap(on)
+                                    if (on) AppSettings.setDjFilterSweep(false)
+                                },
                                 subtitleEndPadding = 12.dp,
                             )
                         }
@@ -3083,6 +3092,45 @@ fun SettingsChoicePage(
                                 subtitle = stringResource(R.string.dj_echo_out_subtitle),
                                 checked = djEchoOut,
                                 onCheckedChange = AppSettings::setDjEchoOut,
+                                subtitleEndPadding = 12.dp,
+                            )
+                        }
+                        if (enabled(online.zeuvia.play.appstatus.FeatureFlags.DJ_RISER)) {
+                            SettingsSubRow(
+                                title = stringResource(R.string.dj_riser),
+                                subtitle = stringResource(R.string.dj_riser_subtitle),
+                                checked = djRiser,
+                                onCheckedChange = AppSettings::setDjRiser,
+                                subtitleEndPadding = 12.dp,
+                            )
+                        }
+                        if (enabled(online.zeuvia.play.appstatus.FeatureFlags.DJ_DOUBLE_DROP)) {
+                            SettingsSubRow(
+                                title = stringResource(R.string.dj_double_drop),
+                                subtitle = stringResource(R.string.dj_double_drop_subtitle),
+                                checked = djDoubleDrop,
+                                onCheckedChange = AppSettings::setDjDoubleDrop,
+                                subtitleEndPadding = 12.dp,
+                            )
+                        }
+                        if (enabled(online.zeuvia.play.appstatus.FeatureFlags.DJ_FILTER_SWEEP)) {
+                            SettingsSubRow(
+                                title = stringResource(R.string.dj_filter_sweep),
+                                subtitle = stringResource(R.string.dj_filter_sweep_subtitle),
+                                checked = djFilterSweep,
+                                onCheckedChange = { on ->
+                                    AppSettings.setDjFilterSweep(on)
+                                    if (on) AppSettings.setDjBassSwap(false)
+                                },
+                                subtitleEndPadding = 12.dp,
+                            )
+                        }
+                        if (enabled(online.zeuvia.play.appstatus.FeatureFlags.DJ_LOOP_ROLL)) {
+                            SettingsSubRow(
+                                title = stringResource(R.string.dj_loop_roll),
+                                subtitle = stringResource(R.string.dj_loop_roll_subtitle),
+                                checked = djLoopRoll,
+                                onCheckedChange = AppSettings::setDjLoopRoll,
                                 subtitleEndPadding = 12.dp,
                             )
                         }

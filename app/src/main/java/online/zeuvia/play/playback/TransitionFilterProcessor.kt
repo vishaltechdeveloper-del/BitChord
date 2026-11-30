@@ -110,6 +110,22 @@ class TransitionFilterProcessor : BaseAudioProcessor() {
     private var echoLowCoefficient = 0f
     private var echoHighCoefficient = 0f
 
+    // A filtered noise sweep for DJ mode's riser: white noise through a
+    // one-pole low-pass whose cutoff climbs as the transition runs, so the
+    // build-up rises into the incoming track's drop. Idle until [setRiser]
+    // engages it. The noise comes from a plain LCG kept on the audio thread,
+    // so nothing allocates per block.
+
+    /** Written by the controller; read once per block on the audio thread. */
+    @Volatile private var riserEngaged = false
+    @Volatile private var riserTargetCutoff = RISER_START_HZ
+    @Volatile private var riserTargetPeak = 0f
+
+    private var riserCutoff = RISER_START_HZ
+    private var riserPeak = 0f
+    private var riserLow = FloatArray(0)
+    private var riserSeed = 0x9E3779B97F4A7C15L
+
     /**
      * Aims the filter. [lowPassHz] at or above [OPEN_HZ] and [highPassHz] at or
      * below [OFF_HZ] mean "not filtering", which is the state this returns to
@@ -165,6 +181,30 @@ class TransitionFilterProcessor : BaseAudioProcessor() {
     }
 
     /**
+     * Engages the riser, or moves it: [cutoffHz] where the noise's low-pass
+     * sits, [peak] how loud it gets. Both glide across the next block rather
+     * than stepping. Engaging from idle clears the filter, so a riser never
+     * starts from another transition's state.
+     */
+    fun setRiser(cutoffHz: Float, peak: Float) {
+        if (!riserEngaged) {
+            riserLow.fill(0f)
+            riserCutoff = RISER_START_HZ
+            riserPeak = 0f
+        }
+        riserTargetCutoff = cutoffHz.coerceIn(RISER_START_HZ, RISER_END_HZ)
+        riserTargetPeak = peak.coerceIn(0f, RISER_MAX_PEAK)
+        riserEngaged = true
+    }
+
+    /** Drops the riser. For the end of a transition: the build-up cuts at the drop. */
+    fun parkRiser() {
+        riserEngaged = false
+        riserTargetCutoff = RISER_START_HZ
+        riserTargetPeak = 0f
+    }
+
+    /**
      * Configures the Float32 DSP engine for [sampleRate] and [channelCount].
      */
     fun configure(sampleRate: Int, channelCount: Int) {
@@ -198,6 +238,7 @@ class TransitionFilterProcessor : BaseAudioProcessor() {
         if (frameCount == 0 || channelCount < 1 || sampleRate <= 0) return
         filter(block, frameCount)
         if (echoEngaged) echo(block, frameCount)
+        if (riserEngaged) riser(block, frameCount)
     }
 
     private fun filter(block: AudioBlock, frameCount: Int) {
@@ -416,6 +457,39 @@ class TransitionFilterProcessor : BaseAudioProcessor() {
         echoDry = 1f
     }
 
+    // ---- Riser -----------------------------------------------------------------
+
+    /**
+     * Mixes the riser into [block] in place: white noise through a one-pole
+     * low-pass, the cutoff and the peak gliding linearly across the block
+     * toward what the controller asked for. One LCG step per sample per
+     * channel, so the two channels stay decorrelated and nothing allocates.
+     */
+    private fun riser(block: AudioBlock, frameCount: Int) {
+        val channels = channelCount
+        val samples = block.samples
+        if (riserLow.size != channels) riserLow = FloatArray(channels)
+        val cutoffStep = (riserTargetCutoff - riserCutoff) / frameCount
+        val peakStep = (riserTargetPeak - riserPeak) / frameCount
+        var cutoff = riserCutoff
+        var peak = riserPeak
+        for (f in 0 until frameCount) {
+            cutoff += cutoffStep
+            peak += peakStep
+            val alpha = onePole(cutoff, sampleRate)
+            val base = f * channels
+            for (c in 0 until channels) {
+                riserSeed = riserSeed * 6364136223846793005L + 1442695040888963407L
+                val noise = ((riserSeed ushr 11) / 9007199254740992.0 - 0.5).toFloat() * 2f
+                val filtered = riserLow[c] + alpha * (noise - riserLow[c])
+                riserLow[c] = filtered
+                samples[base + c] += filtered * peak
+            }
+        }
+        riserCutoff = cutoff
+        riserPeak = peak
+    }
+
     // ---- Filter ------------------------------------------------------------
 
     private fun glide(current: Float, target: Float): Float {
@@ -536,6 +610,13 @@ class TransitionFilterProcessor : BaseAudioProcessor() {
         /** Mirrors [online.zeuvia.play.playback.smart.MAX_ECHO_SECONDS]; bounds the ring. */
         private const val MAX_ECHO_SECONDS = 1f
 
+        /** Riser: white noise through a climbing low-pass. Starts as rumble, ends as air. */
+        const val RISER_START_HZ = 400f
+        const val RISER_END_HZ = 9_000f
+
+        /** Loudest the riser ever gets, against a full-scale track. */
+        const val RISER_MAX_PEAK = 0.18f
+
         /** The coefficient of a one-pole smoother with its corner at [hz]. */
         private fun onePole(hz: Float, sampleRate: Int): Float =
             if (sampleRate <= 0) 0f else (1.0 - exp(-2.0 * Math.PI * hz / sampleRate)).toFloat()
@@ -570,8 +651,15 @@ interface TransitionFilters {
     fun incomingEcho(delaySeconds: Float, send: Float, dry: Float) = Unit
     fun outgoingEcho(delaySeconds: Float, send: Float, dry: Float) = Unit
 
+    /** Riser on each side's sink — see [TransitionFilterProcessor.setRiser]. */
+    fun incomingRiser(cutoffHz: Float, peak: Float) = Unit
+    fun outgoingRiser(cutoffHz: Float, peak: Float) = Unit
+
     /** Drops any echo on either sink. Called whenever a transition ends, however it ended. */
     fun parkEchoes() = Unit
+
+    /** Drops any riser on either sink. Called whenever a transition ends, however it ended. */
+    fun parkRisers() = Unit
 
     /** Parks both. Called whenever a transition ends, however it ended. */
     fun open() {

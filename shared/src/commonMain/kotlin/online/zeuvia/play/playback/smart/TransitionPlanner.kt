@@ -83,6 +83,9 @@ private const val AUTO_FALLBACK_SECONDS = 8.0
  */
 private const val MIX_WINDOW_SECONDS = 30.0
 
+/** A double drop never makes the listener wait longer than this for the outgoing drop. */
+private const val MAX_DOUBLE_DROP_SHIFT_SECONDS = 60.0
+
 /** Below this a track would spend too much of itself transitioning to be worth planning. */
 private const val MIN_SMART_DURATION_SECONDS = 45.0
 
@@ -525,6 +528,7 @@ private fun phraseBarPlan(
     mixAnchor: Double,
     advanced: Boolean,
     forceBassSwap: Boolean = false,
+    forceFilterSweep: Boolean = false,
 ): TransitionPlan? {
     val outgoingBpm = analysis.bpm.orZero()
     if (outgoingBpm < MIN_BPM || outgoingBpm > MAX_BPM) return null
@@ -634,8 +638,9 @@ private fun phraseBarPlan(
         bassSwapFraction = bassSwapFraction,
         // A matched pair hands the low end over on a beat and stays open; an
         // unmatched pair has no shared grid, so it rides the closing low-pass —
-        // the same split [mixPlan] makes.
-        filterSweep = if (beatmatched) 0.0 else FILTER_SWEEP,
+        // the same split [mixPlan] makes. A forced filter sweep rides the
+        // low-pass on any pair, and takes the filter style with it.
+        filterSweep = if (forceFilterSweep) FILTER_SWEEP else (if (beatmatched) 0.0 else FILTER_SWEEP),
         filterVariant = FilterTransitionVariant.SWEEP,
         vocalOverlap = vocalOverlap,
         outgoingBpm = outgoingBpm,
@@ -644,7 +649,7 @@ private fun phraseBarPlan(
         // Tempo is fixed once either deck is audible; see [mixPlan].
         phaseLock = false,
         echoSeconds = 0.0,
-        transitionStyle = if (beatmatched) TransitionStyle.DJ_BLEND else TransitionStyle.DJ_FILTER,
+        transitionStyle = if (forceFilterSweep) TransitionStyle.DJ_FILTER else (if (beatmatched) TransitionStyle.DJ_BLEND else TransitionStyle.DJ_FILTER),
         reason = "smart-phrase-bars",
     )
 }
@@ -1427,6 +1432,8 @@ fun planTransition(
     phraseBars: Int = 0,
     echoOut: Boolean = false,
     forceBassSwap: Boolean = false,
+    forceFilterSweep: Boolean = false,
+    doubleDrop: Boolean = false,
     mixWindow: Boolean = false,
 ): TransitionPlan {
     val plan = planTransitionInner(
@@ -1444,12 +1451,55 @@ fun planTransition(
         phraseBars = phraseBars,
         echoOut = echoOut,
         forceBassSwap = forceBassSwap,
+        forceFilterSweep = forceFilterSweep,
     )
-    if (!mixWindow) return plan
+    val aligned = if (doubleDrop) {
+        alignDoubleDrop(plan, analysis, nextAnalysis, currentTrack, currentTime, duration)
+    } else {
+        plan
+    }
+    if (!mixWindow) return aligned
     return clampToMixWindow(
-        plan,
+        aligned,
         length = max(duration.orZero(), trackDurationSeconds(currentTrack)),
         playbackTime = max(0.0, currentTime.orZero()),
+    )
+}
+
+/**
+ * Double drop: shift the planned window so the incoming track's drop and the
+ * outgoing track's next drop land on the same beat. The incoming drop is the
+ * plan's own cue; the outgoing drop is the earliest ranked mix-in candidate
+ * of the outgoing track at or after the planned start. Returns the plan
+ * unchanged when the drops can't be lined up — no cue, a shift backwards,
+ * a drop too far ahead to wait for, or a window that would run past the end
+ * of the outgoing track. Deterministic per pair: the shift is always computed
+ * from the inner (unshifted) plan, so it can't drift from tick to tick.
+ */
+private fun alignDoubleDrop(
+    plan: TransitionPlan,
+    analysis: TrackAnalysis,
+    nextAnalysis: TrackAnalysis,
+    currentTrack: TransitionTrackInfo?,
+    currentTime: Double,
+    duration: Double,
+): TransitionPlan {
+    if (plan.blocked || plan.shouldStart) return plan
+    // The incoming drop is where its arrangement lands, not where it is cued.
+    val inDrop = plan.incomingHandoffTime.takeIf { it > 0 } ?: return plan
+    if (plan.incomingCueTime < 0) return plan
+    val rate = plan.incomingPlaybackRate.takeIf { it > 0 } ?: return plan
+    val outDrop = rankMixInCandidates(analysis)
+        .filter { it.time >= plan.transitionStart }
+        .minByOrNull { it.time }?.time ?: return plan
+    val inDropWall = plan.transitionStart + (inDrop - plan.incomingCueTime) / rate
+    val shift = outDrop - inDropWall
+    if (shift < 0 || shift > MAX_DOUBLE_DROP_SHIFT_SECONDS) return plan
+    val length = max(duration.orZero(), trackDurationSeconds(currentTrack))
+    if (length <= 0 || plan.transitionEnd + shift > length - 1.0) return plan
+    return plan.copy(
+        transitionStart = plan.transitionStart + shift,
+        transitionEnd = plan.transitionEnd + shift,
     )
 }
 
@@ -1494,6 +1544,7 @@ private fun planTransitionInner(
     phraseBars: Int = 0,
     echoOut: Boolean = false,
     forceBassSwap: Boolean = false,
+    forceFilterSweep: Boolean = false,
 ): TransitionPlan {
     val length = max(duration.orZero(), trackDurationSeconds(currentTrack))
     val playbackTime = max(0.0, currentTime.orZero())
@@ -1624,6 +1675,7 @@ private fun planTransitionInner(
             mixAnchor = mixAnchor,
             advanced = advanced,
             forceBassSwap = forceBassSwap,
+            forceFilterSweep = forceFilterSweep,
         )?.let { plan ->
             if (playbackTime < plan.transitionEnd) {
                 val started = playbackTime >= plan.transitionStart
@@ -1659,7 +1711,7 @@ private fun planTransitionInner(
         }
 
     val traits = if (advanced) PairTraits(analysis, nextAnalysis) else null
-    val primary = mixPlan(analysis, nextAnalysis, mixAnchor, mixOutAnchor.type, nextLength, traits, echoOut, forceBassSwap)
+    val primary = mixPlan(analysis, nextAnalysis, mixAnchor, mixOutAnchor.type, nextLength, traits, echoOut, forceBassSwap, forceFilterSweep)
     // An exit where the outgoing track is still singing over the incoming one
     // is worth trading for another the analysis ranked, if one halves the
     // collision. Only planned while it could still be taken: once the playhead
@@ -1671,7 +1723,7 @@ private fun planTransitionInner(
         rankedMixOuts.asSequence()
             .filter { abs(it.time - mixAnchor) > 1.0 && it.time <= length }
             .take(MAX_REROUTE_CANDIDATES)
-            .map { mixPlan(analysis, nextAnalysis, it.time, it.type, nextLength, traits, echoOut, forceBassSwap) }
+            .map { mixPlan(analysis, nextAnalysis, it.time, it.type, nextLength, traits, echoOut, forceBassSwap, forceFilterSweep) }
             .filter { playbackTime < it.transitionStart }
             .minByOrNull { it.vocalOverlap }
             ?.takeIf { it.vocalOverlap <= primary.vocalOverlap * VOCAL_REROUTE_GAIN }
@@ -1705,6 +1757,7 @@ private fun mixPlan(
     traits: PairTraits?,
     echoOut: Boolean = false,
     forceBassSwap: Boolean = false,
+    forceFilterSweep: Boolean = false,
 ): TransitionPlan {
     val currentBpm = analysis.bpm.orZero()
     val nextBpm = nextAnalysis.bpm.orZero()
@@ -1870,14 +1923,16 @@ private fun mixPlan(
         pickupSeconds = pickupSeconds,
         transitionBeats = transitionBeats,
         bassSwap = forceBassSwap || sameBeatBlend || hasBassContent,
-        transitionStyle = if (sameBeatBlend) TransitionStyle.DJ_BLEND else TransitionStyle.DJ_FILTER,
+        transitionStyle = if (forceFilterSweep) TransitionStyle.DJ_FILTER else (if (sameBeatBlend) TransitionStyle.DJ_BLEND else TransitionStyle.DJ_FILTER),
         // The two styles are alternatives, not a scale: a matched pair hands the
         // low end over on a beat and otherwise stays open, while an unmatched
         // pair has no shared grid to hand anything over on and instead pulls the
         // outgoing track behind a closing low-pass. Left at zero on the blend
-        // branch so the renderer doesn't do both at once.
-        filterSweep = if (sameBeatBlend) 0.0 else FILTER_SWEEP,
-        filterVariant = if (sameBeatBlend) FilterTransitionVariant.SWEEP else resolvedFilterVariant,
+        // branch so the renderer doesn't do both at once. A forced filter sweep
+        // takes the filter style on any pair, so the renderer rides the
+        // low-pass instead of the bass handover.
+        filterSweep = if (forceFilterSweep) FILTER_SWEEP else (if (sameBeatBlend) 0.0 else FILTER_SWEEP),
+        filterVariant = if (forceFilterSweep) FilterTransitionVariant.SWEEP else (if (sameBeatBlend) FilterTransitionVariant.SWEEP else resolvedFilterVariant),
         vocalOverlap = vocalOverlap,
         beatSeconds = gridBeatSeconds,
         // Tempo is fixed while audible. Live phase-lock pulses changed

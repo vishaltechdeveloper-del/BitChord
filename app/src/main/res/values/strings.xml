@@ -308,6 +308,14 @@
     <string name="dj_bass_swap_subtitle">Outgoing bass out, incoming bass in — never two basslines at once.</string>
     <string name="dj_echo_out">Echo out</string>
     <string name="dj_echo_out_subtitle">The outgoing track echoes away as the next one comes in.</string>
+    <string name="dj_riser">Riser</string>
+    <string name="dj_riser_subtitle">A noise sweep builds up into the next track\u2019s drop.</string>
+    <string name="dj_double_drop">Double drop</string>
+    <string name="dj_double_drop_subtitle">Waits for the outgoing drop, then lands both drops on the same beat.</string>
+    <string name="dj_filter_sweep">Filter sweep</string>
+    <string name="dj_filter_sweep_subtitle">The outgoing track rides out behind a closing filter. Turns Bass swap off.</string>
+    <string name="dj_loop_roll">Loop roll</string>
+    <string name="dj_loop_roll_subtitle">Holds the crossfade and waits for the loop mix — both tracks looping in.</string>
     <string name="skip_silence">Skip silence</string>
     <string name="skip_silence_subtitle">Trim gaps longer than a second</string>
     <string name="skip_silence_float_subtitle">Unavailable on 32-bit float output</string>

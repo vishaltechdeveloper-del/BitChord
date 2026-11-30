@@ -888,6 +888,7 @@ class CrossfadeController(
         AppSettings.smartMixPreview.value = null
         filters.open()
         filters.parkEchoes()
+        filters.parkRisers()
         onBlendHeadroom(1f)
     }
 
@@ -1200,6 +1201,12 @@ class CrossfadeController(
             // DJ bass swap: force the low-end handover on every transition
             // in DJ mode when the Bass Swap switch is on.
             forceBassSwap = !AppSettings.automixClassicMode.value && AppSettings.djBassSwap.value,
+            // DJ filter sweep: ride the closing low-pass on every transition
+            // in DJ mode when the Filter Sweep switch is on.
+            forceFilterSweep = !AppSettings.automixClassicMode.value && AppSettings.djFilterSweep.value,
+            // DJ double drop: shift the window so both drops land on the
+            // same beat, in DJ mode when the Double Drop switch is on.
+            doubleDrop = !AppSettings.automixClassicMode.value && AppSettings.djDoubleDrop.value,
         )
         // One line per distinct verdict rather than one per 250ms tick, so the
         // log says what the planner decided for this pair without burying it.
@@ -1239,6 +1246,18 @@ class CrossfadeController(
             beginLoop(player, loop, currentItem, nextItem, duration, nextDuration)
             return
         }
+
+        // DJ loop roll: the loop mix is the top rung, but its plan may still
+        // be waiting on lyrics or analysis when the blend would start. In DJ
+        // mode with the Loop Roll switch on, hold the crossfade and wait for
+        // it — only while the refusal is transient and the planned start is
+        // still further out than [LOOP_ROLL_WAIT_MS]. A definitive refusal
+        // falls through to the blend at once, and so does a plan whose start
+        // is nearly here: a loop that isn't ready by then has missed its cue.
+        if (loop == null && !AppSettings.automixClassicMode.value && AppSettings.djLoopRoll.value &&
+            loopRefusal?.startsWith("waiting on") == true &&
+            plan.transitionStart * 1000 - player.currentPosition > LOOP_ROLL_WAIT_MS
+        ) return
 
         // Gated on *both* tracks being measured, not on the plan alone. Until
         // then the planner is still sizing the overlap from a fallback that
@@ -3145,6 +3164,7 @@ class CrossfadeController(
         if (handedOff && render.echo) outgoing?.volume = 0f
         filters.open()
         filters.parkEchoes()
+        filters.parkRisers()
         onBlendHeadroom(1f)
         render = Render()
         nudgeUntil = 0L
@@ -3266,6 +3286,15 @@ class CrossfadeController(
                 filters.incomingEcho(delaySeconds, send, dry)
             }
         }
+
+        override fun outgoingRiser(cutoffHz: Float, peak: Float) {
+            if (!aimOutgoing) return
+            if (handedOff) {
+                filters.outgoingRiser(cutoffHz, peak)
+            } else {
+                filters.incomingRiser(cutoffHz, peak)
+            }
+        }
     }
 
     /**
@@ -3344,6 +3373,25 @@ class CrossfadeController(
             TransitionStyle.EQUAL_POWER -> rideVocalSeparation(progress)
         }
         if (render.echo) rideEchoOut(progress)
+        // DJ riser: independent of the style — a noise sweep that climbs
+        // across the whole blend and cuts at the drop. Only in DJ mode and
+        // only when the user turned the Riser switch on.
+        if (!AppSettings.automixClassicMode.value && AppSettings.djRiser.value) rideRiser(progress)
+    }
+
+    /**
+     * Riser, over whatever the style did: the noise cutoff climbs from rumble
+     * to air and the peak rises with it, both driven off the same `progress`
+     * as the fade so the build-up lands on the handoff. The cut at the end
+     * is the drop — [parkRisers] runs when the transition ends.
+     */
+    private fun rideRiser(progress: Float) {
+        val p = progress.toDouble().coerceIn(0.0, 1.0)
+        val cutoff = TransitionFilterProcessor.RISER_START_HZ +
+            (TransitionFilterProcessor.RISER_END_HZ - TransitionFilterProcessor.RISER_START_HZ) *
+            p * p.toFloat()
+        val peak = TransitionFilterProcessor.RISER_MAX_PEAK * p.toFloat()
+        tracks.outgoingRiser(cutoff, peak)
     }
 
     /**
@@ -4439,6 +4487,13 @@ class CrossfadeController(
         const val LOOP_ARM_LEAD_MS = 12_000L
         const val LOOP_MIN_LEAD_MS = 9_000L
         const val LOOP_BUILD_TIMEOUT_MS = 8_000L
+
+        /**
+         * DJ loop roll: how close to the planned blend the controller may still
+         * hold the crossfade while it waits for a loop plan. Inside this the
+         * blend goes ahead — a loop that isn't ready by then has missed its cue.
+         */
+        const val LOOP_ROLL_WAIT_MS = 2_000L
 
         /** After the incoming player starts, how long its clock settles before it is measured against the deck. */
         const val LOOP_ALIGN_SETTLE_SECONDS = 1.2
