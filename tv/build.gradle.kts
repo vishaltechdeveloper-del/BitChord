@@ -308,6 +308,9 @@ val newPipeExtractorStripped = tasks.register<org.gradle.api.tasks.bundling.Jar>
 dependencies {
     implementation(project(":shared"))
     implementation(project(":sharedUi"))
+    // The TV compiles the phone's sources, which include FcmService — same
+    // dependency as the phone, or its Firebase imports don't resolve.
+    implementation("com.google.firebase:firebase-messaging:24.0.0")
 
     // ---- Compose (Material 3) ----
     val composeBom = platform("androidx.compose:compose-bom:2024.12.01")
