@@ -216,7 +216,7 @@ private fun TvSignInStep(viewModel: MainViewModel, onContinue: () -> Unit) {
     }
 
     TvSetupPage(
-        title = if (signedIn) "Signed In" else "Sign In to YouTube Music",
+        title = if (signedIn) "Signed In" else "Sign In to Shorty Music",
         message = if (signedIn) {
             "Shorty will use ${account?.name ?: "your account"}'s library and recommendations."
         } else {

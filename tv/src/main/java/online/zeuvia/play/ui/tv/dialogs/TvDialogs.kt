@@ -179,7 +179,7 @@ fun TvAccountDialog(
             )
         }
         AccountDialogMode.SignInChoose -> TvDialog(
-            title = "Sign In to YouTube Music",
+            title = "Sign In to Shorty Music",
             message = "Your library, playlists and recommendations follow your account.",
             onDismissRequest = backFromSignIn,
         ) {
@@ -1110,7 +1110,7 @@ private fun TvGoogleSignIn(viewModel: MainViewModel, onBack: () -> Unit, onSigne
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Sign In to YouTube Music",
+                        text = "Sign In to Shorty Music",
                         style = TvType.Headline,
                         color = TvGlass.TextPrimary,
                     )

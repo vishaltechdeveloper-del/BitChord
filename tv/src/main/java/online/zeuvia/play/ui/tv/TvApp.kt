@@ -11,6 +11,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -53,6 +54,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
@@ -558,11 +560,10 @@ private fun TvTopBar(
             .fillMaxWidth()
             .padding(top = 18.dp, start = 38.dp, end = 38.dp),
     ) {
-        // The mark only, as the phone's Home heading shows it.
-        Icon(
+        // The Shorty logo, drawn untinted like the phone's Home heading.
+        Image(
             painter = painterResource(R.drawable.ic_logo),
             contentDescription = "Shorty",
-            tint = TvGlass.TextPrimary,
             modifier = Modifier
                 .align(Alignment.CenterStart)
                 .height(21.dp)
@@ -654,23 +655,15 @@ private fun TvAvatarButton(
     }
 }
 
-/** The Shorty mark, for the few places that show the app itself. */
+/** The Shorty logo, for the few places that show the app itself. */
 @Composable
 fun TvAppMark(modifier: Modifier = Modifier, size: androidx.compose.ui.unit.Dp = 96.dp) {
-    Box(
+    Image(
+        painter = painterResource(R.drawable.ic_logo),
+        contentDescription = "Shorty",
+        contentScale = ContentScale.Crop,
         modifier = modifier
             .size(size)
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(size * 0.225f))
-            .background(
-                Brush.linearGradient(listOf(Color(0xFFFF5468), Color(0xFFE3173A))),
-            ),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_logo),
-            contentDescription = "Shorty",
-            tint = Color.White,
-            modifier = Modifier.size(size * 0.52f),
-        )
-    }
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(size * 0.225f)),
+    )
 }
