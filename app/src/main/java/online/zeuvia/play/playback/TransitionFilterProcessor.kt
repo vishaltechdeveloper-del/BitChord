@@ -124,7 +124,7 @@ class TransitionFilterProcessor : BaseAudioProcessor() {
     private var riserCutoff = RISER_START_HZ
     private var riserPeak = 0f
     private var riserLow = FloatArray(0)
-    private var riserSeed = 0x9E3779B97F4A7C15L
+    private var riserSeed = 0x9E3779B9.toInt()
 
     /**
      * Aims the filter. [lowPassHz] at or above [OPEN_HZ] and [highPassHz] at or
@@ -479,8 +479,10 @@ class TransitionFilterProcessor : BaseAudioProcessor() {
             val alpha = onePole(cutoff, sampleRate)
             val base = f * channels
             for (c in 0 until channels) {
-                riserSeed = riserSeed * 6364136223846793005L + 1442695040888963407L
-                val noise = ((riserSeed ushr 11) / 9007199254740992.0 - 0.5).toFloat() * 2f
+                // 32-bit LCG (Numerical Recipes): wraps silently on Int
+                // overflow, and the top bits are the clean ones for noise.
+                riserSeed = riserSeed * 1664525 + 1013904223
+                val noise = ((riserSeed ushr 8) / 16777216.0f - 0.5f) * 2f
                 val filtered = riserLow[c] + alpha * (noise - riserLow[c])
                 riserLow[c] = filtered
                 samples[base + c] += filtered * peak
