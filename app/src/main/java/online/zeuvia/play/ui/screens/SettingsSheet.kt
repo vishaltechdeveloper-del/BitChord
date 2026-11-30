@@ -164,6 +164,7 @@ import online.zeuvia.play.data.settings.OutputPcmMode
 import online.zeuvia.play.data.settings.BitPerfectMode
 import online.zeuvia.play.playback.AudioOutputStatus
 import online.zeuvia.play.playback.audio.bitperfect.BitPerfectOutput
+import online.zeuvia.play.data.settings.AutomixMixLength
 import online.zeuvia.play.data.settings.AutomixPerformanceMode
 import online.zeuvia.play.R
 import online.zeuvia.play.data.sources.DeviceCodecs
@@ -234,6 +235,7 @@ fun SettingsScreen(
     val crossfade by AppSettings.crossfadeSeconds.collectAsStateWithLifecycle()
     val smartFade by AppSettings.smartFadeEnabled.collectAsStateWithLifecycle()
     val automixPerformance by AppSettings.automixPerformanceMode.collectAsStateWithLifecycle()
+    val automixMixLength by AppSettings.automixMixLength.collectAsStateWithLifecycle()
     val skipSilence by AppSettings.skipSilence.collectAsStateWithLifecycle()
     val dolbyAtmos by AppSettings.dolbyAtmos.collectAsStateWithLifecycle()
     val directSourceStream by AppSettings.directSourceStream.collectAsStateWithLifecycle()
@@ -1122,6 +1124,18 @@ fun SettingsScreen(
                         subtitle = stringResource(R.string.automix_performance_subtitle),
                         value = automixPerformance.localizedLabel(),
                         onClick = { onOpenChoice(SettingsChoiceKind.AUTOMIX_PERFORMANCE) },
+                    )
+                }
+            }
+            val automixMixLengthTitle = stringResource(R.string.automix_mix_length)
+            row(automixMixLengthTitle, "mix length", "blend") {
+                BypassedByBitPerfect(bitPerfectReady) {
+                    SettingsRow(
+                        icon = SfIcons.Tune,
+                        title = automixMixLengthTitle,
+                        subtitle = stringResource(R.string.automix_mix_length_subtitle),
+                        value = automixMixLength.localizedLabel(),
+                        onClick = { onOpenChoice(SettingsChoiceKind.AUTOMIX_MIX_LENGTH) },
                     )
                 }
             }
@@ -2150,6 +2164,15 @@ private fun AutomixPerformanceMode.localizedLabel(): String = stringResource(
     },
 )
 
+@Composable
+private fun AutomixMixLength.localizedLabel(): String = stringResource(
+    when (this) {
+        AutomixMixLength.SHORT -> R.string.automix_mix_length_short
+        AutomixMixLength.MEDIUM -> R.string.automix_mix_length_medium
+        AutomixMixLength.LONG -> R.string.automix_mix_length_long
+    },
+)
+
 /**
  * Hands the device's own effect panel this app's audio session.
  *
@@ -2934,6 +2957,7 @@ enum class SettingsChoiceKind(@param:StringRes val title: Int) {
     AUDIO_QUALITY_CELLULAR(R.string.on_mobile_data),
     DOWNLOAD_QUALITY(R.string.download_quality),
     AUTOMIX_PERFORMANCE(R.string.automix_performance),
+    AUTOMIX_MIX_LENGTH(R.string.automix_mix_length),
     BIT_PERFECT(R.string.bit_perfect_output),
     FONT(R.string.font),
 }
@@ -3034,6 +3058,28 @@ fun SettingsChoicePage(
                     footer = stringResource(R.string.automix_performance_warning),
                 ) { mode ->
                     AppSettings.setAutomixPerformanceMode(mode)
+                    onChosen()
+                }
+            }
+
+            SettingsChoiceKind.AUTOMIX_MIX_LENGTH -> {
+                val selected by AppSettings.automixMixLength.collectAsStateWithLifecycle()
+                ChoiceGroup(
+                    options = AutomixMixLength.entries,
+                    selected = selected,
+                    label = { it.localizedLabel() },
+                    detail = {
+                        stringResource(
+                            when (it) {
+                                AutomixMixLength.SHORT -> R.string.automix_mix_length_short_subtitle
+                                AutomixMixLength.MEDIUM -> R.string.automix_mix_length_medium_subtitle
+                                AutomixMixLength.LONG -> R.string.automix_mix_length_long_subtitle
+                            },
+                        )
+                    },
+                    footer = stringResource(R.string.automix_mix_length_footer),
+                ) { length ->
+                    AppSettings.setAutomixMixLength(length)
                     onChosen()
                 }
             }

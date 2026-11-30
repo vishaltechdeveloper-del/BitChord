@@ -1394,13 +1394,13 @@ private fun analysisReadyForTrack(analysis: TrackAnalysis, track: TransitionTrac
  *   of up to 10% to beat-match, an echo out where the outgoing track leaves
  *   singing, and another exit tried when the planned one sings over the
  *   incoming track. Off leaves every plan exactly as before.
- * @param phraseBars Apple-style Automix phrase length: `8` or `16` asks for a
- *   mix whose overlap is exactly that many bars of the outgoing track's own
- *   4/4 grid, both edges snapped onto phrase boundaries or downbeats. `0` (the
- *   default) leaves the adaptive overlap above in charge. A pair that cannot
- *   support a bar-aligned mix of that length — no trusted tempo, or too short
- *   to fit it — falls back to the ordinary smart plan rather than forcing a
- *   ragged one.
+ * @param phraseBars Apple-style Automix phrase length: any positive bar count
+ *   asks for a mix whose overlap is exactly that many bars of the outgoing
+ *   track's own 4/4 grid, both edges snapped onto phrase boundaries or
+ *   downbeats. `0` (the default) leaves the adaptive overlap above in charge.
+ *   A pair that cannot support a bar-aligned mix of that length — no trusted
+ *   tempo, or too short to fit it — falls back to the ordinary smart plan
+ *   rather than forcing a ragged one.
  * @param mixWindow Confine the mix to the last and first [MIX_WINDOW_SECONDS] of the pair — see
  *   [clampToMixWindow]. The desktop asks for it; the phone leaves it off, so its plans are
  *   unchanged.
@@ -1601,7 +1601,7 @@ private fun planTransitionInner(
     // bar-aligned mix of exactly that many bars takes priority. A null answer
     // means the evidence will not support it, so the adaptive plan below runs
     // unchanged.
-    if (phraseBars == PHRASE_BARS_SHORT || phraseBars == PHRASE_BARS_LONG) {
+    if (phraseBars > 0) {
         phraseBarPlan(
             analysis = analysis,
             nextAnalysis = nextAnalysis,

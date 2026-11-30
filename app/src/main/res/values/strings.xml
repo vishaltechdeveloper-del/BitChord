@@ -289,6 +289,15 @@
     <string name="automix_mode_balanced_subtitle">2 threads · recommended balance of speed, heat and battery</string>
     <string name="automix_mode_performance">Performance</string>
     <string name="automix_mode_performance_subtitle">4 threads · fastest analysis · higher heat and battery use</string>
+    <string name="automix_mix_length">Mix length</string>
+    <string name="automix_mix_length_subtitle">How long each AutoMix blend runs</string>
+    <string name="automix_mix_length_short">Short · 8 beats</string>
+    <string name="automix_mix_length_short_subtitle">Quick handover — best when songs clash or tempos differ.</string>
+    <string name="automix_mix_length_medium">Medium · 16 beats</string>
+    <string name="automix_mix_length_medium_subtitle">Balanced blend.</string>
+    <string name="automix_mix_length_long">Long · 32 beats</string>
+    <string name="automix_mix_length_long_subtitle">Long, bar-aligned blend — starts earlier and keeps the beats locked. — the default.</string>
+    <string name="automix_mix_length_footer">Longer mixes start earlier. A pair that cannot carry the length falls back to a shorter blend.</string>
     <string name="skip_silence">Skip silence</string>
     <string name="skip_silence_subtitle">Trim gaps longer than a second</string>
     <string name="skip_silence_float_subtitle">Unavailable on 32-bit float output</string>
