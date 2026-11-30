@@ -30,7 +30,7 @@ object PlayPing {
 
     private val pingStarted = AtomicBoolean(false)
 
-    /** Call from BitChordApplication.onCreate, alongside the other checks. */
+    /** Call from ShortyApplication.onCreate, alongside the other checks. */
     fun check(context: Context) {
         if (!pingStarted.compareAndSet(false, true)) return
         Thread({ runPing(context.applicationContext) }, "play-ping").start()

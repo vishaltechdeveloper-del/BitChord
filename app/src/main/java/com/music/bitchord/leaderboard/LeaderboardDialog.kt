@@ -82,7 +82,7 @@ import java.util.Locale
  * A scrim tap does NOT dismiss (setCancelable(false)); Cancel or the system
  * back button closes it.
  *
- * Hosted in BitChordApp as an overlay, next to the update dialog. Shown
+ * Hosted in ShortyApp as an overlay, next to the update dialog. Shown
  * once per launch, only when the day has data — see LeaderboardCheck.
  */
 @OptIn(ExperimentalHazeMaterialsApi::class)

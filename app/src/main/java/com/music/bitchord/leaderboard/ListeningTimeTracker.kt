@@ -28,7 +28,7 @@ object ListeningTimeTracker {
     @Volatile private var started = false
     @Volatile private var pendingSeconds = 0
 
-    /** Call once from BitChordApplication.onCreate. Returns at once. */
+    /** Call once from ShortyApplication.onCreate. Returns at once. */
     fun start(context: Context) {
         if (started) return
         started = true

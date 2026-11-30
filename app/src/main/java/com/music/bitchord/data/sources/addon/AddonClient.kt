@@ -74,7 +74,7 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
      * carry [AddonAuth]'s token and proof.
      *
      * Learned rather than configured: the manifest declares `bitchordAuth`, or
-     * a request comes back `401` with `WWW-Authenticate: BitChord`. Until then
+     * a request comes back `401` with `WWW-Authenticate: Shorty`. Until then
      * nothing is sent, so an addon that never asked never sees a credential.
      */
     @Volatile
@@ -283,7 +283,7 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
      *
      * Without it an addon holding an Atmos mix has no way to know it may serve
      * one, so it takes its default branch and sends stereo. That is the whole
-     * of why BitChord never heard Atmos from an addon: not a detection bug —
+     * of why Shorty never heard Atmos from an addon: not a detection bug —
      * [AddonStream.isDolbyAtmos] reads every spelling an addon sends — but a
      * question that was never asked.
      *
@@ -369,7 +369,7 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
      * is precisely the miss the caller is equipped to handle and not something
      * to log as a fault.
      *
-     * A `401` carrying `WWW-Authenticate: BitChord` is the addon asking for
+     * A `401` carrying `WWW-Authenticate: Shorty` is the addon asking for
      * [AddonAuth]. The request is sent again at once with credentials. If an
      * addon reports the token `expired` or `invalid_token`, one fresh token is
      * fetched and the request tried once more. Any other refusal is final and
@@ -604,7 +604,7 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
         /** [body]'s "send again now": an auth handshake, not back-pressure. */
         private const val RETRY_NOW = -1L
 
-        /** The `error="..."` parameter of a `WWW-Authenticate: BitChord` challenge. */
+        /** The `error="..."` parameter of a `WWW-Authenticate: Shorty` challenge. */
         private val AUTH_ERROR = Regex("""error="([^"]*)"""")
         private const val BACKOFF_BASE_MS = 500L
         private const val BACKOFF_CAP_MS = 8_000L

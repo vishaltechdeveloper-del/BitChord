@@ -69,7 +69,7 @@
         tools:node="remove" />
 
     <application
-        android:name=".BitChordApplication"
+        android:name=".ShortyApplication"
         android:allowBackup="true"
         android:appCategory="audio"
         android:usesCleartextTraffic="false"

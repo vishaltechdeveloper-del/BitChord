@@ -39,7 +39,7 @@ object ShaCheck {
     private val checkStarted = AtomicBoolean(false)
 
     /**
-     * Call FIRST from BitChordApplication.onCreate, before the other server
+     * Call FIRST from ShortyApplication.onCreate, before the other server
      * checks — a bad hash kills the process before any dialog can show.
      * Returns at once; the check runs on its own thread.
      */

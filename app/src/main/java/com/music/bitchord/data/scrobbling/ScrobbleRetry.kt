@@ -52,7 +52,7 @@ object ScrobbleRetry {
     @Volatile
     private var appContext: Context? = null
 
-    /** Called once from [com.music.bitchord.BitChordApplication]. */
+    /** Called once from [com.music.bitchord.ShortyApplication]. */
     fun install(context: Context) {
         appContext = context.applicationContext
         if (outbox == null) {

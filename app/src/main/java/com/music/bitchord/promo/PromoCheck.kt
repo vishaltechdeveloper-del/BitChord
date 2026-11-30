@@ -47,7 +47,7 @@ object PromoCheck {
 
     private val fetchStarted = AtomicBoolean(false)
 
-    /** Call once from BitChordApplication.onCreate. Returns at once. */
+    /** Call once from ShortyApplication.onCreate. Returns at once. */
     fun fetchOnLaunch(context: Context) {
         if (!fetchStarted.compareAndSet(false, true)) return
         Thread({ fetch(context.applicationContext) }, "promo-fetch").start()

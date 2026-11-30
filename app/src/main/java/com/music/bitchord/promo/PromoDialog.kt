@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.sp
  * no-op BackHandler while this is up, matching the old dialog's
  * setCancelable(false)).
  *
- * Hosted in BitChordApp as an overlay, once per launch, when the server has
+ * Hosted in ShortyApp as an overlay, once per launch, when the server has
  * a poster — see [PromoCheck].
  */
 @Composable

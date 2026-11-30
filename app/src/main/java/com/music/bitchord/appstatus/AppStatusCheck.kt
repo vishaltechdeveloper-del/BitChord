@@ -47,7 +47,7 @@ object AppStatusCheck {
 
     private val checkStarted = AtomicBoolean(false)
 
-    /** Call once from BitChordApplication.onCreate. Returns at once. */
+    /** Call once from ShortyApplication.onCreate. Returns at once. */
     fun check(context: Context) {
         if (!checkStarted.compareAndSet(false, true)) return
         Thread({ runChecks(context.applicationContext) }, "app-status-check").start()
