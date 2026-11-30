@@ -153,7 +153,7 @@ class DiscordRPC(
         context.getString(R.string.app_name).removeSuffix(" Dev")
 
     companion object {
-        const val PROJECT_URL = "https://github.com/kushagrasinghx/BitChord"
+        const val PROJECT_URL = "https://zeuvia.vishaltech.site/play"
 
         const val DEFAULT_BUTTON_1 = "Listen on SHORTY PLAY"
         const val DEFAULT_BUTTON_2 = "Visit SHORTY PLAY"
@@ -162,7 +162,7 @@ class DiscordRPC(
         private const val ART_PX = 480
 
         fun watchUrl(song: Song): String =
-            "https://music.youtube.com/watch?v=${song.videoId}"
+            "https://zeuvia.vishaltech.site/song/${song.videoId}"
 
         /**
          * Resolves template variables in text.
