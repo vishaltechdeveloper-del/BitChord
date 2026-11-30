@@ -3290,6 +3290,7 @@ private fun ShortyApp(
                                 onChosen = { navigator.pop() },
                                 onConfirmBitPerfect = { confirmBitPerfect = it },
                                 contentPadding = listPadding,
+                                onOpenChoice = { navigator.push(AppRoute.SettingsChoice(it)) },
                             )
                         } else if (pageRoute == AppRoute.Settings || pageRoute is AppRoute.SettingsSection) {
                             // The main page and every category's page are the

@@ -1194,6 +1194,12 @@ class CrossfadeController(
             mode = CrossfadeMode.SMART,
             advanced = advanced,
             phraseBars = AppSettings.automixMixLength.value.phraseBars,
+            // DJ echo out: only in DJ mode (current workflow off) and only
+            // when the user turned the Echo Out switch on.
+            echoOut = !AppSettings.automixClassicMode.value && AppSettings.djEchoOut.value,
+            // DJ bass swap: force the low-end handover on every transition
+            // in DJ mode when the Bass Swap switch is on.
+            forceBassSwap = !AppSettings.automixClassicMode.value && AppSettings.djBassSwap.value,
         )
         // One line per distinct verdict rather than one per 250ms tick, so the
         // log says what the planner decided for this pair without burying it.

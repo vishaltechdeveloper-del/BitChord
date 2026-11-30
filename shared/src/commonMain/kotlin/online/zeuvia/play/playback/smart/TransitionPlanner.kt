@@ -627,7 +627,7 @@ private fun phraseBarPlan(
         outgoingPlaybackRate = outgoingPlaybackRate,
         pickupSeconds = audibleStart,
         transitionBeats = overlapBeats,
-        bassSwap = beatmatched || hasBassContent,
+        bassSwap = forceBassSwap || beatmatched || hasBassContent,
         handoffFraction = HANDOFF_FRACTION,
         bedPosition = BED_POSITION,
         bassSwapFraction = bassSwapFraction,
@@ -1401,6 +1401,12 @@ private fun analysisReadyForTrack(analysis: TrackAnalysis, track: TransitionTrac
  *   A pair that cannot support a bar-aligned mix of that length — no trusted
  *   tempo, or too short to fit it — falls back to the ordinary smart plan
  *   rather than forcing a ragged one.
+ * @param echoOut DJ echo out: when true, the outgoing track's last beat
+ *   echoes on after the dry signal is killed. `false` (the default) leaves
+ *   the echo off, as before.
+ * @param forceBassSwap DJ bass swap: when true, the low end is handed over
+ *   on a beat in every transition. `false` (the default) leaves the plan's
+ *   own bass-swap decision in charge.
  * @param mixWindow Confine the mix to the last and first [MIX_WINDOW_SECONDS] of the pair — see
  *   [clampToMixWindow]. The desktop asks for it; the phone leaves it off, so its plans are
  *   unchanged.
@@ -1418,6 +1424,8 @@ fun planTransition(
     albumSequential: Boolean = false,
     advanced: Boolean = false,
     phraseBars: Int = 0,
+    echoOut: Boolean = false,
+    forceBassSwap: Boolean = false,
     mixWindow: Boolean = false,
 ): TransitionPlan {
     val plan = planTransitionInner(
@@ -1433,6 +1441,8 @@ fun planTransition(
         albumSequential = albumSequential,
         advanced = advanced,
         phraseBars = phraseBars,
+        echoOut = echoOut,
+        forceBassSwap = forceBassSwap,
     )
     if (!mixWindow) return plan
     return clampToMixWindow(
@@ -1481,6 +1491,8 @@ private fun planTransitionInner(
     albumSequential: Boolean = false,
     advanced: Boolean = false,
     phraseBars: Int = 0,
+    echoOut: Boolean = false,
+    forceBassSwap: Boolean = false,
 ): TransitionPlan {
     val length = max(duration.orZero(), trackDurationSeconds(currentTrack))
     val playbackTime = max(0.0, currentTime.orZero())
@@ -1618,6 +1630,9 @@ private fun planTransitionInner(
                         shouldStart = started,
                         policyReasons = policy.reasons,
                         reason = if (started) "smart-phrase-$phraseBars-bar" else "before-phrase-$phraseBars-bar",
+                        // DJ echo out: one beat of echo on the outgoing grid,
+                        // only when the DJ mode switch asks for it.
+                        echoSeconds = if (echoOut && plan.beatSeconds > 0) plan.beatSeconds else plan.echoSeconds,
                     ),
                     nextAnalysis,
                     nextLength,
@@ -1830,10 +1845,12 @@ private fun mixPlan(
         ) VOCAL_MASK_MISSING_PROTECTION else 0.0,
     )
     val vocalSafeFallback = !sameBeatBlend && vocalOverlap >= VOCAL_SAFE_FALLBACK_THRESHOLD
-    // No echo out: the only plans that ever asked for one were these unmatched
-    // pairs, where repeats on the outgoing beat flam against the incoming grid
-    // and the dry kill under them was heard as the song cutting out.
-    val echoSeconds = 0.0
+    // DJ echo out: one beat of echo on the outgoing grid, only when the DJ
+    // mode switch asks for it. Otherwise no echo — the only plans that ever
+    // asked for one were unmatched pairs, where repeats on the outgoing beat
+    // flam against the incoming grid and the dry kill under them was heard as
+    // the song cutting out.
+    val echoSeconds = if (echoOut && gridBeatSeconds > 0) gridBeatSeconds else 0.0
     val resolvedFilterVariant = if (vocalSafeFallback) FilterTransitionVariant.SWEEP else filterVariant
     return TransitionPlan(
         markerVisible = true,
@@ -1848,7 +1865,7 @@ private fun mixPlan(
         outgoingPlaybackRate = outgoingRateFor(incomingPlaybackRate, traits != null),
         pickupSeconds = pickupSeconds,
         transitionBeats = transitionBeats,
-        bassSwap = sameBeatBlend || hasBassContent,
+        bassSwap = forceBassSwap || sameBeatBlend || hasBassContent,
         transitionStyle = if (sameBeatBlend) TransitionStyle.DJ_BLEND else TransitionStyle.DJ_FILTER,
         // The two styles are alternatives, not a scale: a matched pair hands the
         // low end over on a beat and otherwise stays open, while an unmatched

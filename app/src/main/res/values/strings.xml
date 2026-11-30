@@ -298,6 +298,16 @@
     <string name="automix_mix_length_long">Long · 32 beats</string>
     <string name="automix_mix_length_long_subtitle">Long, bar-aligned blend — starts earlier and keeps the beats locked. — the default.</string>
     <string name="automix_mix_length_footer">Longer mixes start earlier. A pair that cannot carry the length falls back to a shorter blend.</string>
+    <string name="automix_menu">Automix</string>
+    <string name="automix_menu_subtitle">DJ-style blends, one menu</string>
+    <string name="automix_classic_mode">Current workflow</string>
+    <string name="automix_classic_mode_subtitle">The usual Automix. Turn off to switch to DJ mode.</string>
+    <string name="automix_dj_mode">DJ mode</string>
+    <string name="automix_dj_mode_subtitle">Club-style transitions. Turn on the effects below.</string>
+    <string name="dj_bass_swap">Bass swap</string>
+    <string name="dj_bass_swap_subtitle">Outgoing bass out, incoming bass in — never two basslines at once.</string>
+    <string name="dj_echo_out">Echo out</string>
+    <string name="dj_echo_out_subtitle">The outgoing track echoes away as the next one comes in.</string>
     <string name="skip_silence">Skip silence</string>
     <string name="skip_silence_subtitle">Trim gaps longer than a second</string>
     <string name="skip_silence_float_subtitle">Unavailable on 32-bit float output</string>

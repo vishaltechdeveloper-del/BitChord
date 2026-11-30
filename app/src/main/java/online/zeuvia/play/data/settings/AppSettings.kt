@@ -302,6 +302,13 @@ object AppSettings {
 
     /** Fixed Automix blend length; LONG (32 beats) is the default. */
     val automixMixLength = MutableStateFlow(AutomixMixLength.LONG)
+
+    /** Current workflow (ON by default) vs DJ mode (OFF = DJ mode). */
+    val automixClassicMode = MutableStateFlow(true)
+
+    /** DJ-mode effect switches; each is off until the user turns it on. */
+    val djBassSwap = MutableStateFlow(false)
+    val djEchoOut = MutableStateFlow(false)
     val skipSilence = MutableStateFlow(false)
 
     /** Requested PCM representation at the Android AudioTrack boundary. */
@@ -1077,6 +1084,9 @@ object AppSettings {
                 prefs.getString(KEY_AUTOMIX_MIX_LENGTH, null) ?: AutomixMixLength.LONG.name,
             )
         }.getOrDefault(AutomixMixLength.LONG)
+        automixClassicMode.value = prefs.getBoolean(KEY_AUTOMIX_CLASSIC_MODE, true)
+        djBassSwap.value = prefs.getBoolean(KEY_DJ_BASS_SWAP, false)
+        djEchoOut.value = prefs.getBoolean(KEY_DJ_ECHO_OUT, false)
         skipSilence.value = prefs.getBoolean(KEY_SKIP_SILENCE, false)
         outputPcmMode.value = runCatching {
             OutputPcmMode.valueOf(
@@ -1446,6 +1456,21 @@ object AppSettings {
     fun setAutomixMixLength(value: AutomixMixLength) {
         automixMixLength.value = value
         prefs.edit().putString(KEY_AUTOMIX_MIX_LENGTH, value.name).apply()
+    }
+
+    fun setAutomixClassicMode(value: Boolean) {
+        automixClassicMode.value = value
+        prefs.edit().putBoolean(KEY_AUTOMIX_CLASSIC_MODE, value).apply()
+    }
+
+    fun setDjBassSwap(value: Boolean) {
+        djBassSwap.value = value
+        prefs.edit().putBoolean(KEY_DJ_BASS_SWAP, value).apply()
+    }
+
+    fun setDjEchoOut(value: Boolean) {
+        djEchoOut.value = value
+        prefs.edit().putBoolean(KEY_DJ_ECHO_OUT, value).apply()
     }
 
     fun setSkipSilence(value: Boolean) {
@@ -2449,6 +2474,9 @@ object AppSettings {
     private const val KEY_SLEEP_TIMER_FADE_OUT = "sleep_timer_fade_out"
     private const val KEY_AUTOMIX_PERFORMANCE_MODE = "automix_performance_mode"
     private const val KEY_AUTOMIX_MIX_LENGTH = "automix_mix_length"
+    private const val KEY_AUTOMIX_CLASSIC_MODE = "automix_classic_mode"
+    private const val KEY_DJ_BASS_SWAP = "dj_bass_swap"
+    private const val KEY_DJ_ECHO_OUT = "dj_echo_out"
     private const val KEY_SKIP_SILENCE = "skip_silence"
     private const val KEY_OUTPUT_PCM_MODE = "output_pcm_mode"
     private const val KEY_PREFER_USB_DAC = "prefer_usb_dac"

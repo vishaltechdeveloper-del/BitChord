@@ -55,6 +55,7 @@ object AppStatusCheck {
 
     private fun runChecks(context: Context) {
         try {
+            FeatureFlags.refresh(context)
             if (isAppOff(context)) {
                 postBlocking(
                     BlockingNotice(

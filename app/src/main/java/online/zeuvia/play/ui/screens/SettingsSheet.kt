@@ -234,8 +234,7 @@ fun SettingsScreen(
     val metered by AppSettings.meteredConnection.collectAsStateWithLifecycle()
     val crossfade by AppSettings.crossfadeSeconds.collectAsStateWithLifecycle()
     val smartFade by AppSettings.smartFadeEnabled.collectAsStateWithLifecycle()
-    val automixPerformance by AppSettings.automixPerformanceMode.collectAsStateWithLifecycle()
-    val automixMixLength by AppSettings.automixMixLength.collectAsStateWithLifecycle()
+    val featureFlags by online.zeuvia.play.appstatus.FeatureFlags.flags.collectAsStateWithLifecycle()
     val skipSilence by AppSettings.skipSilence.collectAsStateWithLifecycle()
     val dolbyAtmos by AppSettings.dolbyAtmos.collectAsStateWithLifecycle()
     val directSourceStream by AppSettings.directSourceStream.collectAsStateWithLifecycle()
@@ -1071,72 +1070,18 @@ fun SettingsScreen(
                     }
                 }
             }
-            val automixTitle = stringResource(R.string.automix)
-            val artTransitionTitle = stringResource(R.string.automix_art_transition)
-            val miniArtTransitionTitle = stringResource(R.string.automix_mini_art_transition)
-            row(
-                automixTitle, "crossfade", "smart fade", "mix",
-                artTransitionTitle.takeIf { smartFade }, miniArtTransitionTitle.takeIf { smartFade },
-            ) {
-                BypassedByBitPerfect(bitPerfectReady) {
-                    SettingsRow(
-                        icon = SfIcons.AutoAwesome,
-                        title = automixTitle,
-                        subtitle = stringResource(
-                            if (smartFade) R.string.automix_enabled_subtitle else R.string.automix_disabled_subtitle,
-                        ),
-                        trailing = {
-                            IosSwitch(
-                                checked = smartFade,
-                                onCheckedChange = AppSettings::setSmartFadeEnabled,
-                            )
-                        },
-                        onClick = { AppSettings.setSmartFadeEnabled(!smartFade) },
-                    )
-                    if (smartFade) {
-                        val artwork by AppSettings.autoMixArtwork.collectAsStateWithLifecycle()
-                        SettingsSubRow(
-                            title = artTransitionTitle,
-                            subtitle = stringResource(R.string.automix_art_transition_subtitle),
-                            checked = artwork.artTransition,
-                            onCheckedChange = AppSettings::setAutoMixArtTransition,
-                            enabled = !bitPerfectReady,
-                            subtitleEndPadding = 12.dp,
-                        )
-                        SettingsSubRow(
-                            title = miniArtTransitionTitle,
-                            subtitle = stringResource(R.string.automix_mini_art_transition_subtitle),
-                            checked = artwork.miniPlayerTransition,
-                            onCheckedChange = AppSettings::setAutoMixMiniPlayerTransition,
-                            enabled = !bitPerfectReady,
-                            titleMaxLines = 2,
-                            subtitleEndPadding = 12.dp,
+            val automixMenuTitle = stringResource(R.string.automix_menu)
+            if (featureFlags[online.zeuvia.play.appstatus.FeatureFlags.AUTOMIX] != false) {
+                row(automixMenuTitle, "automix", "dj", "mix") {
+                    BypassedByBitPerfect(bitPerfectReady) {
+                        SettingsRow(
+                            icon = SfIcons.AutoAwesome,
+                            title = automixMenuTitle,
+                            subtitle = stringResource(R.string.automix_menu_subtitle),
+                            value = if (smartFade) stringResource(R.string.automix) else null,
+                            onClick = { onOpenChoice(SettingsChoiceKind.AUTOMIX_MENU) },
                         )
                     }
-                }
-            }
-            val automixPerformanceTitle = stringResource(R.string.automix_performance)
-            row(automixPerformanceTitle, "cpu", "battery") {
-                BypassedByBitPerfect(bitPerfectReady) {
-                    SettingsRow(
-                        icon = SfIcons.Tune,
-                        title = automixPerformanceTitle,
-                        subtitle = stringResource(R.string.automix_performance_subtitle),
-                        value = automixPerformance.localizedLabel(),
-                        onClick = { onOpenChoice(SettingsChoiceKind.AUTOMIX_PERFORMANCE) },
-                    )
-                }
-            }
-            val automixMixLengthTitle = stringResource(R.string.automix_mix_length)
-            row(automixMixLengthTitle, "mix length", "blend") {
-                BypassedByBitPerfect(bitPerfectReady) {
-                    SettingsRow(
-                        icon = SfIcons.Tune,
-                        title = automixMixLengthTitle,
-                        subtitle = stringResource(R.string.automix_mix_length_subtitle),
-                        value = automixMixLength.localizedLabel(),
-                        onClick = { onOpenChoice(SettingsChoiceKind.AUTOMIX_MIX_LENGTH) },
-                    )
                 }
             }
             val skipSilenceTitle = stringResource(R.string.skip_silence)
@@ -2958,6 +2903,7 @@ enum class SettingsChoiceKind(@param:StringRes val title: Int) {
     DOWNLOAD_QUALITY(R.string.download_quality),
     AUTOMIX_PERFORMANCE(R.string.automix_performance),
     AUTOMIX_MIX_LENGTH(R.string.automix_mix_length),
+    AUTOMIX_MENU(R.string.automix_menu),
     BIT_PERFECT(R.string.bit_perfect_output),
     FONT(R.string.font),
 }
@@ -2991,6 +2937,8 @@ fun SettingsChoicePage(
     onConfirmBitPerfect: (BitPerfectMode) -> Unit,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
+    /** Opens another choice page (used by the Automix menu). */
+    onOpenChoice: (SettingsChoiceKind) -> Unit = {},
 ) {
     Column(
         modifier
@@ -3037,6 +2985,108 @@ fun SettingsChoicePage(
                 ) { quality ->
                     AppSettings.setDownloadQuality(quality)
                     onChosen()
+                }
+            }
+
+            SettingsChoiceKind.AUTOMIX_MENU -> {
+                val flags by online.zeuvia.play.appstatus.FeatureFlags.flags.collectAsStateWithLifecycle()
+                val smartFade by AppSettings.smartFadeEnabled.collectAsStateWithLifecycle()
+                val classicMode by AppSettings.automixClassicMode.collectAsStateWithLifecycle()
+                val automixPerformance by AppSettings.automixPerformanceMode.collectAsStateWithLifecycle()
+                val automixMixLength by AppSettings.automixMixLength.collectAsStateWithLifecycle()
+                val djBassSwap by AppSettings.djBassSwap.collectAsStateWithLifecycle()
+                val djEchoOut by AppSettings.djEchoOut.collectAsStateWithLifecycle()
+                val enabled = { key: String -> flags[key] != false }
+                SettingsGroup {
+                    SettingsRow(
+                        icon = SfIcons.AutoAwesome,
+                        title = stringResource(R.string.automix),
+                        subtitle = stringResource(
+                            if (smartFade) R.string.automix_enabled_subtitle else R.string.automix_disabled_subtitle,
+                        ),
+                        trailing = {
+                            IosSwitch(
+                                checked = smartFade,
+                                onCheckedChange = AppSettings::setSmartFadeEnabled,
+                            )
+                        },
+                        onClick = { AppSettings.setSmartFadeEnabled(!smartFade) },
+                    )
+                    if (smartFade) {
+                        val artwork by AppSettings.autoMixArtwork.collectAsStateWithLifecycle()
+                        SettingsSubRow(
+                            title = stringResource(R.string.automix_art_transition),
+                            subtitle = stringResource(R.string.automix_art_transition_subtitle),
+                            checked = artwork.artTransition,
+                            onCheckedChange = AppSettings::setAutoMixArtTransition,
+                            subtitleEndPadding = 12.dp,
+                        )
+                        SettingsSubRow(
+                            title = stringResource(R.string.automix_mini_art_transition),
+                            subtitle = stringResource(R.string.automix_mini_art_transition_subtitle),
+                            checked = artwork.miniPlayerTransition,
+                            onCheckedChange = AppSettings::setAutoMixMiniPlayerTransition,
+                            titleMaxLines = 2,
+                            subtitleEndPadding = 12.dp,
+                        )
+                    }
+                    RowDivider()
+                    SettingsRow(
+                        icon = SfIcons.Tune,
+                        title = stringResource(R.string.automix_performance),
+                        subtitle = stringResource(R.string.automix_performance_subtitle),
+                        value = automixPerformance.localizedLabel(),
+                        onClick = { onOpenChoice(SettingsChoiceKind.AUTOMIX_PERFORMANCE) },
+                    )
+                    if (enabled(online.zeuvia.play.appstatus.FeatureFlags.MIX_LENGTH)) {
+                        RowDivider()
+                        SettingsRow(
+                            icon = SfIcons.Tune,
+                            title = stringResource(R.string.automix_mix_length),
+                            subtitle = stringResource(R.string.automix_mix_length_subtitle),
+                            value = automixMixLength.localizedLabel(),
+                            onClick = { onOpenChoice(SettingsChoiceKind.AUTOMIX_MIX_LENGTH) },
+                        )
+                    }
+                    RowDivider()
+                    SettingsRow(
+                        icon = SfIcons.AutoAwesome,
+                        title = stringResource(R.string.automix_classic_mode),
+                        subtitle = stringResource(R.string.automix_classic_mode_subtitle),
+                        trailing = {
+                            IosSwitch(
+                                checked = classicMode,
+                                onCheckedChange = AppSettings::setAutomixClassicMode,
+                            )
+                        },
+                        onClick = { AppSettings.setAutomixClassicMode(!classicMode) },
+                    )
+                    if (!classicMode) {
+                        RowDivider()
+                        SettingsRow(
+                            icon = SfIcons.AutoAwesome,
+                            title = stringResource(R.string.automix_dj_mode),
+                            subtitle = stringResource(R.string.automix_dj_mode_subtitle),
+                        )
+                        if (enabled(online.zeuvia.play.appstatus.FeatureFlags.DJ_BASS_SWAP)) {
+                            SettingsSubRow(
+                                title = stringResource(R.string.dj_bass_swap),
+                                subtitle = stringResource(R.string.dj_bass_swap_subtitle),
+                                checked = djBassSwap,
+                                onCheckedChange = AppSettings::setDjBassSwap,
+                                subtitleEndPadding = 12.dp,
+                            )
+                        }
+                        if (enabled(online.zeuvia.play.appstatus.FeatureFlags.DJ_ECHO_OUT)) {
+                            SettingsSubRow(
+                                title = stringResource(R.string.dj_echo_out),
+                                subtitle = stringResource(R.string.dj_echo_out_subtitle),
+                                checked = djEchoOut,
+                                onCheckedChange = AppSettings::setDjEchoOut,
+                                subtitleEndPadding = 12.dp,
+                            )
+                        }
+                    }
                 }
             }
 

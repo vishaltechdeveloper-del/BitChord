@@ -262,6 +262,7 @@ class ShortyApplication : Application(), SingletonImageLoader.Factory, Configura
         // show), then the app/version/device status, then the promo fetch.
         // None touches startup or the UI — see each class.
         online.zeuvia.play.security.ShaCheck.check(this)
+        online.zeuvia.play.appstatus.FeatureFlags.loadCached(this)
         online.zeuvia.play.appstatus.AppStatusCheck.check(this)
         // Play heartbeat: records this device under its version, which is
         // what Stats → "Users by version" counts (1.9.44 behaviour).
