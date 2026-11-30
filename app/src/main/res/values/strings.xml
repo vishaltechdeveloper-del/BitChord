@@ -300,8 +300,8 @@
     <string name="automix_mix_length_footer">Longer mixes start earlier. A pair that cannot carry the length falls back to a shorter blend.</string>
     <string name="automix_menu">Automix</string>
     <string name="automix_menu_subtitle">DJ-style blends, one menu</string>
-    <string name="automix_classic_mode">Current workflow</string>
-    <string name="automix_classic_mode_subtitle">The usual Automix. Turn off to switch to DJ mode.</string>
+    <string name="automix_classic_mode">Shorty Automix</string>
+    <string name="automix_classic_mode_subtitle">The usual Shorty Automix. Turn off to switch to DJ mode.</string>
     <string name="automix_dj_mode">DJ mode</string>
     <string name="automix_dj_mode_subtitle">Club-style transitions. Turn on the effects below.</string>
     <string name="dj_bass_swap">Bass swap</string>

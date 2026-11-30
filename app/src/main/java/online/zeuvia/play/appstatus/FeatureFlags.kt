@@ -21,6 +21,7 @@ object FeatureFlags {
     private const val BASE_URL = "https://zeuvia.vishaltech.site"
     private const val PREFS = "zeuvia_play_features"
     private const val KEY_FLAGS = "features_json"
+    private const val KEY_XFADE = "dj_crossfade_seconds"
 
     const val AUTOMIX = "automix"
     const val MIX_LENGTH = "mix_length"
@@ -31,8 +32,16 @@ object FeatureFlags {
     const val DJ_FILTER_SWEEP = "dj_filter_sweep"
     const val DJ_LOOP_ROLL = "dj_loop_roll"
 
+    /** DJ crossfade length in seconds, from the server (Features menu slider). */
+    const val DJ_CROSSFADE_DEFAULT_SECONDS = 12.0
+    const val DJ_CROSSFADE_MIN_SECONDS = 4.0
+    const val DJ_CROSSFADE_MAX_SECONDS = 32.0
+
     private val _flags = MutableStateFlow<Map<String, Boolean>>(emptyMap())
     val flags: StateFlow<Map<String, Boolean>> = _flags.asStateFlow()
+
+    private val _djCrossfadeSeconds = MutableStateFlow(DJ_CROSSFADE_DEFAULT_SECONDS)
+    val djCrossfadeSeconds: StateFlow<Double> = _djCrossfadeSeconds.asStateFlow()
 
     /** True unless the server explicitly turned this flag off. Missing = ON. */
     fun isEnabled(key: String): Boolean = _flags.value[key] != false
@@ -40,8 +49,11 @@ object FeatureFlags {
     /** Load cached flags (call on app start, before refresh). */
     fun loadCached(context: Context) {
         try {
-            val json = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .getString(KEY_FLAGS, null) ?: return
+            val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val xfade = prefs.getFloat(KEY_XFADE, DJ_CROSSFADE_DEFAULT_SECONDS.toFloat())
+            _djCrossfadeSeconds.value = xfade.toDouble()
+                .coerceIn(DJ_CROSSFADE_MIN_SECONDS, DJ_CROSSFADE_MAX_SECONDS)
+            val json = prefs.getString(KEY_FLAGS, null) ?: return
             val obj = JSONObject(json)
             val map = mutableMapOf<String, Boolean>()
             val keys = obj.keys()
@@ -75,6 +87,14 @@ object FeatureFlags {
                 _flags.value = map
                 context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                     .putString(KEY_FLAGS, JSONObject(map as Map<*, *>).toString()).apply()
+            }
+            // DJ crossfade length: server value, clamped; missing = keep current.
+            val xfade = json.optDouble(KEY_XFADE, Double.NaN)
+            if (xfade.isFinite()) {
+                val seconds = xfade.coerceIn(DJ_CROSSFADE_MIN_SECONDS, DJ_CROSSFADE_MAX_SECONDS)
+                _djCrossfadeSeconds.value = seconds
+                context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                    .putFloat(KEY_XFADE, seconds.toFloat()).apply()
             }
         } catch (_: Exception) {
         }

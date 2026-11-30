@@ -9,6 +9,7 @@ import androidx.media3.common.Player
 import androidx.media3.common.Timeline
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
+import online.zeuvia.play.appstatus.FeatureFlags
 import online.zeuvia.play.data.listentogether.ListenTogether
 import online.zeuvia.play.data.settings.AppSettings
 import online.zeuvia.play.data.settings.MixBlend
@@ -1207,6 +1208,13 @@ class CrossfadeController(
             // DJ double drop: shift the window so both drops land on the
             // same beat, in DJ mode when the Double Drop switch is on.
             doubleDrop = !AppSettings.automixClassicMode.value && AppSettings.djDoubleDrop.value,
+            // DJ crossfade length: the server slider value in DJ mode; 12 s
+            // (today's default) in classic mode, so nothing changes there.
+            maxOverlapSeconds = if (!AppSettings.automixClassicMode.value) {
+                FeatureFlags.djCrossfadeSeconds.value
+            } else {
+                12.0
+            },
         )
         // One line per distinct verdict rather than one per 250ms tick, so the
         // log says what the planner decided for this pair without burying it.

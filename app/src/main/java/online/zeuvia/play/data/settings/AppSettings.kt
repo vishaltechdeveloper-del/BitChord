@@ -303,7 +303,7 @@ object AppSettings {
     /** Fixed Automix blend length; LONG (32 beats) is the default. */
     val automixMixLength = MutableStateFlow(AutomixMixLength.LONG)
 
-    /** Current workflow (ON by default) vs DJ mode (OFF = DJ mode). */
+    /** Shorty Automix (ON by default) vs DJ mode (OFF = DJ mode). */
     val automixClassicMode = MutableStateFlow(true)
 
     /** DJ-mode effect switches; each is off until the user turns it on. */
