@@ -453,12 +453,11 @@ dependencies {
     implementation("com.hierynomus:smbj:0.15.0")
 
     // ---- Automix: on-device beat/downbeat model (Beat This!, MIT-licensed) ----
-    // onnxruntime-android 1.28.0 with libonnxruntime.so rebuilt from the same
-    // tag holding only the operators Automix's two models use: ~25 MB less per
-    // ABI than the published AAR, which carries every operator plus the WebGPU,
-    // NNAPI and XNNPACK providers. Its Java API and JNI library are the official
-    // ones. Rebuilt by native/onnxruntime/build.sh; rerun it when a model changes.
-    implementation(files("../app/libs/onnxruntime-android-1.28.0-automix.aar"))
+    // Full published onnxruntime-android 1.28.0. The trimmed automix AAR
+    // did not complete track analysis on-device, so Automix fell back to a
+    // fixed crossfade; the full runtime restores the beat-based mix.
+    // Costs ~25 MB more per ABI.
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.28.0")
 
     // ---- Casting: Google Cast sender + the route discovery it sits on ----
     // The framework and the router only. media3-cast is left out on purpose:
