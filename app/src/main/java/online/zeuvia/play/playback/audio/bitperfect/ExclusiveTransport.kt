@@ -19,7 +19,7 @@ import java.nio.ByteBuffer
 /** JNI over `exclusive_output.cpp`. Handles are opaque ids, never pointers. */
 internal object ExclusiveNative {
     init {
-        System.loadLibrary("zeuvia_play_exclusive")
+        System.loadLibrary("shorty_exclusive")
     }
 
     external fun open(rate: Int, channels: Int, bits: Int, device: Int): Long
