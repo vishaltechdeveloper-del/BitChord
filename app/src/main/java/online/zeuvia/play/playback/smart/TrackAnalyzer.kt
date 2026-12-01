@@ -239,6 +239,14 @@ class TrackAnalyzer(private val context: Context, private val cache: AudioCache)
     fun analysisFor(trackId: String): TrackAnalysis = results[trackId] ?: TrackAnalysis(trackId = trackId)
 
     /**
+     * Why the last whole-track pass for [trackId] failed, for the nerd-stats
+     * line. Diagnostic only: the planner never reads it. Cleared when a usable
+     * analysis lands.
+     */
+    private val failureReasons = ConcurrentHashMap<String, String>()
+    fun lastFailureReason(trackId: String): String? = failureReasons[trackId]
+
+    /**
      * Looks [trackId] up on disk, once, off the playback thread.
      *
      * Deliberately not folded into [analysisFor], which is called several times
@@ -429,6 +437,7 @@ class TrackAnalyzer(private val context: Context, private val cache: AudioCache)
                     val whole = outcome.analysis
                     if (whole != null) {
                         results[trackId] = whole
+                        if (whole.isUsable) failureReasons.remove(trackId)
                         provisional.remove(trackId)
                         shortDecodes.remove(trackId)
                         // Only the whole-track pass is persisted. A head result
@@ -446,6 +455,7 @@ class TrackAnalyzer(private val context: Context, private val cache: AudioCache)
                         // session. Any provisional head result already published
                         // stays: a partial analysis beats an empty one.
                         Log.w(TAG, "Giving up on $trackId after $MAX_SHORT_DECODE_ATTEMPTS short decodes")
+                        failureReasons[trackId] = "short decode x$MAX_SHORT_DECODE_ATTEMPTS"
                         if (trackId !in provisional) {
                             results[trackId] = TrackAnalysis(
                                 status = TrackAnalysis.STATUS_READY,
@@ -470,6 +480,8 @@ class TrackAnalyzer(private val context: Context, private val cache: AudioCache)
                 // entire failure mode is meant to be "this track goes
                 // unanalysed".
                 Log.w(TAG, "Analysis of $trackId failed", error)
+                failureReasons[trackId] =
+                    "threw ${error::class.java.simpleName}: ${(error.message ?: "").replace('\n', ' ').take(50)}"
                 // A failed head pass records nothing: the whole-track pass reads
                 // a different, complete file and deserves its own attempt.
                 // [headWorthTrying] has already made sure the head is not tried
@@ -947,7 +959,10 @@ class TrackAnalyzer(private val context: Context, private val cache: AudioCache)
     ): Structural {
         val structRate = TrackFeatures.sampleRate
         val decoded = copy.open()?.use { AudioDecoder.decodeRegion(it, 0.0, effectiveDuration) { stopped } }
-            ?: return Structural(null)
+        if (decoded == null) {
+            failureReasons[trackId] = "decode: no data"
+            return Structural(null)
+        }
         val (pcm, _) = decoded
 
         // A decode that stops early is indistinguishable, downstream, from a
@@ -1014,7 +1029,10 @@ class TrackAnalyzer(private val context: Context, private val cache: AudioCache)
         }
 
         val samples = if (abs(pcm.sampleRate - structRate) > 1.0) {
-            TrackFeatures.resample(pcm.samples, pcm.sampleRate, structRate) ?: return Structural(null)
+            TrackFeatures.resample(pcm.samples, pcm.sampleRate, structRate) ?: run {
+                failureReasons[trackId] = "resample failed"
+                return Structural(null)
+            }
         } else {
             pcm.samples
         }
@@ -1044,6 +1062,7 @@ class TrackAnalyzer(private val context: Context, private val cache: AudioCache)
         }
         if (effectiveDuration <= 0) {
             Log.d(TAG, "Skipping $trackId: ${copy.key} has no readable duration")
+            failureReasons[trackId] = "no duration"
             return WholeTrack(empty(trackId, 0.0))
         }
 

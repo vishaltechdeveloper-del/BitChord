@@ -146,6 +146,11 @@ class CrossfadeController(
      */
     private val analysisFor: (MediaItem) -> TrackAnalysis = { TrackAnalysis() },
     /**
+     * Why the last whole-track analysis for a media item failed, or null.
+     * Diagnostic only, shown in the nerd-stats line.
+     */
+    private val analysisFailureFor: (MediaItem) -> String? = { null },
+    /**
      * Queues background analysis for a media item that will soon need it.
      * Cheap to call on every tick: a track already analysed, already in
      * flight, or not yet fully cached is a no-op.
@@ -3095,7 +3100,10 @@ class CrossfadeController(
             val state = stateOf(target, analysis)
             if (state == TrackAnalysisState.ANALYSING) return "analysing…"
             if (state == TrackAnalysisState.WAITING) return "waiting"
-            if (state == TrackAnalysisState.FAILED || !analysis.isUsable) return "failed"
+            if (state == TrackAnalysisState.FAILED || !analysis.isUsable) {
+                val reason = analysisFailureFor(target)?.let { " ($it)" }.orEmpty()
+                return "failed$reason"
+            }
             val side = if (outgoing) analysis.tailBeats else analysis.headBeats
             val bpm = side?.bpm ?: analysis.bpm
             val confidence = side?.confidence ?: analysis.beatConfidence
